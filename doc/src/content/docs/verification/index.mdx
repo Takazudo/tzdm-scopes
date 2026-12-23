@@ -56,13 +56,30 @@ All results are checks on committed files, simulations and calculations. There a
 
 71 deliberately broken copies of the schematics must be rejected, and more than 100 of the board, the fit and the holder, such as two exchanged rows, a reversed knob, a screen connector turned round, or USB that can feed the rack.
 
-`bash verification/validate.sh` checks the mechanical fit, the stray capacitance of the tracks, the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+## The firmware passes its tests on a computer
+
+It has never run on a board. The GitHub job `firmware` runs these for every change:
+
+| Check | What it proves |
+| --- | --- |
+| Trigger, history, scale and drawing | Signals with known answers give the right pictures. Broken copies of the code are rejected |
+| Reference pictures | Eight pictures of the screens stay the same, dot by dot |
+| Signals to the screens | The built program sends the bytes that the screen controller expects, in a simulated processor |
+| Processor time | Counted instruction by instruction: sampling at most 38 %, drawing at most 80 % of a core |
+| Browser demo | It draws and follows its knobs in Chromium |
+
+[The firmware notes](https://github.com/Takazudo/tzdm-scopes/tree/main/firmware#calculated-and-not-measured) list what is calculated only.
+
+## One command checks everything else
+
+`bash verification/validate.sh` checks the mechanical fit, the stray capacitance of the tracks, the simulation record, component evidence, generated pages, the age of the browser demo, links and what the site publishes. It needs no KiCad.
 
 ## NOT RUN
 
 | Check | Reason |
 | --- | --- |
 | Signals between this module and the others | The hub does not know the module yet. `circuit/jacks.json` is ready |
+| Firmware on a real processor | No board exists |
 | Contacts of the screen, fold of its tail | No screen bought |
 | Printed holder | Nothing printed. The numbers are on the [board page](/docs/project/tzdm-scopes-3u/) |
 | Current, noise, start-up, accuracy | No board exists |

@@ -9,7 +9,7 @@
       "value": "Alpha & Omega Semiconductor",
       "unit": "NONE",
       "conditions": "exact orderable AO3401A",
-      "locator": "Page 1 (index 0) title block (ALPHA & OMEGA SEMICONDUCTOR logo, www.aosmd.com footer)",
+      "locator": "Page 1 (index 0), title block with the maker's logo and the page footer",
       "provenance": "PRIMARY-SPEC",
       "verdict": "PASS - primary-source confirmed",
       "depends_on": [],

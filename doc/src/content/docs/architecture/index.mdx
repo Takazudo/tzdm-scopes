@@ -29,7 +29,7 @@ The 1 MΩ resistor belongs directly at the jack. Its other end is held at a cons
 | Converter pin | 100 Ω and 10 nF |
 | Analog supply | 10 Ω and two 22 µF behind the 3.2 V supply |
 
-**Fast tones fold down.** A tone above half the sample rate appears as a slower one. The input weakens it by only 7.5 dB at 250 kHz, and by 0.8 dB at 62.5 kHz. The firmware therefore samples fast and averages before it drops samples.
+**Fast tones fold down.** A tone above half the sample rate appears as a slower one. The input weakens it by only 7.5 dB at 250 kHz, and by 0.8 dB at 62.5 kHz. At the normal rate of 125,000 samples per second the border is 62.5 kHz. See [how the processor shares its converter](#one-converter-serves-four-rows).
 
 ## Only +12 V is used
 
@@ -62,5 +62,23 @@ An RP2354B with 2 MB of flash inside reads four inputs and eight knobs, and driv
 | Knob voltage | 44 | |
 
 `hardware/shared/firmware-pins.json` holds this table for the firmware. It is generated from the circuit and is the only source of pins.
+
+## One converter serves four rows
+
+The processor has one converter for all inputs. The firmware shares it like this:
+
+| T of the rows | Samples |
+| --- | --- |
+| Normally | 125,000 per second and input, all four in turn |
+| Rows at 1 and 2 ms | Also short captures at 500,000 per second, between the pictures of the other rows |
+| The same, beside a standing picture of 100 ms or more | 125,000 per second only, because such a picture needs a long stretch without a gap |
+
+- **Peaks are never averaged away.** Every column of the picture goes from the lowest to the highest sample in its time.
+- **Drawing and sampling have a core each,** so a full picture does not lose samples. By calculation the first is busy up to 80 %, the second up to 38 %.
+- **About 43 pictures per second** go to all four screens at the same time, by calculation.
+
+More is in the [firmware notes](https://github.com/Takazudo/tzdm-scopes/tree/main/firmware#how-it-behaves).
+
+## Two buttons load firmware
 
 BOOT and RUN are two small buttons on the rear. Hold BOOT and press RUN to load firmware over USB.

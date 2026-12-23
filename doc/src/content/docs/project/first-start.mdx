@@ -1,0 +1,60 @@
+---
+title: "First start"
+description: "Order of the first start on the bench: supplies from USB, firmware, screens, calibration, then the rack."
+sidebar_position: 3
+---
+
+**Nobody has done this yet.** No board exists, and the firmware has never run on one. Write down what differs.
+
+## Start from USB, not from the rack
+
+USB gives a small current at 5 V, so a mistake does less harm. Do this **before** the screens are plugged in. The [board page](/docs/project/tzdm-scopes-3u/) has the order of soldering.
+
+1. Look for solder bridges at the processor, the USB jack and the screen connectors.
+2. Measure from `GND` to `3V2`, `3V2A`, `4V5`, `5V` and `+12V`. None may be a short circuit.
+3. Connect USB-C at the rear and measure:
+
+| Test point | Expected |
+| --- | --- |
+| `VBUS` | 4.75 to 5.25 V |
+| `5V` | a diode drop below `VBUS` |
+| `3V2`, `3V2A` | about 3.2 V. **More than 3.3 V harms the screens: stop** |
+| `+12V` | near 0 V. USB must not reach the rack |
+
+## Load the firmware over USB
+
+1. Get `tzdm-scopes.uf2`. Every run of the [firmware job](https://github.com/Takazudo/tzdm-scopes/actions/workflows/firmware.yml) keeps it for 30 days, or [build it yourself](https://github.com/Takazudo/tzdm-scopes/tree/main/firmware#build-and-test).
+2. Hold BOOT, press RUN, let go of BOOT. A drive appears on the computer.
+3. Copy the file to it. The module restarts by itself.
+4. Open the USB serial port with any terminal program. The version appears. `help` lists all commands.
+
+A later update works the same way. Typing `boot` replaces the two buttons, and the calibration stays.
+
+## Compare the contacts, then plug in one screen
+
+**The pin order of the screen is read from a drawing. A mistake can destroy the screen.** Without power, compare the contacts of its tail with the connector: contact 1 is the supply of the light. Then plug in one screen only.
+
+Type `test on`. The screen shows its number, colour bars, its knobs and its input.
+
+- The coloured square must stand at the top left. If the picture is upside down, type `flip`.
+- The corners of the picture are missing, because the screen has round corners.
+- `knobs` shows all eight knobs. Clockwise must count up.
+- `status` shows lost samples. The numbers must stay the same while you turn the knobs.
+
+Only then plug in the other three.
+
+## Calibrate with a voltmeter
+
+1. Nothing plugged in: `zero all`
+2. Put a steady voltage of 2 to 12 V into IN 1 and measure it: `gain 1 5.000`, with the value of your meter. Do the same for 2 to 4.
+3. `cal` shows the result, `save` keeps it.
+
+The module never sets its zero by itself. `reset` goes back to the calculated values.
+
+## Then the rack
+
+1. Unplug USB. Check the red stripe of the cable: `RED STRIPE` is printed beside the header.
+2. Measure `4V5` (about 4.5 V), `5V` (about 4.2 V) and the current from +12 V: about 80 mA, at most 111 mA by calculation.
+3. Plug a signal into each IN and compare OUT with the direct signal, with the module on and off.
+
+The [next actions](/docs/project/next-actions/) list what to measure for the record.
