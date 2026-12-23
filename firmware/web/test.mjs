@@ -23,11 +23,12 @@ try {
       for (let i = 0; i < d.length; i += 4) { if (d[i] + d[i + 1] + d[i + 2] > 420) lit++; sum = (sum * 31 + d[i] * 7 + d[i + 1]) % 1e9; }
       return { lit, sum };
     }));
-    await page.waitForFunction(() => {
-      const c = document.querySelector('canvas');
-      return c && c.getContext('2d').getImageData(0, 0, 320, 172).data.some((v, i) => i % 4 === 0 && v > 200);
-    });
-    const first = await read();
+    // the slow screens need some time to fill
+    let first = await read();
+    for (let i = 0; i < 100 && !(first.length === 4 && first.every((s) => s.lit > 700)); i++) {
+      await page.waitForTimeout(100);
+      first = await read();
+    }
     expect(first.length === 4 && first.every((s) => s.lit > 700), `${width}: a screen is empty`);
     const knob = page.getByRole('slider', { name: 'Scope 2, time' });
     await knob.focus();
