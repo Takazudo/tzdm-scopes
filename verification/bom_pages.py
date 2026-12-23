@@ -26,6 +26,8 @@ def board_refs(text):
     out = {}
     for block in re.split(r'\n\t\(footprint ', text)[1:]:
         fields = dict(re.findall(r'\(property "(Reference|MPN)" "([^"]*)"', block))
+        if not fields.get('MPN'):       # debug pads and holes for the screen holders
+            continue
         if fields.get('Reference') in out:
             raise ValueError(f'{fields["Reference"]} is on the board twice')
         out[fields.get('Reference')] = fields.get('MPN')
@@ -68,7 +70,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly. The header, the pots and the jacks are soldered by hand, and the screens are plugged in at the end. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, four ER-TFT1.47-2 screens, one printed screen holder, eight knobs for 6 mm shafts and the rack screws for your case.
+The rear surface-mount parts are for machine assembly. The header, the pots and the jacks are soldered by hand, and the screens are plugged in at the end. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, four ER-TFT1.47-2 screens, four printed screen holders with a 20 × 8 × 2 mm piece of soft foam each, eight knobs for 6 mm shafts and the rack screws for your case.
 '''
 
 

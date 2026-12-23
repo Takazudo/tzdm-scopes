@@ -35,10 +35,10 @@ All results are checks on committed files, simulations and calculations. There a
 - **The control loop of the converter was NOT RUN.** Texas Instruments gives no model of it. The coil and the capacitors are inside the maker's table for this output voltage.
 - **The current of the processor is an estimate.** The data sheet gives 14.7 mA for one busy core. The second core and the fast screen lines are added by calculation, so 111 mA is not a measured maximum. Its distance to the fuse is only 9 %.
 - **The multiplexer has no resistance figure for 3.2 V.** 1 kΩ is assumed.
-- **Crosstalk covers the circuit only.** Tracks on the board and the converter inside the processor add to it.
+- **Crosstalk in the table covers the circuit only.** The tracks add at most −60 dB at 10 kHz, by estimate. The converter inside the processor adds an unknown part.
 - **USB:** the capacitors behind the 3.2 V regulator charge at up to 1.4 A for about 0.1 ms. This is above the guideline of USB for a device that has just been plugged in.
 
-## The schematics pass their checks
+## Schematics, board and panel pass their checks
 
 `bash verification/kicad.sh` runs with KiCad 10.0.9:
 
@@ -49,15 +49,20 @@ All results are checks on committed files, simulations and calculations. There a
 | Netlist | The whole circuit is traced from the jacks, the header and the USB jack by data sheet pin numbers |
 | Pin table of the firmware | It agrees with the circuit |
 
-71 deliberately broken copies must be rejected, such as two exchanged rows, a reversed knob, a screen connector turned round, or USB that can feed the rack.
+| Board rebuild | Board, panel, holder, drawings and 3D model match their generators exactly |
+| Design rules with parity | No violation, nothing unconnected, and the board matches the schematic |
+| Copper | All four layers are traced without net names |
+| Screens | Holder, folded tail, foam and the bending of the board stay inside their limits |
 
-`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+71 deliberately broken copies of the schematics must be rejected, and more than 100 of the board, the fit and the holder, such as two exchanged rows, a reversed knob, a screen connector turned round, or USB that can feed the rack.
+
+`bash verification/validate.sh` checks the mechanical fit, the stray capacitance of the tracks, the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
 
 ## NOT RUN
 
 | Check | Reason |
 | --- | --- |
-| Board and panel | In work |
 | Signals between this module and the others | The hub does not know the module yet. `circuit/jacks.json` is ready |
-| Contacts of the screen | No screen bought |
+| Contacts of the screen, fold of its tail | No screen bought |
+| Printed holder | Nothing printed. The numbers are on the [board page](/docs/project/tzdm-scopes-3u/) |
 | Current, noise, start-up, accuracy | No board exists |

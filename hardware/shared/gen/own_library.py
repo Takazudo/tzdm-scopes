@@ -9,6 +9,9 @@ import spec
 PITCH, STUB = 2.54, 2.54
 
 
+PEG_HOLE = 'Peg_Hole_2.2mm'
+
+
 def _pins(names: dict[str, str], power=(), out=(), clock=()):
     return [(number, name, 'power_in' if number in power else 'power_out' if number in out else 'passive') for number, name in names.items()]
 
@@ -98,4 +101,10 @@ def footprints() -> dict[str, str]:
                                 contacts + [('M', -3.3, 3.25, 2, 1.8), ('M', 3.3, 3.25, 2, 1.8)], ((-3.75, 0.2), (3.75, 5.1)), ((-4.55, -0.85), (4.55, 5.35)), (2.4, -0.4)),
         'L_Abracon_AOTA-B201610': _footprint('L_Abracon_AOTA-B201610', 'Abracon AOTA-B201610S3R3-101-T, land of the Raspberry Pi RP2350 minimal board R4. The dot of the part goes to pad 1.',
                                              [('1', -0.7, 0, 0.7, 1.7), ('2', 0.7, 0, 0.7, 1.7)], ((-1, -0.8), (1, 0.8)), ((-1.15, -0.95), (1.15, 0.95)), (-1.4, 0.7)),
+        PEG_HOLE: '\n'.join([
+            f'(footprint "{PEG_HOLE}"', '  (version 20260206) (generator "tzdm_scopes_library") (layer "F.Cu")', '  (descr "Hole for a peg of the printed screen holder, not plated")',
+            '  (property "Reference" "REF**" (at 0 -2.2 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+            f'  (property "Value" "{PEG_HOLE}" (at 0 2.2 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+            '  (attr board_only exclude_from_pos_files exclude_from_bom)', '  (pad "" np_thru_hole circle (at 0 0) (size 2.2 2.2) (drill 2.2) (layers "*.Cu" "*.Mask"))',
+            '  (embedded_fonts no)', ')', '']),
     }

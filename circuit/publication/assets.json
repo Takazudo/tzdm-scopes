@@ -8,6 +8,18 @@
     {
       "path": "simulation/response.svg",
       "reason": "Simulated curve drawn by hardware/shared/sim/plots.py; not a measurement."
+    },
+    {
+      "path": "img/tzdm-scopes-3u/layout.svg",
+      "reason": "Parts layout of tzdm-scopes-3u: copied from hardware/tzdm-scopes-3u/cad/drawings/tzdm-scopes-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
+      "path": "img/tzdm-scopes-3u/panel.svg",
+      "reason": "Front panel of tzdm-scopes-3u: copied from hardware/tzdm-scopes-3u/cad/drawings/panel-front.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
+      "path": "viewer/tzdm-scopes-3u/tzdm-scopes-3u-assembly.glb",
+      "reason": "3D viewer model of tzdm-scopes-3u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry and generic KiCad package models, not vendor CAD."
     }
   ]
 }

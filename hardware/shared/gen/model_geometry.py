@@ -100,21 +100,29 @@ def _footprint(name: str):
 
 
 def pads(footprint: str) -> dict[str, dict]:
-    """Library pads in the footprint frame: {name: {shape, at, size, drill}}; drill is (w, h), (0, 0) for surface-mount pads."""
+    """Library pads in the footprint frame: {name: {shape, at, size, drill}}; drill is (w, h), (0, 0) for surface-mount pads.
+
+    Further pads of one name get #2, #3 and so on. Stencil openings are left out, bare holes are called hole."""
     out = {}
     for pad in children(_footprint(footprint), 'pad'):
         at, size, drill = (child(pad, k) for k in ('at', 'size', 'drill'))
         holes = [float(v) for v in (drill or [])[1:] if isinstance(v, str) and v != 'oval']
-        out[pad[1]] = dict(shape=pad[3], at=(float(at[1]), float(at[2])), size=(float(size[1]), float(size[2])),
+        if not (holes or any(layer.endswith('Cu') for layer in child(pad, 'layers')[1:])):
+            continue
+        name, wide, high = pad[1] or 'hole', float(size[1]), float(size[2])
+        if len(at) > 3 and float(at[3]) % 180:
+            wide, high = high, wide
+        count = 1 + sum(n.split('#')[0] == name for n in out)
+        out[name if count == 1 else f'{name}#{count}'] = dict(shape=pad[3], at=(float(at[1]), float(at[2])), size=(wide, high),
                            drill=(holes[0], holes[-1]) if holes else (0.0, 0.0))
     return out
 
 
-def courtyard(footprint: str):
-    """Bounding rectangle of the front courtyard."""
+def outline(footprint: str, layer: str = 'F.CrtYd'):
+    """Bounding rectangle of the drawing on one layer, the front courtyard by default."""
     points = []
     for item in _footprint(footprint):
-        if isinstance(item, list) and item[0].startswith('fp_') and (child(item, 'layer') or ['', ''])[1] == 'F.CrtYd':
+        if isinstance(item, list) and item[0].startswith('fp_') and (child(item, 'layer') or ['', ''])[1] == layer:
             corners = [child(item, 'start'), child(item, 'end'), *children(child(item, 'pts') or [], 'xy')]
             points += [(float(p[1]), float(p[2])) for p in corners if p]
     xs, ys = zip(*points)
@@ -200,8 +208,10 @@ def placed_features(part: dict, board_t: float, panel_t: float | None = None) ->
         local = features(fp) + (panel_hardware(fp, FRONT_Z, panel_t) if panel_t is not None and fp in spec.FRONT_FP else [])
         tail = max(P[KIND[fp]]['terminal_len'] - board_t, JOINT_H)
         local += [_f(f'joint-{name}', pad_shape(name, fp), -board_t - tail, -board_t, 'envelope') for name in pads(fp)]
+    elif fp == spec.SWD_FP:         # bare holes, nothing is fitted
+        local = []
     else:
-        local = [_f('package', courtyard(fp), 0.0, HEIGHTS[fp], 'envelope')]
+        local = [_f('package', outline(fp), 0.0, HEIGHTS[fp], 'envelope')]
     out = []
     for f in local:
         a, b = f['h']
@@ -329,16 +339,23 @@ def prism(shape, y0: float, y1: float, colour):
     return mesh
 
 
-def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float, limit=5_000_000) -> None:
+def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float, limit=5_000_000, nuts: dict[str, tuple] | None = None,
+              extra: dict[str, object] | None = None) -> None:
     """Board, panel, parts, trial hardware and power cable in one GLB. parts: exports.parts(board).
 
     The board and panel files must share their coordinates. Frame: metres, x right, y out of the board front with 0 at its
-    rear face, z = KiCad y. Part nodes are named REF~feature~group~fidelity."""
+    rear face, z = KiCad y. Part nodes are named REF~feature~group~fidelity.
+
+    panel: meshes in this frame, or the file of a bare panel. nuts: colours of the dress nuts by reference. extra: further meshes by node name."""
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
     with tempfile.TemporaryDirectory() as d:
         for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + FRONT_Z)):
+            if isinstance(pcb, list):        # metal and print of the finished panel, from hardware/shared/panel
+                for mesh in pcb:
+                    scene.add_geometry(mesh, geom_name=name)
+                continue
             glb = Path(d) / f'{name}.glb'
             subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask',
                             '--include-silkscreen', '-o', str(glb), str(pcb)], check=True, capture_output=True)
@@ -356,7 +373,7 @@ def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board
             if f['name'] == 'package' or f['name'].startswith('joint'):
                 continue
             name = f'{ref}~{f["name"]}~{f["group"]}~{f["fid"]}'
-            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS.get(f['name'].split('-')[0], TERMINAL))
+            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], ((nuts or {}).get(f['ref']) if f['name'] == 'nut' else None) or COLOURS.get(f['name'].split('-')[0], TERMINAL))
             scene.add_geometry(mesh, geom_name=name, node_name=name)
         model, side = PACKAGES / f'{part["footprint"]}.glb', 'rear' if part['rear'] else 'front'
         if model.exists():
@@ -365,12 +382,14 @@ def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board
             px, pz = xform(v[:, 0], v[:, 2], part['x'], part['y'], part['rot'], part['rear'])
             mesh.vertices = np.column_stack([px, -v[:, 1] if part['rear'] else board_t + v[:, 1], pz]) / 1000
             name = f'{ref}~package~{side}~family'
-        elif part['footprint'] not in KIND:      # no package model: its envelope
+        elif part['footprint'] in HEIGHTS:       # no package model: the body outline of the footprint at the maximum height
             f = placed_features(part, board_t)[0]
-            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS['insulator'])
+            mesh = prism(place(outline(part['footprint'], 'F.Fab'), part['x'], part['y'], part['rot'], part['rear']), board_t + f['z'][0], board_t + f['z'][1], COLOURS['insulator'])
             name = f'{ref}~package~{side}~envelope'
         else:
             continue
+        scene.add_geometry(mesh, geom_name=name, node_name=name)
+    for name, mesh in (extra or {}).items():
         scene.add_geometry(mesh, geom_name=name, node_name=name)
     data = scene.export(file_type='glb')
     data = re.sub(rb'"generated_at":"[^"]*"', lambda m: re.sub(rb'\d', b'0', m[0]), data)

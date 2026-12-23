@@ -155,6 +155,10 @@
       "source_sha256": "48a2864546c15414f5d32479c0cc870e3f707290a8c9e4ee4641f9093f905521",
       "change": "library name only"
     },
+    "tzdm-scopes.pretty/Peg_Hole_2.2mm.kicad_mod": {
+      "sha256": "079f15cbc779e680f1b47c6cc49e7ba6734a7039bb4a5a151703e6183e936b5f",
+      "generated_by": "hardware/shared/gen/own_library.py"
+    },
     "tzdm-scopes.pretty/PinHeader_1x03_P2.54mm_Vertical.kicad_mod": {
       "sha256": "93f1530377c1292b0eb38bfdb12bfc6793d2d898670a5364d574c6e981d6b890",
       "repository": "kicad-footprints",
@@ -233,11 +237,11 @@
       "change": "model link removed"
     },
     "tzdm-scopes.pretty/USB_C_Receptacle_HRO_TYPE-C-31-M-12.kicad_mod": {
-      "sha256": "87804a7847dec68c5eb54ee82677996be1bd4306694f704ea3152202efc54e3f",
+      "sha256": "4381391f2be80c2ca2c3e87f945af126732885af351238b1c3a9795626be7eba",
       "repository": "kicad-footprints",
       "from": "Connector_USB.pretty/USB_C_Receptacle_HRO_TYPE-C-31-M-12.kicad_mod",
       "source_sha256": "c562a7f9713a8b754c4d2305a2ea15453469a1c8c48a9b17973383e8993fc750",
-      "change": "model link removed"
+      "change": "model link removed, silkscreen ends before the board edge"
     }
   }
 }

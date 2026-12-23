@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 for hook in hardware/*/test/offline.sh; do
   if [[ -f $hook ]]; then echo "== $hook"; bash "$hook"; fi
 done
+python3 hardware/shared/panel/sync.py --check
 python3 hardware/shared/sim/run.py --check
 python3 hardware/shared/sim/plots.py --check
 node doc/viewer/build.mjs --self-test

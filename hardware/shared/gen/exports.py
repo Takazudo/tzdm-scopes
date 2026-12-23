@@ -67,11 +67,14 @@ def parts(pcb: Path) -> dict[str, dict]:
             raise SystemExit(f'{pcb.name}: {fp.GetReference()} is on the wrong side')
         lib = G.pads(name)
         for pad in fp.Pads():
-            want = G.place(('circle', *lib[pad.GetNumber()]['at'], 0), x, y, rot, rear)
+            if not pad.IsOnCopperLayer():
+                continue
+            want = [G.place(('circle', *p['at'], 0), x, y, rot, rear)[1:3] for n, p in lib.items() if n.split('#')[0] == (pad.GetNumber() or 'hole')]
             have = (pad.GetPosition().x / 1e6, pad.GetPosition().y / 1e6)
-            if max(abs(have[0] - want[1]), abs(have[1] - want[2])) > 1e-3:
-                raise SystemExit(f'{pcb.name}: {fp.GetReference()} pad {pad.GetNumber()} is at {have}, transform gives {want[1:3]}')
-            nets[pad.GetNumber()] = pad.GetNetname()
+            if min(max(abs(have[0] - a), abs(have[1] - b)) for a, b in want) > 1e-3:
+                raise SystemExit(f'{pcb.name}: {fp.GetReference()} pad {pad.GetNumber()} is at {have}, transform gives {want}')
+            if pad.GetNumber():
+                nets[pad.GetNumber()] = pad.GetNetname()
         ref = fp.GetReference()
         out[ref] = dict(ref=ref, x=x, y=y, rot=rot, rear=rear, footprint=name, value=fp.GetValue(), nets=nets,
                         **{k.lower(): fp.GetFieldText(k) for k in ('MPN', 'Manufacturer', 'LCSC')})
@@ -81,7 +84,8 @@ def parts(pcb: Path) -> dict[str, dict]:
 def bom(pcb: Path, out: Path) -> None:
     lines: dict[str, list[dict]] = {}
     for part in parts(pcb).values():
-        lines.setdefault(part['mpn'], []).append(part)
+        if part['mpn']:                 # the debug pads are bare holes
+            lines.setdefault(part['mpn'], []).append(part)
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator='\n')
     writer.writerow(['Designator', 'Quantity', 'Value', 'Manufacturer', 'MPN', 'Footprint', 'LCSC'])
@@ -127,7 +131,7 @@ def assembly_drawing(pcb: Path, out: Path, title: str, notes: list[str], scale: 
             where = (p['x'], p['y'], p['rot'], p['rear'])
             if not (here or fp in spec.THROUGH_FP):
                 continue
-            outline = G.place(G.features(fp)[0]['shape'] if fp in G.KIND else G.courtyard(fp), *where)
+            outline = G.place(G.features(fp)[0]['shape'] if fp in G.KIND else G.outline(fp), *where)
             items.append(draw(outline, 'body' if here else 'hidden'))
             if here and fp in G.KIND:
                 items += [draw(G.place(f['shape'], *where), 'body') for f in G.features(fp) if f['name'] == 'thread']

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KiCad 10.0.9 checks. PYTHON must import pcbnew, numpy and trimesh.
+# KiCad 10.0.9 checks. PYTHON must import pcbnew, numpy, shapely, contourpy, fontTools, scipy and trimesh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 py=${PYTHON:-/usr/bin/python3}

@@ -2,5 +2,17 @@
   "schema_version": 1,
   "site": "https://tzdm-scopes.zudolab.dev",
   "three": "0.180.0",
-  "variants": []
+  "variants": [
+    {
+      "id": "tzdm-scopes-3u",
+      "sha256": "c907b311b8736ed747370d3364f49c31f77f0960d7fb3eb5f030d63a7d63af51",
+      "bytes": 4367744,
+      "sources": {
+        "hardware/tzdm-scopes-3u/cad/tzdm-scopes-3u.kicad_pcb": "9f0d9930b14e4ba24b035a0baed3eae524a26b1ddae83fcee3c21c572b160192",
+        "hardware/tzdm-scopes-3u/cad/tzdm-scopes-3u-panel.kicad_pcb": "ae41c7e2313e53611a7126e0d0b94343864d7e5e74f4f0373662fa83232738b3",
+        "hardware/tzdm-scopes-3u/cad/holder.py": "98e52ed1305ca7fd1bfb6a1965c669919cd516054ab60e1d708dd77ca6b01693",
+        "hardware/shared/gen/model_geometry.py": "9e25cc301fbbe7db3963a6f9726b071154e77e03a44654dddffdb653bb061697"
+      }
+    }
+  ]
 }
