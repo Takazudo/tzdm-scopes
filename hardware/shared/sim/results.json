@@ -1,5 +1,5 @@
 {
-  "circuit": "a04c08d7d80521b81a7917a7fbcb5ef83955406d31b6073f03b296a4e48b0f9e",
+  "circuit": "071e2fdf9d517a2ef382567ea667787a0845ec8bbb038fb15c773c150892bdd2",
   "tool": "ngspice 42 and calculation, models from data sheets",
   "gates": {
     "op amp model": {
@@ -62,8 +62,9 @@
       "pass": true
     },
     "crosstalk": {
-      "at_the_jacks_db": -212.8,
-      "on_the_screens_db": -82.43,
+      "at_the_jacks_db": -212.1,
+      "on_the_screens_db": -81.71,
+      "on_the_screens_db_with_22uf_at_minus_20_percent": -79.79,
       "note": "circuit only: shared bias and shared analog supply, which is the reference of the converter; tracks and the multiplexing converter add to it",
       "pass": true
     },
@@ -161,19 +162,23 @@
       "pass": true
     },
     "converter and input filter": {
-      "bus_current_ripple_ma": 0.1244,
+      "bus_current_ripple_ma": 0.147,
       "ripple_mv": {
-        "after the fuse": 0.3703,
-        "converter input": 36.94,
-        "converter output": 8.298,
-        "5 V rail": 1.159
+        "after the fuse": 0.4372,
+        "converter input": 37.03,
+        "converter output": 6.593,
+        "5 V rail": 0.9356
       },
       "coil_current_a": [
-        -0.3571,
+        -0.357,
         0.6628
       ],
       "coil_saturation_a": 2.9,
-      "output_capacitance_uf": 27.28,
+      "output_capacitance_uf": {
+        "nominal": 66,
+        "at 4.5 V": 35.31,
+        "at 4.5 V and -20 %": 28.25
+      },
       "filter_peak_ohm": 27.78,
       "converter_negative_ohm": 92.78,
       "control_loop": "NOT SIMULATED: TI gives no model of the ratio control. Coil and output capacitance are inside its table 7-2 for 3.3 to 5 V: 3.3 to 4.7 uH, 20 to 68 uF",
@@ -183,7 +188,7 @@
       "peak_a": 7.552,
       "i2t_a2s": 0.0003609,
       "highest_input_v": 13.58,
-      "soft_start_bus_current_a": 0.2564,
+      "soft_start_bus_current_a": 0.3072,
       "limits": "SS14 40 A for one half wave; converter input 17 V in operation, 19 V absolute; the fuse needs 0.3 s at 1 A to trip",
       "usb": "the 5 V rail puts 10 uF behind D3 at once, the limit of USB; the 3.2 V rail charges through the current limit of the regulator, 0.8 to 1.4 A for about 0.1 ms",
       "pass": true

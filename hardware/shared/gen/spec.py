@@ -151,6 +151,7 @@ def _power() -> Sheet:
     b.add('4.7uH', ('BUCK_SW', 'BUCK_OUT'), 'converter coil')
     b.add('22u', ('BUCK_OUT', GND), 'converter output')
     b.add('22u', ('BUCK_OUT', GND), 'converter output')
+    b.add('22u', ('BUCK_OUT', GND), 'converter output')
     b.add('48.7k', ('BUCK_OUT', 'BUCK_FB'), 'converter output voltage')
     b.add('10k', ('BUCK_FB', GND), 'converter output voltage')
     b.add('schottky', (P5V, 'BUCK_OUT'), 'USB cannot feed the converter')

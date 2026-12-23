@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "tzdm-scopes") (type "KiCad") (uri "${KIPRJMOD}/../../shared/lib/tzdm-scopes.kicad_sym") (options "") (descr "Shared library"))
+)

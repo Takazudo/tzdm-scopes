@@ -184,8 +184,8 @@ def _power(t: Trace) -> None:
     t.holds(t.pin(buck, 'bst'), 'buck.bst 100n-50V', 'converter bootstrap')
     t.between(t.pin(buck, 'bst'), switch, '100n-50V', 'converter bootstrap')
     out = t.across(switch, '4.7uH', 'converter coil')
-    t.holds(out, '4.7uH 2*22u 48.7k schottky.a', 'converter output')          # exact: only a diode leads from here to the 5 V rail
-    _count(t, out, '22u', 2)
+    t.holds(out, '4.7uH 3*22u 48.7k schottky.a', 'converter output')          # exact: only a diode leads from here to the 5 V rail
+    _count(t, out, '22u', 3)
     sense = t.pin(buck, 'fb')
     t.holds(sense, 'buck.fb 48.7k 10k', 'converter output voltage')
     t.between(sense, out, '48.7k', 'converter output voltage')

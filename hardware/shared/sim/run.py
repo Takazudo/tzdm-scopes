@@ -74,7 +74,9 @@ LOADS_3V2 = {
 LED_VF = (3.0, 2.8, 'ER-TFT1.47-2 data sheet: 3.0 V typical at 60 mA, 3.2 V maximum; 2.8 V is an assumed lower end at 15 to 25 mA')
 BUCK_LOSS = 0.20                    # W, TPS562208 figure 5-18: 0.83 at 12 V in, 0.2 A, 5 V out
 FUSE = {'hold_20C': 0.160, 'hold_50C': 0.120, 'r_min': 1.2, 'r_max': 4.5}       # 1206L016 data sheet
-C_BIAS = {'10u 50V X5R': 0.36, '22u 25V X5R': 0.62}      # share left at 11 V and at 5 V DC: Samsung characteristic curves, typical
+# Share of the capacitance left under DC, typical, from the characteristic data on Samsung's product pages (CL31A106KBHNNN, CL21A226MAQNNN).
+C_BIAS = {'10u at 11 V': 0.36, '22u at 4.5 V': 0.535, '22u at 3.2 V': 0.69}
+C22_LOW = 0.8                       # tolerance of the 22 uF part, -20 %
 
 
 def value(text: str) -> float:
@@ -106,7 +108,7 @@ def ngspice(deck: str, columns: list[str], control: str) -> 'np.ndarray':
         return np.loadtxt(Path(d) / 'out', skiprows=1)
 
 
-def inputs_deck(supply: str = '3.208', source_ohm: float = 1e3, vos: float = 0, wire: float = 0) -> str:
+def inputs_deck(supply: str = '3.208', source_ohm: float = 1e3, vos: float = 0, wire: float = 0, c22: float = 1) -> str:
     """The inputs sheet, the filter of the analog supply and the pots. Each IN jack is fed by VSn over source_ohm."""
     name = lambda net: 'open' if net is None else {'GND': '0'}.get(spec.plain(net), re.sub(r'\W', '_', spec.plain(net)).lower())
     nets, lines, amps = spec.nets(), [OPAMP, f'.param vos={vos}', f'VDD _3v2 0 {supply}'], {}
@@ -114,7 +116,7 @@ def inputs_deck(supply: str = '3.208', source_ohm: float = 1e3, vos: float = 0, 
         pin = lambda n: name(nets[p.ref, n])
         analog = sheet == 'inputs' or p.attributes['Role'] == 'filter of the analog supply'
         if analog and p.symbol in 'RC':
-            aged = 0.75 if p.symbol == 'C' and value(p.value) > 5e-6 else 1      # assumed for 22 uF X5R: tolerance and 3.2 V DC
+            aged = C_BIAS['22u at 3.2 V'] * c22 if p.symbol == 'C' and value(p.value) > 5e-6 else 1
             lines.append(f'{p.ref} {pin("1")} {pin("2")} {value(p.value) * aged:g}')
         elif p.symbol == 'PTV09A':
             lines += [f'{p.ref} {pin("3")} 0 10k']
@@ -209,10 +211,12 @@ def gate_crosstalk() -> dict:
     """Row 1 driven, all sources 1 k: level at the tips and at the converter pins of the other rows."""
     # The converter measures against the analog supply, so a pin at half supply reads (v(sig) - v(supply) / 2)
     names = [f'vdb(ch{r})' if n == 'ch' else f'db(v(sig{r})-0.5*v(_3v2a))' for r in (2, 3, 4) for n in ('ch', 'sig')] + ['vdb(sig1)', 'vdb(ch1)']
-    out = ngspice(inputs_deck() + '\n' + params(ac=(1, 0, 0, 0)), names, 'ac lin 1 10k 10k')
-    out = np.atleast_2d(out)[0]
-    tips, pins = max(out[1], out[3], out[5]) - out[8], max(out[2], out[4], out[6]) - out[7]
-    return {'at_the_jacks_db': float(tips), 'on_the_screens_db': float(pins), 'note': 'circuit only: shared bias and shared analog supply, which is the reference of the converter; tracks and the multiplexing converter add to it',
+    levels = []
+    for low in (1, C22_LOW):
+        out = np.atleast_2d(ngspice(inputs_deck(c22=low) + '\n' + params(ac=(1, 0, 0, 0)), names, 'ac lin 1 10k 10k'))[0]
+        levels.append((float(max(out[1], out[3], out[5]) - out[8]), float(max(out[2], out[4], out[6]) - out[7])))
+    (tips, pins), (_, low) = levels
+    return {'at_the_jacks_db': tips, 'on_the_screens_db': pins, 'on_the_screens_db_with_22uf_at_minus_20_percent': low, 'note': 'circuit only: shared bias and shared analog supply, which is the reference of the converter; tracks and the multiplexing converter add to it',
             'pass': bool(tips <= -80 and pins <= -80)}
 
 
@@ -292,9 +296,13 @@ def gate_current() -> dict:
                 'pass': amps < FUSE['hold_50C'] and b['usb']['current_a'] < 0.5 and b['usb']['led_each_a'] ** 2 * 68 < 0.1 and b['usb']['led_each_a'] < 0.06}
 
 
+def output_capacitors() -> int:
+    return sum(p['Role'] == 'converter output' and p['value'].startswith('22u') for p in spec.placed().values())
+
+
 def switching_deck(load: float, start: bool) -> tuple[str, float]:
     """The converter as a switch with a fixed ratio, with real coils and capacitors at their DC bias. It has no control loop."""
-    c12, c22 = 10e-6 * C_BIAS['10u 50V X5R'], 22e-6 * C_BIAS['22u 25V X5R']
+    c12, c22 = 10e-6 * C_BIAS['10u at 11 V'], 22e-6 * C_BIAS['22u at 4.5 V']
     vout = budget()['typical']['converter_v']
     t, on = 1 / 580e3, (vout + 0.02) / 11.2
     return f'''{SS14}
@@ -317,7 +325,7 @@ VG g 0 PULSE(-1 1 0 5n 5n {on * t} {t})
 .model SW2 SW(RON=0.084 ROFF=1e6 VT=0 VH=0.1)
 L2 sw l2b 4.7u IC=0
 RL2 l2b out 0.06
-C5 out oute {2 * c22} IC={vout}
+C5 out oute {output_capacitors() * c22} IC={vout}
 RC5 oute 0 3m
 DO out five SS14
 C7 five 0 9u IC={vout - 0.3}
@@ -331,16 +339,16 @@ def gate_converter() -> dict:
     pp = lambda k: float(np.ptp(out[:, k]))
     # Input filter against the negative input resistance of the converter, at the lowest bus voltage and the highest load
     high = budget()['highest']
-    c12 = 10e-6 * C_BIAS['10u 50V X5R']
+    c12 = 10e-6 * C_BIAS['10u at 11 V']
     impedance = math.sqrt(10e-6 / c12)              # of the coil and the capacitor behind it
     peak = impedance ** 2 / 0.1                     # at resonance, damped by the coil resistance alone
     negative = 10.4 ** 2 / (high['converter_v'] * high['load_5v_a'] + BUCK_LOSS)
-    c_out = 2 * 22 * C_BIAS['22u 25V X5R']
+    c_out = output_capacitors() * 22 * C_BIAS['22u at 4.5 V']
     return {'bus_current_ripple_ma': 1e3 * pp(1), 'ripple_mv': {'after the fuse': 1e3 * pp(2), 'converter input': 1e3 * pp(3), 'converter output': 1e3 * pp(4), '5 V rail': 1e3 * pp(5)},
-            'coil_current_a': [float(out[:, 6].min()), float(out[:, 6].max())], 'coil_saturation_a': 2.9, 'output_capacitance_uf': c_out,
+            'coil_current_a': [float(out[:, 6].min()), float(out[:, 6].max())], 'coil_saturation_a': 2.9, 'output_capacitance_uf': {'nominal': output_capacitors() * 22, 'at 4.5 V': c_out, 'at 4.5 V and -20 %': c_out * C22_LOW},
             'filter_peak_ohm': peak, 'converter_negative_ohm': negative,
             'control_loop': 'NOT SIMULATED: TI gives no model of the ratio control. Coil and output capacitance are inside its table 7-2 for 3.3 to 5 V: 3.3 to 4.7 uH, 20 to 68 uF',
-            'pass': pp(1) < 2e-3 and pp(4) < 0.03 and float(out[:, 6].max()) < 2.9 and peak < negative / 2 and 20 <= c_out <= 68}
+            'pass': pp(1) < 2e-3 and pp(4) < 0.03 and float(out[:, 6].max()) < 2.9 and peak < negative / 2 and c_out * C22_LOW >= 20 and output_capacitors() * 22 <= 68}
 
 
 def gate_inrush() -> dict:
@@ -350,7 +358,7 @@ def gate_inrush() -> dict:
     amps = -out[:, 1]
     energy = float(np.sum((amps[1:] ** 2 + amps[:-1] ** 2) / 2 * np.diff(out[:, 0])))
     vout = budget()['typical']['converter_v']
-    charge = (2 * 22e-6 + 10e-6 + 10e-6 + 22e-6 + 25e-6) * vout / 1e-3 * vout / 11 / 0.8      # all capacitors at nominal value within 1 ms
+    charge = (output_capacitors() * 22e-6 + 10e-6 + 10e-6 + 22e-6 + 25e-6) * vout / 1e-3 * vout / 11 / 0.8      # all capacitors at nominal value within 1 ms
     return {'peak_a': float(amps.max()), 'i2t_a2s': energy, 'highest_input_v': float(out[:, 2].max()), 'soft_start_bus_current_a': charge,
             'limits': 'SS14 40 A for one half wave; converter input 17 V in operation, 19 V absolute; the fuse needs 0.3 s at 1 A to trip',
             'usb': 'the 5 V rail puts 10 uF behind D3 at once, the limit of USB; the 3.2 V rail charges through the current limit of the regulator, 0.8 to 1.4 A for about 0.1 ms',
