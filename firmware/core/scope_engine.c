@@ -10,6 +10,7 @@
 #define TRACK_MIN (SCOPE_RATE / 16u)
 #define FAST_FALLBACK (SCOPE_RATE * 3u / 20u) /* 150 ms without a fast picture: use the normal samples */
 #define MARGIN 4u         /* samples past the right end that the curve needs */
+#define SETTLED 16u       /* the same for a window made of bins, which is moved by up to 13 samples to fit them */
 #define ONE 65536u
 #define SAMPLES_PER_MS (SCOPE_RATE / 1000u)
 
@@ -212,7 +213,7 @@ SCOPE_HOT static void hunt(const scope_engine *e, scope_channel *c, const uint16
         } else if (now >= c->level) {
             c->armed = false;
             uint64_t back = (uint64_t)crossing(c->level, before, now) + pre, at = (e->now + i) << 16;
-            if (at >= ((e->clean + 1u) << 16) + back) {
+            if (at >= ((e->clean + SETTLED) << 16) + back) {
                 c->view = at - back;
                 c->last_edge = e->now + i;
                 c->capturing = true;
@@ -232,7 +233,7 @@ SCOPE_HOT static void serve(scope_engine *e, unsigned row, const uint16_t *v, un
     if (!c->capturing && !busy && wanted && !c->flat && !e->burst_due) hunt(e, c, v, n);
     else if (!c->capturing) c->armed = false;
     if (c->capturing) {
-        if (!busy && now >= (c->view >> 16) + width + MARGIN) {
+        if (!busy && now >= (c->view >> 16) + width + SETTLED) {
             c->capturing = false;
             build_window(c, SCOPE_PIC_TRIGGERED, c->view);
         } else if (!(c->redraw && !busy)) {
@@ -242,9 +243,9 @@ SCOPE_HOT static void serve(scope_engine *e, unsigned row, const uint16_t *v, un
     if (__atomic_load_n(&c->ready, __ATOMIC_ACQUIRE)) return;
     bool lost = c->flat || now - c->last_edge > patience(c->t_step);
     if (!c->redraw && !(lost && wanted)) return;
-    if (now < e->clean + width + 2u * MARGIN) return;
+    if (now < e->clean + width + 2u * SETTLED) return;
     /* the inputs are read one after the other: input n is a quarter sample later than input n - 1 */
-    build_window(c, SCOPE_PIC_FREE, ((now - width - MARGIN) << 16) - row * (ONE / 4u));
+    build_window(c, SCOPE_PIC_FREE, ((now - width - SETTLED) << 16) - row * (ONE / 4u));
 }
 
 /* ---- all inputs ---- */

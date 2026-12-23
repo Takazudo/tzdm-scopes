@@ -33,7 +33,8 @@ fetch_firmware_tools() (
   fi
 )
 _firmware_tools=${1:-$HOME/.cache/tzdm-firmware}
-if fetch_firmware_tools "$_firmware_tools"; then
+# In a process of its own: bash ignores "set -e" in everything that a condition calls, also after a wrong checksum.
+if bash -c "$(declare -f fetch_firmware_tools); fetch_firmware_tools \"\$1\"" _ "$_firmware_tools"; then
   export PICO_SDK_PATH=$_firmware_tools/pico-sdk PICO_TOOLCHAIN_PATH=$_firmware_tools/arm
   export picotool_DIR=$_firmware_tools/picotool-installed/picotool
 else

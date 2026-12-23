@@ -67,6 +67,7 @@ static void window(void) {
 
 void screens_direction(bool flip) {
     const uint8_t value = scope_screen_direction(flip);
+    wait_idle(); /* the last bits of a frame are still leaving when screens_busy() ends */
     command(0x36, &value, 1);
 }
 

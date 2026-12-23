@@ -26,6 +26,7 @@ MUTANTS = [
     ('no curve between samples', 'core/scope_engine.c', '(int32_t)((at & 0xFFFFu) >> 6)', '0'),
     ('steps not joined', 'core/scope_engine.c', 'if (r->lo > before.hi) r->lo = before.hi;', 'if (0) {}'),
     ('no picture without an edge', 'core/scope_engine.c', 'bool lost = c->flat ||', 'bool lost = false &&'),
+    ('newest column not finished', 'core/scope_engine.c', '#define SETTLED 16u', '#define SETTLED 4u'),
     ('counter of 32 bits', 'core/scope_engine.c', 'uint64_t end = e->now / l.span', 'uint64_t end = (uint32_t)e->now / l.span'),
     ('knob works on another row', 'core/scope_engine.c', '&e->ch[knob / 2u]', '&e->ch[(knob / 2u) ^ 1u]'),
 ]

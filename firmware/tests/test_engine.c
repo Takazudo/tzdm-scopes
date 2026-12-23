@@ -340,6 +340,27 @@ static void long_run(void) {
         for (unsigned r = 1; r < SCOPE_ROWS; r++) CHECK(!memcmp(&early[r], &pic[r], sizeof pic[r]));
     }
 }
+/* The newest column must be finished, also just after the start, where memory is still empty. */
+static void newest_column(void) {
+    for (unsigned t = 5; t <= 8; t++) {
+        for (int shape = 0; shape < 2; shape++) {
+            begin(0);
+            all(t, shape ? (wave){.hz = 3.7, .shape = SINE, .volts = 5} : (wave){.shape = DC});
+            scope_push_gap(&engine, 25 * 40 + t); /* off the raster of the history */
+            int bad = 0, seen = 0;
+            for (int n = 0; n < 6000; n++) {
+                sim_run(&sim, 0.001);
+                for (unsigned r = 0; r < SCOPE_ROWS; r++) {
+                    if (!scope_take_picture(&engine, r, &pic[r]) || pic[r].kind == SCOPE_PIC_NONE) continue;
+                    seen++;
+                    float most = shape ? 5.1f : 0.1f;
+                    if (volts(pic[r].hi) > most || volts(pic[r].lo) < -most) bad++;
+                }
+            }
+            CHECK(seen > 3 && bad == 0);
+        }
+    }
+}
 static void readings(void) {
     begin(0);
     all(4, (wave){.shape = DC, .offset = 3});
@@ -369,7 +390,7 @@ static void any_input(void) {
 int main(int argc, char **argv) {
     static void (*const tests[])(void) = {triggered_shapes, curve_accuracy, no_false_ringing, without_an_edge, hysteresis,
                                           rolling, peaks, joined, sharing, gaps_stay_hidden, overrun, turning_t, long_run,
-                                          readings, any_input};
+                                          readings, any_input, newest_column};
     int count = (int)(sizeof tests / sizeof tests[0]), part = argc > 1 ? atoi(argv[1]) : 0, parts = argc > 2 ? atoi(argv[2]) : 1;
     for (int i = part; i < count; i += parts) {
         int failed = check_failed;
