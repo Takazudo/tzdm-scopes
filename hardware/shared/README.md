@@ -12,7 +12,7 @@
 | `sim/run.py` | Simulated and calculated gates of the whole circuit; writes `sim/results.json` (`--check` runs offline) |
 | `sim/plots.py` | The simulated curve of the architecture page |
 
-Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3, trimesh 5.2.6, contourpy 1.4.0, shapely 2.2.0 and fonttools 4.69.1. The simulation needs ngspice 42.
+Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3, trimesh 5.2.6, contourpy 1.4.0, shapely 2.2.0, fonttools 4.69.1 and scipy 1.18.1. The simulation needs ngspice 42.
 
 ## Frame and sides
 
