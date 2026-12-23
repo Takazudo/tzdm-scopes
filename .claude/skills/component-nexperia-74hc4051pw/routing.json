@@ -2,8 +2,8 @@
   "schema_version": 1,
   "routes": [
     {
-      "route_id": "route-74hc4051pw-118",
-      "record_id": "rec-74hc4051pw-118",
+      "route_id": "route-nexperia-74hc4051pw-118",
+      "record_id": "rec-nexperia-74hc4051pw-118",
       "aliases": {
         "mpn": [
           "74HC4051PW,118"

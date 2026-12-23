@@ -2,8 +2,8 @@
   "schema_version": 1,
   "pin_maps": [
     {
-      "pin_map_id": "pinmap-74hc4051pw-118",
-      "record_id": "rec-74hc4051pw-118",
+      "pin_map_id": "pinmap-nexperia-74hc4051pw-118",
+      "record_id": "rec-nexperia-74hc4051pw-118",
       "symbol": "74HC4051PW",
       "footprint": "TSSOP-16_4.4x5mm_P0.65mm",
       "pins": [

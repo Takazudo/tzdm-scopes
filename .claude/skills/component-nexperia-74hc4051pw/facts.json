@@ -2,9 +2,9 @@
   "schema_version": 1,
   "facts": [
     {
-      "fact_id": "fact-74hc4051pw-118-manufacturer",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-ds",
+      "fact_id": "fact-nexperia-74hc4051pw-118-manufacturer",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-ds",
       "class": "PROJECT_STATE",
       "value": "Nexperia",
       "unit": "NONE",
@@ -16,9 +16,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-orderable-identity",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-ds",
+      "fact_id": "fact-nexperia-74hc4051pw-118-orderable-identity",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-ds",
       "class": "PROJECT_STATE",
       "value": {
         "type": "74HC4051PW",
@@ -34,9 +34,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-limits",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-ds",
+      "fact_id": "fact-nexperia-74hc4051pw-118-limits",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-ds",
       "class": "ABSOLUTE_MAXIMUM",
       "value": {
         "VCC_V": "-0.5..11",
@@ -52,9 +52,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-recommended-operation",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-ds",
+      "fact_id": "fact-nexperia-74hc4051pw-118-recommended-operation",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-ds",
       "class": "RECOMMENDED_OPERATION",
       "value": {
         "VCC_V": "2..10",
@@ -69,9 +69,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-pins",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-ds",
+      "fact_id": "fact-nexperia-74hc4051pw-118-pins",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-ds",
       "class": "PROJECT_STATE",
       "value": "Y0..Y7 = 13, 14, 15, 12, 1, 5, 2, 4; Z 3; E 6 (low = on); VEE 7; GND 8; S2 9; S1 10; S0 11; VCC 16",
       "unit": "NONE",
@@ -83,9 +83,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-lcsc-identity",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-jlcpcb",
+      "fact_id": "fact-nexperia-74hc4051pw-118-lcsc-identity",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-jlcpcb",
       "class": "PROJECT_STATE",
       "value": {
         "lcsc": "C5645",
@@ -102,9 +102,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-application",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-project",
+      "fact_id": "fact-nexperia-74hc4051pw-118-application",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-project",
       "class": "PROJECT_STATE",
       "value": "Knob multiplexer: address = knob from top to bottom. Placed as tzdm-scopes-3u: U3.",
       "unit": "NONE",
@@ -116,9 +116,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-procurement",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-jlcpcb",
+      "fact_id": "fact-nexperia-74hc4051pw-118-procurement",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-jlcpcb",
       "class": "PROJECT_STATE",
       "value": "C5645: 1 per module. No parts are ordered or allocated.",
       "unit": "NONE",
@@ -130,9 +130,9 @@
       "expression": ""
     },
     {
-      "fact_id": "fact-74hc4051pw-118-mechanical-fit",
-      "record_id": "rec-74hc4051pw-118",
-      "source_id": "src-74hc4051pw-118-project",
+      "fact_id": "fact-nexperia-74hc4051pw-118-mechanical-fit",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-project",
       "class": "PROJECT_STATE",
       "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
       "unit": "NONE",

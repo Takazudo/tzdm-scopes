@@ -9,7 +9,7 @@ Run `pnpm circuit:check`, read every local JSON record, and cite fact/source IDs
 
 ## Human component reference
 
-- [rec-74hc4051pw-118](/docs/components/records/74hc4051pw-118/): Nexperia 74HC4051PW,118 (TSSOP-16)
+- [rec-nexperia-74hc4051pw-118](/docs/components/records/nexperia-74hc4051pw-118/): Nexperia 74HC4051PW,118 (TSSOP-16)
 
 See the [component catalog](/docs/components/catalog/) and [cross-component rules](/docs/components/integration/). The generated pages project only records selected in `circuit/publication/selection.json`; these JSON files remain the evidence source.
 

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "sources": [
     {
-      "source_id": "src-74hc4051pw-118-ds",
-      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-ds",
+      "record_id": "rec-nexperia-74hc4051pw-118",
       "document_title": "74HC4051; 74HCT4051 8-channel analog multiplexer/demultiplexer",
       "document_number": "74HC_HCT4051",
       "revision": "Rev. 12, 21 March 2024",
@@ -20,8 +20,8 @@
       "evidence_extract": "Nexperia product data sheet as served by the distributor. The maker's own host answers automated requests with a web page."
     },
     {
-      "source_id": "src-74hc4051pw-118-jlcpcb",
-      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-jlcpcb",
+      "record_id": "rec-nexperia-74hc4051pw-118",
       "document_title": "JLCPCB part detail C5645",
       "document_number": "C5645",
       "revision": "live listing read 2026-12-23",
@@ -41,8 +41,8 @@
       "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
     },
     {
-      "source_id": "src-74hc4051pw-118-project",
-      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-nexperia-74hc4051pw-118-project",
+      "record_id": "rec-nexperia-74hc4051pw-118",
       "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
       "document_number": "hardware/shared/gen/spec.py",
       "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",

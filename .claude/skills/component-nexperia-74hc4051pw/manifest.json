@@ -3,8 +3,8 @@
   "skill": "component-nexperia-74hc4051pw",
   "records": [
     {
-      "record_id": "rec-74hc4051pw-118",
-      "line_id": "line-74hc4051pw-118",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "line_id": "line-nexperia-74hc4051pw-118",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "74HC4051PW,118",
@@ -12,20 +12,20 @@
       "lcsc": "C5645",
       "package": "TSSOP-16",
       "source_ids": [
-        "src-74hc4051pw-118-ds",
-        "src-74hc4051pw-118-jlcpcb",
-        "src-74hc4051pw-118-project"
+        "src-nexperia-74hc4051pw-118-ds",
+        "src-nexperia-74hc4051pw-118-jlcpcb",
+        "src-nexperia-74hc4051pw-118-project"
       ],
       "fact_ids": [
-        "fact-74hc4051pw-118-manufacturer",
-        "fact-74hc4051pw-118-orderable-identity",
-        "fact-74hc4051pw-118-limits",
-        "fact-74hc4051pw-118-recommended-operation",
-        "fact-74hc4051pw-118-pins",
-        "fact-74hc4051pw-118-lcsc-identity",
-        "fact-74hc4051pw-118-application",
-        "fact-74hc4051pw-118-procurement",
-        "fact-74hc4051pw-118-mechanical-fit"
+        "fact-nexperia-74hc4051pw-118-manufacturer",
+        "fact-nexperia-74hc4051pw-118-orderable-identity",
+        "fact-nexperia-74hc4051pw-118-limits",
+        "fact-nexperia-74hc4051pw-118-recommended-operation",
+        "fact-nexperia-74hc4051pw-118-pins",
+        "fact-nexperia-74hc4051pw-118-lcsc-identity",
+        "fact-nexperia-74hc4051pw-118-application",
+        "fact-nexperia-74hc4051pw-118-procurement",
+        "fact-nexperia-74hc4051pw-118-mechanical-fit"
       ],
       "interaction_ids": [],
       "open_domains": [
