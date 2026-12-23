@@ -28,7 +28,7 @@ After a wanted change of the look, run `tests/host.sh --update` and look at `tes
 ## First start of a new board
 
 1. Open the USB serial port with any terminal. Version and commit appear.
-2. `test on`: each screen shows its number, colour bars, its knobs and its input. **The coloured square must stand at the top left** and the white frame must be complete. If all is upside down, type `flip`.
+2. `test on`: each screen shows its number, colour bars, its knobs and its input. **The coloured square must stand at the top left** and the white frame must reach all four edges. Its four corners are missing, because the glass is round there. If all is upside down, type `flip`.
 3. `knobs` while turning: clockwise must count up, and row and letter must match the panel.
 4. `status`: `late` and `overflows` must stay the same while the knobs are turned.
 
