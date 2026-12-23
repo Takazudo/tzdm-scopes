@@ -1,0 +1,207 @@
+{
+  "circuit": "a04c08d7d80521b81a7917a7fbcb5ef83955406d31b6073f03b296a4e48b0f9e",
+  "tool": "ngspice 42 and calculation, models from data sheets",
+  "gates": {
+    "op amp model": {
+      "unity_gain_hz": 8610000.0,
+      "phase_margin_deg": 59.02,
+      "slew_v_per_us": 6.5,
+      "follower_v": 4.5,
+      "data_sheet": "SBOS839N: 10 MHz, 55 degrees, 6.5 V/us",
+      "pass": true
+    },
+    "3.2 V supply": {
+      "low_v": 3.139,
+      "nominal_v": 3.208,
+      "high_v": 3.277,
+      "limits": "screen VDD 2.5 to 3.3 V in operation; RP2350 USB_OTP_VDD and VREG_AVDD 3.135 to 3.63 V, ADC_AVDD 2.97 V and more",
+      "pass": true
+    },
+    "input range": {
+      "pin_min_v": 0.09746,
+      "pin_max_v": 3.062,
+      "analog_supply_v": [
+        3.091,
+        3.228
+      ],
+      "nominal_analog_supply_v": 3.16,
+      "gain": -0.12,
+      "zero_of_supply": 0.5,
+      "zero_error_mv_at_jack": 45.0,
+      "scale_error_percent": 2.353,
+      "pass": true
+    },
+    "bandwidth": {
+      "db_at_20k": -0.08578,
+      "minus_3db_hz": 132700.0,
+      "low_frequency_gain": 0.1199,
+      "attenuation_db_at_half_the_rate": {
+        "125 kS/s": -0.7938,
+        "500 kS/s": -7.542
+      },
+      "aliasing": "a tone above half the sample rate folds down with only this much attenuation; the firmware has to average before it drops samples",
+      "pass": true
+    },
+    "load on the signal": {
+      "on": {
+        "load_ohm": 1001000.0,
+        "offset_mv_1k_source_at_0v": 1.409,
+        "current_ua_at_0v": -1.409,
+        "analog_rail_v": 3.16
+      },
+      "off": {
+        "load_ohm": 1056000.0,
+        "offset_mv_1k_source_at_0v": 0.003612,
+        "current_ua_at_0v": -0.003612,
+        "analog_rail_v": 7.158e-05
+      },
+      "pitch_cv_error_mv_0_to_5v": [
+        1.409,
+        -3.586
+      ],
+      "pass": true
+    },
+    "crosstalk": {
+      "at_the_jacks_db": -212.8,
+      "on_the_screens_db": -82.43,
+      "note": "circuit only: shared bias and shared analog supply, which is the reference of the converter; tracks and the multiplexing converter add to it",
+      "pass": true
+    },
+    "overvoltage": {
+      "-12 V, power on": {
+        "jack_current_ua": -13.41,
+        "input_node_v": 1.41,
+        "rail_lift_v": -0.000238,
+        "converter_pin_v": 3.02
+      },
+      "+12 V, power on": {
+        "jack_current_ua": 10.59,
+        "input_node_v": 1.411,
+        "rail_lift_v": 0.000238,
+        "converter_pin_v": 0.14
+      },
+      "-12 V, power off": {
+        "jack_current_ua": -11.47,
+        "input_node_v": -0.5266,
+        "rail_lift_v": -9.024e-05,
+        "converter_pin_v": 0.01983
+      },
+      "+12 V, power off": {
+        "jack_current_ua": 11.47,
+        "input_node_v": 0.5276,
+        "rail_lift_v": 0.0003636,
+        "converter_pin_v": 0.000152
+      },
+      "limit": "op amp input clamps 10 mA; 1 M 0603 resistor 75 V, 0.1 W",
+      "pass": true
+    },
+    "converter settling": {
+      "kick_lsb": 0.4551,
+      "left_after_the_next_sample_lsb": {
+        "four channels": 0.0001527,
+        "one channel": 0.07123
+      },
+      "filter_us": 1.0,
+      "gain_error_from_100k_percent": 0.1,
+      "knob_time_constant_us": 45.1,
+      "knob_settling_to_half_lsb_us": 406.4,
+      "knob_wait_us": 500,
+      "pass": true
+    },
+    "amplifier loop": {
+      "0 pF": {
+        "crossover_hz": 2213000.0,
+        "phase_margin_deg": 75.39
+      },
+      "10 pF": {
+        "crossover_hz": 1175000.0,
+        "phase_margin_deg": 71.39
+      },
+      "pass": true
+    },
+    "current and fuse": {
+      "typical": {
+        "converter_v": 4.508,
+        "five_volt_rail_v": 4.208,
+        "load_3v2_a": 0.08,
+        "led_each_a": 0.01762,
+        "load_5v_a": 0.1524,
+        "bus_v": 12.0,
+        "bus_current_a": 0.07742
+      },
+      "highest": {
+        "converter_v": 4.696,
+        "five_volt_rail_v": 4.436,
+        "load_3v2_a": 0.107,
+        "led_each_a": 0.02416,
+        "load_5v_a": 0.2057,
+        "bus_v": 11.4,
+        "bus_current_a": 0.1105
+      },
+      "usb": {
+        "led_each_a": 0.03253,
+        "current_a": 0.2394
+      },
+      "fuse_hold_a": {
+        "20 C": 0.16,
+        "40 C": 0.1333,
+        "50 C": 0.12
+      },
+      "margin_at_50C_percent": 8.624,
+      "led_limit": "60 mA per screen; 68 ohm 0603 is rated for 100 mW",
+      "resistor_mw_from_usb": 71.96,
+      "sources": {
+        "four screens": "ER-TFT1.47-2 data sheet, operating current for VDD: 8 mA typical, 10 mA maximum each",
+        "processor core": "RP2350 data sheet table 1693: 14.7 mA at VREG_VIN with one busy core; the second core, PIO and DMA are an allowance",
+        "processor pins": "calculated: 8 lines of 30 pF, clocks at 37.5 MHz and data at half of it, 3.2 V; the higher figure is for 38 pF",
+        "analog": "op amp 0.54 mA typical and 0.75 mA maximum per amplifier, eight pots of 10 k, bias divider, converter",
+        "light": "ER-TFT1.47-2 data sheet: 3.0 V typical at 60 mA, 3.2 V maximum; 2.8 V is an assumed lower end at 15 to 25 mA",
+        "converter": "TPS562208 data sheet SLVSD91D figure 5-18: 0.2 W of loss at 12 V and 0.2 A"
+      },
+      "pass": true
+    },
+    "converter and input filter": {
+      "bus_current_ripple_ma": 0.1244,
+      "ripple_mv": {
+        "after the fuse": 0.3703,
+        "converter input": 36.94,
+        "converter output": 8.298,
+        "5 V rail": 1.159
+      },
+      "coil_current_a": [
+        -0.3571,
+        0.6628
+      ],
+      "coil_saturation_a": 2.9,
+      "output_capacitance_uf": 27.28,
+      "filter_peak_ohm": 27.78,
+      "converter_negative_ohm": 92.78,
+      "control_loop": "NOT SIMULATED: TI gives no model of the ratio control. Coil and output capacitance are inside its table 7-2 for 3.3 to 5 V: 3.3 to 4.7 uH, 20 to 68 uF",
+      "pass": true
+    },
+    "inrush": {
+      "peak_a": 7.552,
+      "i2t_a2s": 0.0003609,
+      "highest_input_v": 13.58,
+      "soft_start_bus_current_a": 0.2564,
+      "limits": "SS14 40 A for one half wave; converter input 17 V in operation, 19 V absolute; the fuse needs 0.3 s at 1 A to trip",
+      "usb": "the 5 V rail puts 10 uF behind D3 at once, the limit of USB; the 3.2 V rail charges through the current limit of the regulator, 0.8 to 1.4 A for about 0.1 ms",
+      "pass": true
+    },
+    "heat": {
+      "regulator_w": {
+        "rack": 0.1383,
+        "USB": 0.1975
+      },
+      "regulator_rise_k": {
+        "rack": 23.37,
+        "USB": 33.38
+      },
+      "converter_rise_k": 18.0,
+      "ambient_c": 50,
+      "limit_c": 125,
+      "sources": "AP7365 DS32260 rev 11: SOT25 169 K/W; TPS562208 SLVSD91D thermal table",
+      "pass": true
+    }
+  }
+}
