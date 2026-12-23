@@ -55,8 +55,32 @@ static void save(const char *dir, const char *name) {
             }
     fclose(f);
 }
+/* The glass has round corners of about 24 dots radius, read from the maker's drawing, which prints no figure. */
+static int cut_by_corner(unsigned row) {
+    int cut = 0;
+    for (int x = 0; x < SCOPE_W; x++)
+        for (int y = 0; y < SCOPE_H; y++) {
+            int dx = x < 24 ? 24 - x : x >= SCOPE_W - 24 ? x - (SCOPE_W - 25) : 0;
+            int dy = y < 24 ? 24 - y : y >= SCOPE_H - 24 ? y - (SCOPE_H - 25) : 0;
+            if (dx && dy && dx * dx + dy * dy > 23 * 23 && (frame.dot[x][y] >> (4 * row) & 15u)) cut++;
+        }
+    return cut;
+}
+static bool texts_are_whole(void) {
+    static const scope_picture none;
+    int cut = 0;
+    for (unsigned row = 0; row < SCOPE_ROWS; row++)
+        for (unsigned t = 0; t < SCOPE_T_STEPS; t++) {
+            memset(&frame, 0, sizeof frame);
+            scope_draw_row(&frame, row, &none, t % SCOPE_V_STEPS, t, scope_cal_nominal());
+            cut += cut_by_corner(row);
+        }
+    if (cut) fprintf(stderr, "FAIL %d dots of the texts are behind the round corners\n", cut);
+    return !cut;
+}
 int main(int argc, char **argv) {
     if (argc != 2) return 2;
+    if (!texts_are_whole()) return 1;
     for (unsigned s = 0; s < sizeof scenes / sizeof scenes[0]; s++) {
         scope_engine_init(&engine, 0);
         sim_init(&sim, &engine);

@@ -134,6 +134,7 @@ scope_mark scope_mark_for(const scope_picture *p, unsigned v_step, scope_cal cal
     float view = (float)scope_v_volts[v_step] * (float)SCOPE_ZERO_Y / (float)SCOPE_FULL_DOTS;
     return high > view || low < -view ? SCOPE_MARK_CLIP : SCOPE_MARK_NONE;
 }
+enum { SCOPE_TEXT_X = 11, SCOPE_TEXT_Y = 7 }; /* clear of the round corners of the glass */
 SCOPE_HOT static void trace(scope_frame *f, unsigned row, const scope_picture *p, unsigned v_step, scope_cal cal) {
     /* y = top - height * dots, both in 1/65536 dot */
     float dots = (float)SCOPE_FULL_DOTS / (float)scope_v_volts[v_step] * cal.volts_per_code / (float)SCOPE_SUB;
@@ -153,11 +154,11 @@ SCOPE_HOT void scope_draw_row(scope_frame *f, unsigned row, const scope_picture 
     if (v_step >= SCOPE_V_STEPS || row >= SCOPE_ROWS) return;
     bool shown = p->kind != SCOPE_PIC_NONE && p->t_step == t_step;
     if (shown) trace(f, row, p, v_step, cal);
-    scope_draw_text(f, row, 7, 3, SCOPE_LEFT, scope_v_label(v_step));
-    scope_draw_text(f, row, SCOPE_W - 7, 3, SCOPE_RIGHT, scope_t_label(t_step));
+    scope_draw_text(f, row, SCOPE_TEXT_X, SCOPE_TEXT_Y, SCOPE_LEFT, scope_v_label(v_step));
+    scope_draw_text(f, row, SCOPE_W - SCOPE_TEXT_X, SCOPE_TEXT_Y, SCOPE_RIGHT, scope_t_label(t_step));
     scope_mark mark = shown ? scope_mark_for(p, v_step, cal) : SCOPE_MARK_NONE;
-    if (mark == SCOPE_MARK_CLIP) label(f, row, SCOPE_W / 2, 3, SCOPE_CENTRE, "CLIP", warn, SCOPE_INK_BACK);
-    if (mark == SCOPE_MARK_LIMIT) label(f, row, SCOPE_W / 2, 3, SCOPE_CENTRE, "OVER 12 V", cut_out, SCOPE_INK_WARN);
+    if (mark == SCOPE_MARK_CLIP) label(f, row, SCOPE_W / 2, SCOPE_TEXT_Y, SCOPE_CENTRE, "CLIP", warn, SCOPE_INK_BACK);
+    if (mark == SCOPE_MARK_LIMIT) label(f, row, SCOPE_W / 2, SCOPE_TEXT_Y, SCOPE_CENTRE, "OVER 12 V", cut_out, SCOPE_INK_WARN);
 }
 
 void scope_draw_test(scope_frame *f, unsigned row, const char *const line[3]) {
@@ -170,8 +171,8 @@ void scope_draw_test(scope_frame *f, unsigned row, const char *const line[3]) {
     box(f, row, 0, SCOPE_H - 1, SCOPE_W, 1, SCOPE_INK_TEXT);
     box(f, row, 0, 0, 1, SCOPE_H, SCOPE_INK_TEXT);
     box(f, row, SCOPE_W - 1, 0, 1, SCOPE_H, SCOPE_INK_TEXT);
-    box(f, row, 5, 6, 16, 16, SCOPE_INK_TRACE);
-    for (int i = 0; i < 3; i++) if (line[i]) letters(f, row, 30, 4 + 28 * i, line[i], white);
+    box(f, row, 10, 10, 16, 16, SCOPE_INK_TRACE);
+    for (int i = 0; i < 3; i++) if (line[i]) letters(f, row, 34, 4 + 28 * i, line[i], white);
 }
 
 /* ---- wire ---- */
