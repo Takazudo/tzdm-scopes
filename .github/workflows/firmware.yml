@@ -1,0 +1,55 @@
+name: firmware
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Host tests
+        run: bash firmware/tests/host.sh
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Browser demo
+        env:
+          BROWSER_CHANNEL: chrome
+          PLAYWRIGHT: ${{ runner.temp }}/browser/node_modules/playwright-core
+        run: |
+          npm install --silent --no-audit --no-fund --ignore-scripts --prefix "$RUNNER_TEMP/browser" playwright-core@1.63.0
+          bash firmware/web/build.sh
+          node firmware/web/test.mjs
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~/.cache/tzdm-firmware
+          key: firmware-tools-${{ hashFiles('firmware/tools/toolchain.sh') }}
+      - name: Compiler, Pico SDK and picotool
+        run: |
+          sudo apt-get install -y --no-install-recommends ninja-build
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install -q unicorn==2.1.4 capstone==5.0.9 setuptools
+          source firmware/tools/toolchain.sh
+          printf '%s\n' "PICO_SDK_PATH=$PICO_SDK_PATH" "PICO_TOOLCHAIN_PATH=$PICO_TOOLCHAIN_PATH" "picotool_DIR=$picotool_DIR" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
+      - name: Firmware file, wire test, processor time
+        run: bash firmware/tests/target.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: tzdm-scopes-firmware
+          path: |
+            firmware/build/tzdm-scopes.uf2
+            firmware/web/dist/index.html
+          if-no-files-found: error
+          retention-days: 30

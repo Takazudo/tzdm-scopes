@@ -1,0 +1,9 @@
+; Four screens at once. Each group of four bits goes to the data lines of screens 1 to 4, most significant bits of
+; the byte first. The screens read their line at the rising clock edge, half a clock after it has changed.
+; When there is nothing to send, the program waits at the first instruction with the clock low.
+.program screens
+.side_set 1
+.wrap_target
+    out pins, 4   side 0
+    nop           side 1
+.wrap
