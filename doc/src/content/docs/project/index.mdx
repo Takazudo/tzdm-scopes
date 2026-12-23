@@ -10,6 +10,12 @@ Takazudo Modular (tzdm) scopes. Four simple oscilloscopes stand below each other
 
 **Circuit, [board and panel](/docs/project/tzdm-scopes-3u/) are designed and pass their digital checks. The firmware exists and has never run on a board.** Nothing is ordered, built or measured. See [next actions](/docs/project/next-actions/).
 
+## Try it in the browser
+
+<iframe src="/demo/" title="Interactive front panel of tzdm-scopes: turn the knobs and choose the signals" loading="lazy" width="100%" height="1020" style={{ border: "0", display: "block" }} />
+
+Drag a knob up or down. The choice of signals is below the panel. [Open the demo alone](/demo/). The screens are drawn by the code of the firmware itself, from made-up signals.
+
 ## Each row is a complete scope
 
 | Part of a row | What it does |
@@ -20,7 +26,7 @@ Takazudo Modular (tzdm) scopes. Four simple oscilloscopes stand below each other
 | V knob | Height of the screen: ±1, ±2, ±5 or ±10 V |
 | T knob | Width of the screen: 1 ms to 10 s in 13 steps |
 
-There are no menus. Patch the module between two others: into IN, out of OUT.
+There are no menus. Patch the module between two others: into IN, out of OUT. [How to use it](/docs/project/use/) has patches, and what each step is good for.
 
 - **The scope takes almost nothing from the signal.** It loads it with 1 MΩ. The pitch voltage of a source with 1 kΩ moves by +1.4 mV at 0 V and −3.6 mV at 5 V, by calculation. That is 1.7 to 4.3 cents.
 - **Nothing in IN shows a flat line at 0 V.**
@@ -33,4 +39,6 @@ There are no menus. Patch the module between two others: into IN, out of OUT.
 | Power | 10-pin shrouded header, +12 V only: about 80 mA, at most 111 mA by calculation |
 | USB-C | Loads firmware. The module also runs from USB alone |
 
-The [architecture](/docs/architecture/) explains the circuit. The [verification](/docs/verification/) page lists what was checked and what was not.
+## Where to read on
+
+[First start](/docs/project/first-start/) covers firmware, the first power-on and calibration. The [architecture](/docs/architecture/) explains the circuit. The [verification](/docs/verification/) page lists what was checked and what was not.

@@ -1,0 +1,57 @@
+---
+title: "How to use it"
+description: "Patches for four scopes at once, what each time step is good for, and what the pictures cannot tell you."
+sidebar_position: 2
+---
+
+**Nothing is built yet.** This page describes the design and the firmware as they work in simulation.
+
+## Patch a scope between two modules
+
+Take the cable that already goes from one module to the next. Put it into IN, and a second cable from OUT to the next module. The sound does not change, and it still passes when the module has no power.
+
+**See a whole voice at once.** Four rows can follow one note through a patch:
+
+| Row | Patch it after | What you see |
+| --- | --- | --- |
+| 1 | Oscillator | Saw, pulse or sine, and its real level |
+| 2 | Filter | How the cutoff rounds the wave, and how resonance makes it ring |
+| 3 | Envelope | Attack and release as one slow curve |
+| 4 | Amplifier | The note itself: the wave inside the shape of the envelope |
+
+**See one signal at four zooms.** Chain the rows: OUT 1 to IN 2, OUT 2 to IN 3, OUT 3 to IN 4. Give every row another T. One shows a single wave, another shows the whole phrase. Each row adds a load of 1 MΩ, so four rows load the signal with 250 kΩ.
+
+## V sets the height, T sets the width
+
+| V step | Good for |
+| --- | --- |
+| ±1 V | Small control voltages, line level |
+| ±2 V | Fine movement of an envelope or a pitch voltage |
+| ±5 V | Most oscillators and audio in Eurorack |
+| ±10 V | Hot signals, gates and triggers |
+
+| T step, for the whole width | Good for |
+| --- | --- |
+| 1, 2 ms | One wave of a high tone, edges of a trigger |
+| 5, 10, 20 ms | A few waves of a normal tone |
+| 50, 100 ms | A few waves of a bass tone, modulation in the audio range |
+| 200, 500 ms | A short envelope, a clock |
+| 1, 2, 5, 10 s | Slow LFOs, sequences, sample and hold, the level of a phrase |
+
+- **Up to 500 ms the picture stands still.** It starts at a rising edge. Without an edge it runs on.
+- **From 1 s the picture rolls** like a paper strip. Turning T shows at once what is already in memory.
+- **CLIP** means that the signal leaves the picture: turn V. **OVER 12 V** means that it leaves the range the input can measure.
+
+## It is a view, not a precise meter
+
+| Limit | What it means |
+| --- | --- |
+| Accuracy | Up to 45 mV and 2.4 % of error by simulation before [calibration](/docs/project/first-start/). One dot at ±10 V is 0.12 V |
+| Fast tones | A tone above 62.5 kHz appears as a slower one that does not exist. No warning is shown |
+| Noise | Not known. Expect it to show at ±1 V first |
+| Short pulses | They stay visible in slow pictures as thin lines. Beside a row at 1 or 2 ms, a rolling row misses about one in ten pulses shorter than 3 ms |
+| Fast rows | At 1 or 2 ms the picture is renewed 13 to 28 times per second when other rows are in use |
+| Lines through moving pictures | The screens give no signal when they draw, so a line may run through a fast picture |
+| Pitch voltages | The scope loads them a little: 1.7 to 4.3 cents with a source of 1 kΩ. For exact tuning, patch around it |
+
+There is no freeze, no cursor and no X-Y view.

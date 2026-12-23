@@ -8,6 +8,7 @@ done
 python3 hardware/shared/panel/sync.py --check
 python3 hardware/shared/sim/run.py --check
 python3 hardware/shared/sim/plots.py --check
+bash verification/demo.sh
 node doc/viewer/build.mjs --self-test
 python3 verification/bom_pages.py --check
 python3 verification/bom_pages.py --self-test

@@ -47,6 +47,17 @@ The owner asked for the function. The other choices were made while planning and
 | Soft foam only | Hard foam bends the board away from the panel |
 | USB on the rear | No room on the panel. It is needed to load firmware and to calibrate |
 
+## What changed from zudo-scope10
+
+[zudo-scope10](https://github.com/Takazudo/zudo-scope10) is Takazudo's earlier design with ten channels on one screen. It was never built. This project takes over the history that keeps peaks visible in slow pictures and the idea of its calibration. The code is new.
+
+| | zudo-scope10 | tzdm-scopes |
+| --- | --- | --- |
+| Screens | One for ten channels, on a ready-made board | One bare screen for each of four channels |
+| Unplugged input | Shows +1.66 V | Shows 0 V |
+| Fastest useful tone | About 1 kHz | Above 20 kHz |
+| Trigger | Planned, not written | A rising edge, up to 500 ms |
+
 ## Exceptions
 
 The pots stand turned, with their pins under the screens. V and T are printed at the left of the knobs, because there is no room below them. The [panel style guide](https://tzdm.zudolab.dev/docs/architecture/panels/) asks for names below.
