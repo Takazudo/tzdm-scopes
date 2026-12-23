@@ -278,6 +278,7 @@ def model_faults(shift: float = 0.0) -> list[str]:
 
 def covered_names(right: float = 0.0) -> list[str]:
     """Knob names that a knob would cover, seen straight from the front."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'shared/panel'))
     import panel_art as A
     from panel import PANEL
     radius = F.POT['knob_d'] / 2
