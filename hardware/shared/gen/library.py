@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -33,7 +34,7 @@ SOURCES = {'tzdm-vcf': 'ee4cff1'}
 KICAD = ('https://gitlab.com/kicad/libraries/kicad-footprints', '10.0.9')
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 SYMBOLS = ('WQP518MA', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'PWR_FLAG')      # from tzdm-vcf
-FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
+FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()} | {own_library.PEG_HOLE})
 OFFICIAL = {'R_0402_1005Metric': 'Resistor_SMD', 'C_0402_1005Metric': 'Capacitor_SMD', 'C_0805_2012Metric': 'Capacitor_SMD', spec.CHIP_FP: 'Package_DFN_QFN',
             'SOIC-14_3.9x8.7mm_P1.27mm': 'Package_SO', 'TSSOP-16_4.4x5mm_P0.65mm': 'Package_SO', 'SOT-23-6': 'Package_TO_SOT_SMD', 'SOT-23-5': 'Package_TO_SOT_SMD',
             'Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5mm': 'Crystal', 'L_Changjiang_FNR4030S': 'Inductor_SMD', spec.USB_FP: 'Connector_USB',
@@ -68,8 +69,15 @@ def copied(sources: Path, name: str) -> tuple[bytes, dict]:
         path = f'{OFFICIAL[fp]}.pretty/{fp}.kicad_mod'
         raw = (sources / 'kicad-footprints' / path).read_bytes()
         text = raw.decode()
-        data = text.replace(block(text, '(model '), '').encode() if '(model ' in text else raw
-        return data, {'repository': 'kicad-footprints', 'from': path, 'source_sha256': sha(raw), 'change': 'model link removed'}
+        data, change = text.replace(block(text, '(model '), '') if '(model ' in text else text, 'model link removed'
+        if fp == spec.USB_FP:           # the mouth of the connector is flush with the board edge
+            for line in re.findall(r'\t\(fp_line.*?\n\t\)\n', data, re.S):
+                if '"F.SilkS"' in line and '(end 4.7 3.9)' in line and '(start -4.7 3.9)' in line:
+                    data = data.replace(line, '')
+                elif '"F.SilkS"' in line:
+                    data = data.replace(line, line.replace('4.7 3.9)', '4.7 3.4)'))
+            change += ', silkscreen ends before the board edge'
+        return data.encode(), {'repository': 'kicad-footprints', 'from': path, 'source_sha256': sha(raw), 'change': change}
     repo = 'tzdm-vcf'
     path = f'{FOLDER}/{name.replace(spec.LIB, repo)}'
     raw = show(sources, repo, path)

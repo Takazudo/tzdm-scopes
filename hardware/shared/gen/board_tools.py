@@ -29,7 +29,7 @@ _IO = pcbnew.PCB_IO_KICAD_SEXPR()
 
 # JLCPCB two- and four-layer capabilities as used by tzdm-ao (capabilities page fetched 2026-12-17); project minima at or above them.
 RULES = '''(version 1)
-(rule "track width" (constraint track_width (min 0.20mm)))
+(rule "track width" (constraint track_width (min 0.15mm)))
 (rule "clearance" (constraint clearance (min 0.15mm)))
 (rule "via size" (constraint via_diameter (min 0.5mm)))
 (rule "via hole" (condition "A.Type == 'Via'") (constraint hole_size (min 0.3mm)))
@@ -86,6 +86,7 @@ def _schematic(name: str):
         comps[c.get('ref')] = dict(value=c.findtext('value'), sheet=sheet.get('names'),
                                    file=next(p.get('value') for p in c.iter('property') if p.get('name') == 'Sheetfile'),
                                    footprint=c.findtext('footprint').split(':')[1],
+                                   bom=all(p.get('name') != 'exclude_from_bom' for p in c.iter('property')),
                                    path=sheet.get('tstamps') + c.findtext('tstamps').split()[0],
                                    fields={k: fields.get(k, '') for k in ('MPN', 'Manufacturer', 'LCSC', 'Role')})
     nets = {(n.get('ref'), n.get('pin')): net.get('name') for net in root.iter('net') for n in net.iter('node')}
@@ -118,8 +119,11 @@ def place_parts(board, name: str, positions: dict[str, tuple[float, float, float
         if c['footprint'] not in spec.FRONT_FP:
             fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
         fp.SetOrientationDegrees(rot)
+        if not c['bom']:
+            fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM)
         for pad in fp.Pads():
-            pad.SetNet(items[nets[ref, pad.GetNumber()]])
+            if pad.GetNumber():
+                pad.SetNet(items[nets[ref, pad.GetNumber()]])
         for k, v in c['fields'].items():
             fp.SetField(k, v)
             fp.GetField(k).SetVisible(False)
@@ -153,6 +157,15 @@ def outline(board, x0, y0, x1, y1):
         line(board, pcbnew.Edge_Cuts, a, b, 0.05)
 
 
+def slot(board, x0, y0, x1, y1):
+    """Milled slot with round ends, taller than wide."""
+    r, x = (x1 - x0) / 2, (x0 + x1) / 2
+    for a, b in (((x0, y1 - r), (x0, y0 + r)), ((x1, y0 + r), (x1, y1 - r))):
+        line(board, pcbnew.Edge_Cuts, a, b, 0.05)
+    for a, b, c in (((x0, y0 + r), (x, y0), (x1, y0 + r)), ((x1, y1 - r), (x, y1), (x0, y1 - r))):
+        _shape(board, pcbnew.SHAPE_T_ARC, pcbnew.Edge_Cuts, 0.05).SetArcGeometry(at(*a), at(*b), at(*c))
+
+
 def track(board, net: str, points, layer=pcbnew.B_Cu, width=0.25):
     for a, b in zip(points, points[1:]):
         t = pcbnew.PCB_TRACK(board)
@@ -164,7 +177,7 @@ def track(board, net: str, points, layer=pcbnew.B_Cu, width=0.25):
         board.Add(t)
 
 
-def via(board, net: str, x: float, y: float, diameter: float = 0.6, drill: float = 0.3) -> None:
+def via(board, net: str, x: float, y: float, diameter: float = 0.5, drill: float = 0.3) -> None:
     v = pcbnew.PCB_VIA(board)
     v.SetPosition(at(x, y))
     v.SetWidth(mm(diameter))
@@ -174,15 +187,15 @@ def via(board, net: str, x: float, y: float, diameter: float = 0.6, drill: float
     board.Add(v)
 
 
-def gnd_pour(board, x0, y0, x1, y1, clearance=0.25, thermal_gap=0.3, spoke=0.5, layers=(pcbnew.F_Cu, pcbnew.B_Cu)):
-    """GND on the given layers inside the given rectangle, with thermal reliefs for hand soldering."""
-    for layer in layers:
+def pour(board, x0, y0, x1, y1, layers, clearance=0.2, thermal_gap=0.3, spoke=0.4):
+    """Copper inside the given rectangle, with thermal reliefs for hand soldering. layers: {layer: net}."""
+    for layer, net in layers.items():
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
-        z.SetNet(board.FindNet(spec.GND))
-        z.SetZoneName(f'GND {board.GetLayerName(layer)}')
+        z.SetNet(board.FindNet(net))
+        z.SetZoneName(f'{net} {board.GetLayerName(layer)}')
         z.SetLocalClearance(mm(clearance))
-        z.SetMinThickness(mm(0.25))
+        z.SetMinThickness(mm(0.2))
         z.SetThermalReliefGap(mm(thermal_gap))
         z.SetThermalReliefSpokeWidth(mm(spoke))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
@@ -202,6 +215,17 @@ def text(board, value, x, y, layer=pcbnew.B_SilkS, size=1.0, thickness=0.15, ang
     t.SetTextAngleDegrees(angle)
     t.SetMirrored(layer in (pcbnew.B_SilkS, pcbnew.B_Fab, pcbnew.B_Cu))
     board.Add(t)
+
+
+def peg_hole(board, ref, x, y, name):
+    """Unplated hole on the front, from the library."""
+    fp = _IO.FootprintLoad(str(LIBRARY), name)
+    fp.SetFPID(pcbnew.LIB_ID(spec.LIB, name))
+    fp.SetReference(ref)
+    for item in (fp.Reference(), fp.Value()):
+        item.SetVisible(False)
+    fp.SetPosition(at(x, y))
+    board.Add(fp)
 
 
 def npth(board, ref, x, y, diameter, value):
