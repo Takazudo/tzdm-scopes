@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-xkb-ts-1187a",
+  "records": [
+    {
+      "record_id": "rec-ts-1187a-b-a-b",
+      "line_id": "line-ts-1187a-b-a-b",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection",
+      "lcsc": "C318884",
+      "package": "SMD-4P,5.1x5.1mm",
+      "source_ids": [
+        "src-ts-1187a-b-a-b-ds",
+        "src-ts-1187a-b-a-b-jlcpcb",
+        "src-ts-1187a-b-a-b-project"
+      ],
+      "fact_ids": [
+        "fact-ts-1187a-b-a-b-manufacturer",
+        "fact-ts-1187a-b-a-b-orderable-identity",
+        "fact-ts-1187a-b-a-b-ratings",
+        "fact-ts-1187a-b-a-b-land",
+        "fact-ts-1187a-b-a-b-pins",
+        "fact-ts-1187a-b-a-b-lcsc-identity",
+        "fact-ts-1187a-b-a-b-application",
+        "fact-ts-1187a-b-a-b-procurement",
+        "fact-ts-1187a-b-a-b-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "package and land",
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

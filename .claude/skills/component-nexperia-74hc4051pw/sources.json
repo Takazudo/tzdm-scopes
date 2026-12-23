@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-74hc4051pw-118-ds",
+      "record_id": "rec-74hc4051pw-118",
+      "document_title": "74HC4051; 74HCT4051 8-channel analog multiplexer/demultiplexer",
+      "document_number": "74HC_HCT4051",
+      "revision": "Rev. 12, 21 March 2024",
+      "document_date": "2024-03-21",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/272fb4689d1f86ee15feb05277595113.pdf?productCode=C5645",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "e5b40e804e4dea04b9c57ed8199afc438f5abad6e8f5e89b17b94abde60c8c97",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "Nexperia product data sheet as served by the distributor. The maker's own host answers automated requests with a web page."
+    },
+    {
+      "source_id": "src-74hc4051pw-118-jlcpcb",
+      "record_id": "rec-74hc4051pw-118",
+      "document_title": "JLCPCB part detail C5645",
+      "document_number": "C5645",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C5645",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C5645.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "ff1e62beedb0b1d3343ecbcc699a653bc3464c4b2e9e471356d34f18bc9f45e2",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C5645, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Nexperia\", \"componentCode\": \"C5645\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"74HC4051PW,118\", \"componentSpecificationEn\": \"TSSOP-16\", \"stockCount\": 97144}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "c4108ae3acf298cd8b6fc20a8b626099038c11903521395555f1c8cbc264f059",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-74hc4051pw-118-project",
+      "record_id": "rec-74hc4051pw-118",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

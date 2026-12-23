@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ao3401a",
+      "record_id": "rec-ao3401a",
+      "symbol": "PMOS",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "G",
+          "footprint_pad": "1",
+          "function": "gate (pin-1 dot)",
+          "net": "Q1: BL_P"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "S",
+          "footprint_pad": "2",
+          "function": "source",
+          "net": "Q1: +5V"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "D",
+          "footprint_pad": "3",
+          "function": "drain",
+          "net": "Q1: LEDS"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

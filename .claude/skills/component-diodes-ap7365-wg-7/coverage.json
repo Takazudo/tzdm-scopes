@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ap7365-wg-7-exact-orderable-identity",
+      "record_id": "rec-ap7365-wg-7",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ap7365-wg-7-manufacturer",
+        "fact-ap7365-wg-7-orderable-identity",
+        "fact-ap7365-wg-7-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ap7365-wg-7-electrical-limits",
+      "record_id": "rec-ap7365-wg-7",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ap7365-wg-7-absolute-maximum",
+        "fact-ap7365-wg-7-recommended-operation",
+        "fact-ap7365-wg-7-reference"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ap7365-wg-7-pinout",
+      "record_id": "rec-ap7365-wg-7",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ap7365-wg-7-pins"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ap7365-wg-7-project-operating-point",
+      "record_id": "rec-ap7365-wg-7",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-ap7365-wg-7-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ap7365-wg-7-procurement",
+      "record_id": "rec-ap7365-wg-7",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-ap7365-wg-7-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-ap7365-wg-7-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-ap7365-wg-7-mechanical-fit",
+      "record_id": "rec-ap7365-wg-7",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-ap7365-wg-7-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ap7365-wg-7-mechanical-fit"
+      ]
+    }
+  ]
+}

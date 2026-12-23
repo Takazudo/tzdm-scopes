@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cl31a106kbhnnne",
+      "record_id": "rec-cl31a106kbhnnne",
+      "symbol": "C",
+      "footprint": "C_1206_3216Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C1: +12V; C2: BUCK_IN; C8: +5V; C9: +3V2"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C1, C2, C8, C9: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cl21a226maqnnne",
+      "record_id": "rec-cl21a226maqnnne",
+      "symbol": "C",
+      "footprint": "C_0805_2012Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C5, C6, C7: BUCK_OUT; C10, C11: +3V2A"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C5, C6, C7, C10, C11: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cl10a105kb8nnnc",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C210: BIAS; C502, C504, C506, C508: +3V2"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C210, C502, C504, C506, C508: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cl05a475mp5nrnc",
+      "record_id": "rec-cl05a475mp5nrnc",
+      "symbol": "C",
+      "footprint": "C_0402_1005Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C415: +3V2; C416, C417: +1V1; C418: VREG_A"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C415, C416, C417, C418: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

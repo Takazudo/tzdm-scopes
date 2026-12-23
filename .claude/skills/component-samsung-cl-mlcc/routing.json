@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cl31a106kbhnnne",
+      "record_id": "rec-cl31a106kbhnnne",
+      "aliases": {
+        "mpn": [
+          "CL31A106KBHNNNE"
+        ],
+        "lcsc": [
+          "C13585"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "10 uF X5R capacitor"
+        ]
+      },
+      "positive": [
+        "check CL31A106KBHNNNE pinout",
+        "review the 10 uF X5R capacitor CL31A106KBHNNNE",
+        "audit C13585"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cl21a226maqnnne",
+      "record_id": "rec-cl21a226maqnnne",
+      "aliases": {
+        "mpn": [
+          "CL21A226MAQNNNE"
+        ],
+        "lcsc": [
+          "C45783"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "22 uF 25 V X5R capacitor"
+        ]
+      },
+      "positive": [
+        "check CL21A226MAQNNNE pinout",
+        "review the 22 uF 25 V X5R capacitor CL21A226MAQNNNE",
+        "audit C45783"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cl10a105kb8nnnc",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "aliases": {
+        "mpn": [
+          "CL10A105KB8NNNC"
+        ],
+        "lcsc": [
+          "C15849"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "1 uF X5R capacitor"
+        ]
+      },
+      "positive": [
+        "check CL10A105KB8NNNC pinout",
+        "review the 1 uF X5R capacitor CL10A105KB8NNNC",
+        "audit C15849"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cl05a475mp5nrnc",
+      "record_id": "rec-cl05a475mp5nrnc",
+      "aliases": {
+        "mpn": [
+          "CL05A475MP5NRNC"
+        ],
+        "lcsc": [
+          "C23733"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "4.7 uF 10 V X5R capacitor"
+        ]
+      },
+      "positive": [
+        "check CL05A475MP5NRNC pinout",
+        "review the 4.7 uF 10 V X5R capacitor CL05A475MP5NRNC",
+        "audit C23733"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

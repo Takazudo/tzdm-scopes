@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-bss138-7-f-ds",
+      "record_id": "rec-bss138-7-f",
+      "document_title": "BSS138 N-channel enhancement mode MOSFET",
+      "document_number": "DS30144",
+      "revision": "Rev. 25 - 2",
+      "document_date": "2024-06",
+      "authoritative_url": "https://www.diodes.com/assets/Datasheets/BSS138.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "c93dcb33f41424e6a446a34f4222177b3a94e7dc27d2e2efb5e39eb245de3e17",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "BSS138-7-F: 50 V, 200 mA, threshold 0.5 to 1.5 V, SOT23."
+    },
+    {
+      "source_id": "src-bss138-7-f-jlcpcb",
+      "record_id": "rec-bss138-7-f",
+      "document_title": "JLCPCB part detail C40912",
+      "document_number": "C40912",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C40912",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C40912.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "9a6224d5691661008e7f410775df0fe63aecd93342d3f47de0466d40d77b4c6d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C40912, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Diodes Incorporated\", \"componentCode\": \"C40912\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"BSS138-7-F\", \"componentSpecificationEn\": \"SOT-23\", \"stockCount\": 366909}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "2d54bbd0b99cae9a0cffc9ab5eb498a645adea20c292a2097c0f7ef77e3be465",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-bss138-7-f-project",
+      "record_id": "rec-bss138-7-f",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

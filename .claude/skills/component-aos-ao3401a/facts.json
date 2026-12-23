@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ao3401a-manufacturer",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "PROJECT_STATE",
+      "value": "Alpha & Omega Semiconductor",
+      "unit": "NONE",
+      "conditions": "exact orderable AO3401A",
+      "locator": "Page 1 (index 0) title block (ALPHA & OMEGA SEMICONDUCTOR logo, www.aosmd.com footer)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-identity",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "AO3401A",
+        "type": "30 V P-channel MOSFET",
+        "package": "SOT23"
+      },
+      "unit": "NONE",
+      "conditions": "Document title and SOT23 drawing name the exact part; the data sheet has no ordering or packing table.",
+      "locator": "Page 1 (index 0) title block and SOT23 Top View / Bottom View drawing",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-pinout",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "1": "G (pin-1 dot)",
+        "2": "S",
+        "3": "D"
+      },
+      "unit": "NONE",
+      "conditions": "The drawing labels the leads G, S and D and marks pin 1 with the dot at G; pin numbers 2/3 follow the generic SOT23 convention (the document prints no numbers).",
+      "locator": "Page 1 (index 0) SOT23 Top View drawing row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-absolute-maximum",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VDS_V": -30,
+        "VGS_V": 12,
+        "ID_A_25C": -4,
+        "ID_A_70C": -3.2,
+        "IDM_A": -27,
+        "PD_W_25C": 1.4,
+        "PD_W_70C": 0.9,
+        "TJ_TSTG_C": "-55 to 150"
+      },
+      "unit": "V / A / W / C",
+      "conditions": "TA = 25 C unless noted; ID at 25/70 C; PD based on TJ(max) 150 C with the t <= 10 s RthJA (note B)",
+      "locator": "Page 1 (index 0) Absolute Maximum Ratings table",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-thermal",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "RthJA_t10s_typ_C_per_W": 70,
+        "RthJA_t10s_max_C_per_W": 90,
+        "RthJA_steady_typ_C_per_W": 100,
+        "RthJA_steady_max_C_per_W": 125,
+        "RthJL_steady_typ_C_per_W": 63,
+        "RthJL_steady_max_C_per_W": 80
+      },
+      "unit": "C/W",
+      "conditions": "Device on 1 in2 FR-4 with 2 oz copper, still air, TA 25 C (note A); the value on this board depends on its copper (not this board).",
+      "locator": "Page 1 (index 0) Thermal Characteristics table",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-vgs-th",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min_V": -0.5,
+        "typ_V": -0.9,
+        "max_V": -1.3
+      },
+      "unit": "V",
+      "conditions": "VDS = VGS, |ID| = 250 uA, TJ 25 C",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, VGS(th) row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-rds-on",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VGS_-10V_ID_-4A_typ_mohm": 41,
+        "VGS_-10V_ID_-4A_max_mohm": 50,
+        "VGS_-10V_TJ125_typ_mohm": 62,
+        "VGS_-10V_TJ125_max_mohm": 75,
+        "VGS_-4.5V_ID_-3.5A_typ_mohm": 47,
+        "VGS_-4.5V_ID_-3.5A_max_mohm": 60,
+        "VGS_-2.5V_ID_-2.5A_typ_mohm": 60,
+        "VGS_-2.5V_ID_-2.5A_max_mohm": 85
+      },
+      "unit": "mOhm",
+      "conditions": "TJ 25 C unless noted",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, RDS(ON) rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-leakage",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IDSS_max_uA_VDS_-30V": -1,
+        "IDSS_max_uA_VDS_-30V_TJ55": -5,
+        "IGSS_max_nA_VGS_pm12V": 100
+      },
+      "unit": "uA / nA",
+      "conditions": "VGS 0 V for IDSS; VDS 0 V for IGSS",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, IDSS and IGSS rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-dynamic",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "Ciss_typ_pF": 645,
+        "Coss_typ_pF": 80,
+        "Crss_typ_pF": 55,
+        "Rg_min_ohm": 4,
+        "Rg_typ_ohm": 7.8,
+        "Rg_max_ohm": 12,
+        "Qg_10V_typ_nC": 14,
+        "Qg_4V5_typ_nC": 7,
+        "Qgs_typ_nC": 1.5,
+        "Qgd_typ_nC": 2.5
+      },
+      "unit": "pF / Ohm / nC",
+      "conditions": "Ciss/Coss/Crss at VGS 0 V, |VDS| 15 V, 1 MHz (typical only); Rg at 0 V, 1 MHz; gate charge per the table conditions",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, DYNAMIC and SWITCHING PARAMETERS rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-body-diode",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VSD_typ_V_IS_-1A": -0.7,
+        "VSD_max_V_IS_-1A": -1,
+        "IS_max_A": -2
+      },
+      "unit": "V / A",
+      "conditions": "VGS 0 V, TJ 25 C",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, VSD and IS rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-package-land",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-ds",
+      "class": "PROJECT_STATE",
+      "value": "The data sheet names SOT23 but carries no outline or land drawing; the project uses the KiCad 10.0.9 land SOT-23.",
+      "unit": "NONE",
+      "conditions": "Package outline unavailable in the retained source.",
+      "locator": "Page 1 (index 0) SOT23 drawing row (no dimensions)",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-lcsc-identity",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C15127",
+        "manufacturer": "Alpha & Omega Semiconductor",
+        "mpn": "AO3401A",
+        "variant": "listed model AO3401A, brand Alpha & Omega Semicon, package SOT-23; JLCPCB library Basic; stock 1618958 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C15127",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-application",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-project",
+      "class": "PROJECT_STATE",
+      "value": "Backlight switch. Placed as tzdm-scopes-3u: Q1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-procurement",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C15127: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3401a-mechanical-fit",
+      "record_id": "rec-ao3401a",
+      "source_id": "src-ao3401a-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "skill": "component-diodes-bss138-7-f",
+  "records": [
+    {
+      "record_id": "rec-bss138-7-f",
+      "line_id": "line-bss138-7-f",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BSS138-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C40912",
+      "package": "SOT-23",
+      "source_ids": [
+        "src-bss138-7-f-ds",
+        "src-bss138-7-f-jlcpcb",
+        "src-bss138-7-f-project"
+      ],
+      "fact_ids": [
+        "fact-bss138-7-f-manufacturer",
+        "fact-bss138-7-f-orderable-identity",
+        "fact-bss138-7-f-absolute-maximum",
+        "fact-bss138-7-f-electrical",
+        "fact-bss138-7-f-pins",
+        "fact-bss138-7-f-lcsc-identity",
+        "fact-bss138-7-f-application",
+        "fact-bss138-7-f-procurement",
+        "fact-bss138-7-f-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

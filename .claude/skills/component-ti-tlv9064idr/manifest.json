@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-tlv9064idr",
+  "records": [
+    {
+      "record_id": "rec-tlv9064idr",
+      "line_id": "line-tlv9064idr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "TLV9064IDR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C388176",
+      "package": "SOIC-14",
+      "source_ids": [
+        "src-tlv9064idr-ds",
+        "src-tlv9064idr-jlcpcb",
+        "src-tlv9064idr-project"
+      ],
+      "fact_ids": [
+        "fact-tlv9064idr-manufacturer",
+        "fact-tlv9064idr-orderable-identity",
+        "fact-tlv9064idr-absolute-maximum",
+        "fact-tlv9064idr-offset",
+        "fact-tlv9064idr-dynamics",
+        "fact-tlv9064idr-pins",
+        "fact-tlv9064idr-lcsc-identity",
+        "fact-tlv9064idr-application",
+        "fact-tlv9064idr-procurement",
+        "fact-tlv9064idr-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

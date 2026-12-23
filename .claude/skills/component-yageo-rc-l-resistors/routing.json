@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rc0603fr-07100kl",
+      "record_id": "rec-rc0603fr-07100kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-07100KL"
+        ],
+        "lcsc": [
+          "C14675"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 k 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-07100KL pinout",
+        "review the 100 k 1 % resistor RC0603FR-07100KL",
+        "audit C14675"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0722kl",
+      "record_id": "rec-rc0603fr-0722kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0722KL"
+        ],
+        "lcsc": [
+          "C114065"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "22 k 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0722KL pinout",
+        "review the 22 k 1 % resistor RC0603FR-0722KL",
+        "audit C114065"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0748k7l",
+      "record_id": "rec-rc0603fr-0748k7l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0748K7L"
+        ],
+        "lcsc": [
+          "C165749"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "48.7 k 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0748K7L pinout",
+        "review the 48.7 k 1 % resistor RC0603FR-0748K7L",
+        "audit C165749"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0710kl",
+      "record_id": "rec-rc0603fr-0710kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0710KL"
+        ],
+        "lcsc": [
+          "C98220"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 k 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0710KL pinout",
+        "review the 10 k 1 % resistor RC0603FR-0710KL",
+        "audit C98220"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0710rl",
+      "record_id": "rec-rc0603fr-0710rl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0710RL"
+        ],
+        "lcsc": [
+          "C109318"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 ohm 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0710RL pinout",
+        "review the 10 ohm 1 % resistor RC0603FR-0710RL",
+        "audit C109318"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-075k1l",
+      "record_id": "rec-rc0603fr-075k1l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-075K1L"
+        ],
+        "lcsc": [
+          "C105580"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "5.1 k 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-075K1L pinout",
+        "review the 5.1 k 1 % resistor RC0603FR-075K1L",
+        "audit C105580"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0402fr-0727rl",
+      "record_id": "rec-rc0402fr-0727rl",
+      "aliases": {
+        "mpn": [
+          "RC0402FR-0727RL"
+        ],
+        "lcsc": [
+          "C138021"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "27 ohm 1 % resistor 0402"
+        ]
+      },
+      "positive": [
+        "check RC0402FR-0727RL pinout",
+        "review the 27 ohm 1 % resistor 0402 RC0402FR-0727RL",
+        "audit C138021"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-07100rl",
+      "record_id": "rec-rc0603fr-07100rl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-07100RL"
+        ],
+        "lcsc": [
+          "C105588"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 ohm 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-07100RL pinout",
+        "review the 100 ohm 1 % resistor RC0603FR-07100RL",
+        "audit C105588"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0402fr-0733rl",
+      "record_id": "rec-rc0402fr-0733rl",
+      "aliases": {
+        "mpn": [
+          "RC0402FR-0733RL"
+        ],
+        "lcsc": [
+          "C138002"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "33 ohm 1 % resistor 0402"
+        ]
+      },
+      "positive": [
+        "check RC0402FR-0733RL pinout",
+        "review the 33 ohm 1 % resistor 0402 RC0402FR-0733RL",
+        "audit C138002"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0402fr-071kl",
+      "record_id": "rec-rc0402fr-071kl",
+      "aliases": {
+        "mpn": [
+          "RC0402FR-071KL"
+        ],
+        "lcsc": [
+          "C106235"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "1 k 1 % resistor 0402"
+        ]
+      },
+      "positive": [
+        "check RC0402FR-071KL pinout",
+        "review the 1 k 1 % resistor 0402 RC0402FR-071KL",
+        "audit C106235"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0768rl",
+      "record_id": "rec-rc0603fr-0768rl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0768RL"
+        ],
+        "lcsc": [
+          "C126362"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "68 ohm 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0768RL pinout",
+        "review the 68 ohm 1 % resistor RC0603FR-0768RL",
+        "audit C126362"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-072k2l",
+      "record_id": "rec-rc0603fr-072k2l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-072K2L"
+        ],
+        "lcsc": [
+          "C114662"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "2.2 k 1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-072K2L pinout",
+        "review the 2.2 k 1 % resistor RC0603FR-072K2L",
+        "audit C114662"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-rp2354b-manufacturer",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-ds",
+      "class": "PROJECT_STATE",
+      "value": "Raspberry Pi",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Section: title page, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-orderable-identity",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "RP2354B",
+        "package": "QFN-80, 10 x 10 mm",
+        "flash_MB": 2
+      },
+      "unit": "NONE",
+      "conditions": "The part has the die and the pinout of the RP2350B.",
+      "locator": "Section 14.8, text on RP2354, physical PDF index 1327",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-absolute-maximum",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "IOVDD_V": 3.63,
+        "DVDD_V": 1.21,
+        "pin_V": "IOVDD + 0.5",
+        "fault_tolerant_pin_V": 5.5,
+        "TJ_C": "-40..125"
+      },
+      "unit": "V / C",
+      "conditions": "Fault tolerant pins only with IOVDD present; the analog pins are standard pins.",
+      "locator": "Table 1680, physical PDF index 1335",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-converter",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "ENOB_min": 9,
+        "ENOB_typ": 9.5,
+        "input_ohm_min": 100000,
+        "input_V": "0..ADC_AVDD"
+      },
+      "unit": "NONE",
+      "conditions": "Characterised, not tested.",
+      "locator": "ADC characteristics table, physical PDF index 1338",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-sampling",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "clocks_per_sample": 96,
+        "clock_MHz": 48,
+        "capacitance_pF": 1
+      },
+      "unit": "NONE",
+      "conditions": "2 us per sample; the capacitance is given as about 1 pF.",
+      "locator": "ADC chapter, section on inputs, physical PDF index 967",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-pins",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-ds",
+      "class": "PROJECT_STATE",
+      "value": "80 pins and the ground pad 81; the full table is generated into hardware/shared/firmware-pins.json and hardware/shared/gen/spec.py",
+      "unit": "NONE",
+      "conditions": "RP2350B pinout.",
+      "locator": "Figure 153, QFN-80, physical PDF index 1331",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-lcsc-identity",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C39843328",
+        "manufacturer": "Raspberry Pi",
+        "mpn": "RP2354B",
+        "variant": "listed model RP2354B, brand Raspberry Pi, package QFN-80-EP(10x10); JLCPCB library Extended; stock 4412 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C39843328",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-application",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-project",
+      "class": "PROJECT_STATE",
+      "value": "Processor with 2 MB flash. Placed as tzdm-scopes-3u: U1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-procurement",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C39843328: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rp2354b-mechanical-fit",
+      "record_id": "rec-rp2354b",
+      "source_id": "src-rp2354b-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

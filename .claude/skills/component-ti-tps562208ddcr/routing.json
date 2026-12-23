@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-tps562208ddcr",
+      "record_id": "rec-tps562208ddcr",
+      "aliases": {
+        "mpn": [
+          "TPS562208DDCR"
+        ],
+        "lcsc": [
+          "C91301"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "4.5 V step-down converter"
+        ]
+      },
+      "positive": [
+        "check TPS562208DDCR pinout",
+        "review the 4.5 V step-down converter TPS562208DDCR",
+        "audit C91301"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

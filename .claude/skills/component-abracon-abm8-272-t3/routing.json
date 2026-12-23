@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-abm8-272-t3",
+      "record_id": "rec-abm8-272-t3",
+      "aliases": {
+        "mpn": [
+          "ABM8-272-T3"
+        ],
+        "lcsc": [
+          "C20625731"
+        ],
+        "manufacturer": [
+          "Abracon"
+        ],
+        "function": [
+          "12 MHz crystal"
+        ]
+      },
+      "positive": [
+        "check ABM8-272-T3 pinout",
+        "review the 12 MHz crystal ABM8-272-T3",
+        "audit C20625731"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

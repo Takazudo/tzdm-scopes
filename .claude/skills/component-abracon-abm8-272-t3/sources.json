@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-abm8-272-t3-ds",
+      "record_id": "rec-abm8-272-t3",
+      "document_title": "ABM8-272-T3 Ultra Miniature Ceramic SMD Crystal",
+      "document_number": "456603",
+      "revision": "Revision B, 16 September 2024",
+      "document_date": "2024-09-16",
+      "authoritative_url": "https://abracon.com/datasheets/ABM8-272-T3.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "aead22b6bd9d6f8ad4472352f70fce3ade633e90b9772ba80fabe8fd0856ae91",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "12 MHz, load 10 pF, ESR 50 ohm maximum, 3.2 x 2.5 x 0.8 mm; approved for RP2040 and RP235x."
+    },
+    {
+      "source_id": "src-abm8-272-t3-jlcpcb",
+      "record_id": "rec-abm8-272-t3",
+      "document_title": "JLCPCB part detail C20625731",
+      "document_number": "C20625731",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C20625731",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C20625731.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "5b06c1359d5d94689c5cf17dc54d697d88f7c2c57f5c3e54d9a1cf136e28bbf4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C20625731, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Abracon LLC\", \"componentCode\": \"C20625731\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"ABM8-272-T3\", \"componentSpecificationEn\": \"SMD3225-4P\", \"stockCount\": 4189}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "c4d52dfde6526ffc78956685c044f824a6bb661d6b90df001afdc411c64923ff",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-abm8-272-t3-project",
+      "record_id": "rec-abm8-272-t3",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

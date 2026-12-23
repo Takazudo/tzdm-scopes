@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-tlv9064idr-ds",
+      "record_id": "rec-tlv9064idr",
+      "document_title": "TLV906xS 10MHz, RRIO, CMOS Operational Amplifiers for Cost-Sensitive Systems",
+      "document_number": "SBOS839N",
+      "revision": "Rev. N, July 2026",
+      "document_date": "2026-07",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/tlv9064.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "886beb416b9396aeda7b289a677503edd80c3d566795d460e68df46f0251bda7",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "TLV9064 quad: 1.8 to 5.5 V, 10 MHz, 6.5 V/us, rail-to-rail input and output, SOIC-14."
+    },
+    {
+      "source_id": "src-tlv9064idr-jlcpcb",
+      "record_id": "rec-tlv9064idr",
+      "document_title": "JLCPCB part detail C388176",
+      "document_number": "C388176",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C388176",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C388176.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "757cae860c6e08d8fe2ce4321eef3cefb2168e1d22032a913bc7c29fcc6c37ca",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C388176, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Texas Instruments\", \"componentCode\": \"C388176\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"TLV9064IDR\", \"componentSpecificationEn\": \"SOIC-14\", \"stockCount\": 108267}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "e455ad01ef3107661f80851f8af9e2270e4398248daa258bd3ac2aed1bb00a26",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-tlv9064idr-project",
+      "record_id": "rec-tlv9064idr",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

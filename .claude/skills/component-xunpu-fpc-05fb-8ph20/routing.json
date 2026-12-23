@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-fpc-05fb-8ph20",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "aliases": {
+        "mpn": [
+          "FPC-05FB-8PH20"
+        ],
+        "lcsc": [
+          "C2856828"
+        ],
+        "manufacturer": [
+          "XUNPU"
+        ],
+        "function": [
+          "screen connector, 8 contacts at 0.5 mm"
+        ]
+      },
+      "positive": [
+        "check FPC-05FB-8PH20 pinout",
+        "review the screen connector, 8 contacts at 0.5 mm FPC-05FB-8PH20",
+        "audit C2856828"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

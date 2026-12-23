@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "component-abracon-abm8-272-t3",
+  "records": [
+    {
+      "record_id": "rec-abm8-272-t3",
+      "line_id": "line-abm8-272-t3",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "ABM8-272-T3",
+      "manufacturer": "Abracon",
+      "lcsc": "C20625731",
+      "package": "SMD3225-4P",
+      "source_ids": [
+        "src-abm8-272-t3-ds",
+        "src-abm8-272-t3-jlcpcb",
+        "src-abm8-272-t3-project"
+      ],
+      "fact_ids": [
+        "fact-abm8-272-t3-manufacturer",
+        "fact-abm8-272-t3-orderable-identity",
+        "fact-abm8-272-t3-electrical",
+        "fact-abm8-272-t3-body",
+        "fact-abm8-272-t3-lcsc-identity",
+        "fact-abm8-272-t3-application",
+        "fact-abm8-272-t3-procurement",
+        "fact-abm8-272-t3-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

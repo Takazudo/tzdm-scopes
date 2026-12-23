@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-aota-b201610s3r3-101-t-ds",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "document_title": "AOTA-B201610S3R3-101-T Mini molded power inductor (3.3 uH)",
+      "document_number": "AOTA-B201610S3R3-101-T",
+      "revision": "Revision A",
+      "document_date": "2024-09-13",
+      "authoritative_url": "https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "b15dcb32224c50ddf5c7643358bdef49177b451d72933d7fbb02f3756aca7827",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "3.3 uH, 140 mOhm maximum, saturation 2.4 A, 2.0 x 1.6 x 1.0 mm; approved for RP235x."
+    },
+    {
+      "source_id": "src-aota-b201610s3r3-101-t-jlcpcb",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "document_title": "JLCPCB part detail C42411119",
+      "document_number": "C42411119",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C42411119",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C42411119.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "de026c35aa14cd34973fe6146734a81ce5663a6b0f2d6722143e9be816092542",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C42411119, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Abracon LLC\", \"componentCode\": \"C42411119\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"AOTA-B201610S3R3-101-T\", \"componentSpecificationEn\": \"0806\", \"stockCount\": 6206}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "4d1de1c91b799c481d9ea1e02711e15ac2491a46dcd94ea921c2d7879173873d",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-aota-b201610s3r3-101-t-project",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

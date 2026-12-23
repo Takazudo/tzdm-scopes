@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-manufacturer",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-ds",
+      "class": "PROJECT_STATE",
+      "value": "XUNPU",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-orderable-identity",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "FPC-05FB-8PH20",
+        "contacts": 8
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Part number table, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-body",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "height_mm": 2.0,
+        "height_open_mm": 3.0,
+        "depth_mm": 4.9,
+        "width_mm": 7.5,
+        "insertion_mm": 2.1
+      },
+      "unit": "mm",
+      "conditions": "As printed.",
+      "locator": "Outline figure, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-land",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pads_mm": "8 x 0.30 x 1.20, pitch 0.5",
+        "mounts_mm": "2 x 2.0 x 1.8, 6.6 apart, 3.25 below the pads"
+      },
+      "unit": "mm",
+      "conditions": "As printed.",
+      "locator": "Recommended layout figure, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-pins",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-ds",
+      "class": "PROJECT_STATE",
+      "value": "Contacts on both sides of the tail, so either face of the tail connects. The project numbers pad 1 for contact 1 of the screen.",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section figure, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-lcsc-identity",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2856828",
+        "manufacturer": "XUNPU",
+        "mpn": "FPC-05FB-8PH20",
+        "variant": "listed model FPC-05FB-8PH20, brand XUNPU, package SMD,P=0.5mm,Surface Mount，Right Angle; JLCPCB library Extended; stock 8388 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C2856828",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-application",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-project",
+      "class": "PROJECT_STATE",
+      "value": "Screen 1: 1 LEDA, 2 GND, 3 RESET, 4 RS, 5 SDA, 6 SCL, 7 VDD, 8 CS; screen 2: 1 LEDA, 2 GND, 3 RESET, 4 RS, 5 SDA, 6 SCL, 7 VDD, 8 CS; screen 3: 1 LEDA, 2 GND, 3 RESET, 4 RS, 5 SDA, 6 SCL, 7 VDD, 8 CS; screen 4: 1 LEDA, 2 GND, 3 RESET, 4 RS, 5 SDA, 6 SCL, 7 VDD, 8 CS. Placed as tzdm-scopes-3u: J11, J12, J13, J14.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-procurement",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C2856828: 4 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fpc-05fb-8ph20-mechanical-fit",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "source_id": "src-fpc-05fb-8ph20-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

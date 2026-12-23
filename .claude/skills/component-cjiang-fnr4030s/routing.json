@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-fnr4030s100mt",
+      "record_id": "rec-fnr4030s100mt",
+      "aliases": {
+        "mpn": [
+          "FNR4030S100MT"
+        ],
+        "lcsc": [
+          "C167879"
+        ],
+        "manufacturer": [
+          "Changjiang Microelectronics Tech"
+        ],
+        "function": [
+          "coil of the input filter"
+        ]
+      },
+      "positive": [
+        "check FNR4030S100MT pinout",
+        "review the coil of the input filter FNR4030S100MT",
+        "audit C167879"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-fnr4030s4r7mt",
+      "record_id": "rec-fnr4030s4r7mt",
+      "aliases": {
+        "mpn": [
+          "FNR4030S4R7MT"
+        ],
+        "lcsc": [
+          "C167874"
+        ],
+        "manufacturer": [
+          "Changjiang Microelectronics Tech"
+        ],
+        "function": [
+          "coil of the 4.5 V converter"
+        ]
+      },
+      "positive": [
+        "check FNR4030S4R7MT pinout",
+        "review the coil of the 4.5 V converter FNR4030S4R7MT",
+        "audit C167874"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

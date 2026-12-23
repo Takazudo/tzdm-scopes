@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-er-tft1-47-2-ds",
+      "record_id": "rec-er-tft1-47-2",
+      "document_title": "ER-TFT1.47-2 TFT LCD Display Datasheet",
+      "document_number": "ER-TFT1.47-2",
+      "revision": "not stated in source",
+      "document_date": "2026-06-22 (PDF creation date)",
+      "authoritative_url": "https://www.buydisplay.com/download/manual/ER-TFT1.47-2_Datasheet.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "aa080d81edfd1544f18b2aa0be4174667e5b0bb5460d34f0de4ac00fc663a4e6",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Section: title page",
+      "evidence_extract": "1.47 inch 172 x 320 IPS module, 4-line serial interface, 8-contact 0.5 mm tail, no connector named."
+    },
+    {
+      "source_id": "src-er-tft1-47-2-project",
+      "record_id": "rec-er-tft1-47-2",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

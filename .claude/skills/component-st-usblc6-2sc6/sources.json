@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-usblc6-2sc6-ds",
+      "record_id": "rec-usblc6-2sc6",
+      "document_title": "USBLC6-2 Very low capacitance ESD protection",
+      "document_number": "DS4260",
+      "revision": "Rev 7",
+      "document_date": "2021-12",
+      "authoritative_url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "USBLC6-2SC6 in SOT23-6L: two lines and VBUS, 3.5 pF maximum to GND, 17 V clamping at 5 A."
+    },
+    {
+      "source_id": "src-usblc6-2sc6-jlcpcb",
+      "record_id": "rec-usblc6-2sc6",
+      "document_title": "JLCPCB part detail C7519",
+      "document_number": "C7519",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C7519",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C7519.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "9f62eff2fbaca9aae6c6953a111001c5944d3cf62ae2601e4d931772c7f430ff",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C7519, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"STMicroelectronics\", \"componentCode\": \"C7519\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"USBLC6-2SC6\", \"componentSpecificationEn\": \"SOT-23-6L\", \"stockCount\": 38073}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "11877115902c47a0453fb6667036db33b337f6fb26be3e6228f1db614c4be7ca",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-usblc6-2sc6-project",
+      "record_id": "rec-usblc6-2sc6",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

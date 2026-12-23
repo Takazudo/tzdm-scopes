@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ao3401a-exact-orderable-identity",
+      "record_id": "rec-ao3401a",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Manufacturer data sheet names the exact part; JLCPCB lists the same MPN and brand under the LCSC code.",
+      "fact_ids": [
+        "fact-ao3401a-manufacturer",
+        "fact-ao3401a-identity",
+        "fact-ao3401a-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ao3401a-pinout",
+      "record_id": "rec-ao3401a",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Lead functions G/S/D and the pin-1 dot are on the manufacturer drawing; numbers 2/3 follow the generic SOT23 convention.",
+      "fact_ids": [
+        "fact-ao3401a-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ao3401a-electrical-limits",
+      "record_id": "rec-ao3401a",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Absolute maximum, thermal, threshold, on-resistance, leakage and body-diode rows are primary-source.",
+      "fact_ids": [
+        "fact-ao3401a-absolute-maximum",
+        "fact-ao3401a-thermal",
+        "fact-ao3401a-vgs-th",
+        "fact-ao3401a-rds-on",
+        "fact-ao3401a-leakage",
+        "fact-ao3401a-body-diode"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ao3401a-package-and-land",
+      "record_id": "rec-ao3401a",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No package outline in the retained data sheet; the land is the reused KiCad IPC SOT-23.",
+      "fact_ids": [
+        "fact-ao3401a-package-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-ao3401a-package-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-ao3401a-project-operating-point",
+      "record_id": "rec-ao3401a",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-ao3401a-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ao3401a-procurement",
+      "record_id": "rec-ao3401a",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-ao3401a-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-ao3401a-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-ao3401a-mechanical-fit",
+      "record_id": "rec-ao3401a",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-ao3401a-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ao3401a-mechanical-fit"
+      ]
+    }
+  ]
+}

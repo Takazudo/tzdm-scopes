@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "component-abracon-aota-b201610s3r3",
+  "records": [
+    {
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "line_id": "line-aota-b201610s3r3-101-t",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "AOTA-B201610S3R3-101-T",
+      "manufacturer": "Abracon",
+      "lcsc": "C42411119",
+      "package": "0806",
+      "source_ids": [
+        "src-aota-b201610s3r3-101-t-ds",
+        "src-aota-b201610s3r3-101-t-jlcpcb",
+        "src-aota-b201610s3r3-101-t-project"
+      ],
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-manufacturer",
+        "fact-aota-b201610s3r3-101-t-orderable-identity",
+        "fact-aota-b201610s3r3-101-t-electrical",
+        "fact-aota-b201610s3r3-101-t-body",
+        "fact-aota-b201610s3r3-101-t-lcsc-identity",
+        "fact-aota-b201610s3r3-101-t-application",
+        "fact-aota-b201610s3r3-101-t-procurement",
+        "fact-aota-b201610s3r3-101-t-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-hro-type-c-31-m-12",
+  "records": [
+    {
+      "record_id": "rec-type-c-31-m-12",
+      "line_id": "line-type-c-31-m-12",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "TYPE-C-31-M-12",
+      "manufacturer": "Korean Hroparts Elec",
+      "lcsc": "C165948",
+      "package": "SMD",
+      "source_ids": [
+        "src-type-c-31-m-12-ds",
+        "src-type-c-31-m-12-jlcpcb",
+        "src-type-c-31-m-12-project"
+      ],
+      "fact_ids": [
+        "fact-type-c-31-m-12-manufacturer",
+        "fact-type-c-31-m-12-orderable-identity",
+        "fact-type-c-31-m-12-ratings",
+        "fact-type-c-31-m-12-land",
+        "fact-type-c-31-m-12-pins",
+        "fact-type-c-31-m-12-lcsc-identity",
+        "fact-type-c-31-m-12-application",
+        "fact-type-c-31-m-12-procurement",
+        "fact-type-c-31-m-12-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "package and land",
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

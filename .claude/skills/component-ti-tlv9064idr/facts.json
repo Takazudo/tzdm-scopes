@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-tlv9064idr-manufacturer",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-orderable-identity",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "TLV9064IDR",
+        "package": "SOIC (D), 14 pins, reel"
+      },
+      "unit": "NONE",
+      "conditions": "Package option addendum.",
+      "locator": "Package option addendum, row TLV9064IDR, physical PDF index 36",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-absolute-maximum",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "supply_V": 6,
+        "input_V": "(V-) - 0.5 .. (V+) + 0.5",
+        "input_mA": 10,
+        "TJ_C": 150
+      },
+      "unit": "V / mA / C",
+      "conditions": "Inputs are clamped to both supplies by diodes; limit the current to 10 mA.",
+      "locator": "Section 6.1 table and note 2, physical PDF index 9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-offset",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "max_25C_mV": 1.6,
+        "max_mV": 2
+      },
+      "unit": "mV",
+      "conditions": "VS 5 V; the second figure from -40 to 125 C.",
+      "locator": "Section: electrical characteristics, input offset voltage, physical PDF index 12",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-dynamics",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-ds",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "GBP_MHz": 10,
+        "phase_margin_deg": 55,
+        "slew_V_per_us": 6.5,
+        "CID_pF": 2,
+        "CIC_pF": 4
+      },
+      "unit": "NONE",
+      "conditions": "Typical values at 5 V; this module runs the part from 3.2 V.",
+      "locator": "Section: electrical characteristics, frequency response and input capacitance, physical PDF index 12",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-pins",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 OUT1, 2 IN1-, 3 IN1+, 4 V+, 5 IN2+, 6 IN2-, 7 OUT2, 8 OUT3, 9 IN3-, 10 IN3+, 11 V-, 12 IN4+, 13 IN4-, 14 OUT4",
+      "unit": "NONE",
+      "conditions": "D package, top view.",
+      "locator": "TLV9064 D package drawing and table Pin Functions: TLV9064, physical PDF index 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-lcsc-identity",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C388176",
+        "manufacturer": "Texas Instruments",
+        "mpn": "TLV9064IDR",
+        "variant": "listed model TLV9064IDR, brand Texas Instruments, package SOIC-14; JLCPCB library Extended; stock 108267 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C388176",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-application",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-project",
+      "class": "PROJECT_STATE",
+      "value": "Input amplifier of row 1. Placed as tzdm-scopes-3u: U2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-procurement",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C388176: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tlv9064idr-mechanical-fit",
+      "record_id": "rec-tlv9064idr",
+      "source_id": "src-tlv9064idr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

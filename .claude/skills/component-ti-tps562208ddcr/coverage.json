@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-tps562208ddcr-exact-orderable-identity",
+      "record_id": "rec-tps562208ddcr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-tps562208ddcr-manufacturer",
+        "fact-tps562208ddcr-orderable-identity",
+        "fact-tps562208ddcr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tps562208ddcr-electrical-limits",
+      "record_id": "rec-tps562208ddcr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-tps562208ddcr-absolute-maximum",
+        "fact-tps562208ddcr-recommended-operation",
+        "fact-tps562208ddcr-thermal"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tps562208ddcr-pinout",
+      "record_id": "rec-tps562208ddcr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-tps562208ddcr-pins"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tps562208ddcr-project-operating-point",
+      "record_id": "rec-tps562208ddcr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-tps562208ddcr-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tps562208ddcr-procurement",
+      "record_id": "rec-tps562208ddcr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-tps562208ddcr-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-tps562208ddcr-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-tps562208ddcr-mechanical-fit",
+      "record_id": "rec-tps562208ddcr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-tps562208ddcr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-tps562208ddcr-mechanical-fit"
+      ]
+    }
+  ]
+}

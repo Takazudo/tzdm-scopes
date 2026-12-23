@@ -1,0 +1,63 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and what has not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files, simulations and calculations. There are no bench measurements.
+
+## The circuit meets all simulation limits
+
+`python3 hardware/shared/sim/run.py` simulates the circuit in ngspice 42. The numbers are in `hardware/shared/sim/results.json`.
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| Voltage at the converter, −12 to +12 V, all tolerances | 0.05 to 3.25 V | 0.10 to 3.06 V |
+| Response at 20 kHz | −1 dB or better | −0.09 dB |
+| −3 dB point | 100 kHz or more | 133 kHz |
+| Load on the signal, module on and off | 0.99 MΩ or more | 1.00 and 1.06 MΩ |
+| Error of a pitch voltage, source of 1 kΩ | reported | +1.4 mV at 0 V, −3.6 mV at 5 V |
+| Crosstalk between the screens at 10 kHz | −80 dB or better | −81.7 dB; **−79.8 dB if the 22 µF capacitors are at their lower tolerance** |
+| ±12 V on all jacks, module on and off | 10 mA into the op amp; no supply lifted | 14 µA; below 1 mV |
+| Converter pin after a sample | half a step | 0.46 step |
+| Knob voltage after the multiplexer changes | settled within the wait of 500 µs | 406 µs |
+| Phase margin of the input amplifiers | 45 degrees or more | 71 degrees |
+| Ripple current in the +12 V supply | reported | 0.15 mA |
+| Ripple at the converter output | reported | 7 mV |
+| Current from +12 V | 120 mA, the fuse at 50 °C | 77 mA typical, 111 mA highest |
+| Current from USB | 500 mA | 239 mA |
+| Peak current when the rack is switched on | 40 A, the diode | 7.6 A for microseconds |
+| Hottest part above the air | reported | 33 K, the 3.2 V regulator on USB |
+
+## What the simulation does not cover
+
+- **No maker's models.** The op amp, the diodes and the converter are written from data sheet figures.
+- **The control loop of the converter was NOT RUN.** Texas Instruments gives no model of it. The coil and the capacitors are inside the maker's table for this output voltage.
+- **The current of the processor is an estimate.** The data sheet gives 14.7 mA for one busy core. The second core and the fast screen lines are added by calculation, so 111 mA is not a measured maximum. Its distance to the fuse is only 9 %.
+- **The multiplexer has no resistance figure for 3.2 V.** 1 kΩ is assumed.
+- **Crosstalk covers the circuit only.** Tracks on the board and the converter inside the processor add to it.
+- **USB:** the capacitors behind the 3.2 V regulator charge at up to 1.4 A for about 0.1 ms. This is above the guideline of USB for a device that has just been plugged in.
+
+## The schematics pass their checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding |
+| Netlist | The whole circuit is traced from the jacks, the header and the USB jack by data sheet pin numbers |
+| Pin table of the firmware | It agrees with the circuit |
+
+71 deliberately broken copies must be rejected, such as two exchanged rows, a reversed knob, a screen connector turned round, or USB that can feed the rack.
+
+`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Board and panel | In work |
+| Signals between this module and the others | The hub does not know the module yet. `circuit/jacks.json` is ready |
+| Contacts of the screen | No screen bought |
+| Current, noise, start-up, accuracy | No board exists |

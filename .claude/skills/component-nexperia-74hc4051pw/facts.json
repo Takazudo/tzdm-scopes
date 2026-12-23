@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-74hc4051pw-118-manufacturer",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Distributor copy of the Nexperia sheet.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-orderable-identity",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "type": "74HC4051PW",
+        "package": "TSSOP16, SOT403-1",
+        "packing": "118 is not explained in the sheet"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Table 1 ordering information, row 74HC4051PW, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-limits",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCC_V": "-0.5..11",
+        "switch_mA": 25,
+        "clamp_mA": 20
+      },
+      "unit": "V / mA",
+      "conditions": "Referenced to GND.",
+      "locator": "Table 4 limiting values, physical PDF index 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-recommended-operation",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VCC_V": "2..10",
+        "switch_V": "VEE..VCC"
+      },
+      "unit": "V",
+      "conditions": "The sheet gives on-resistance limits at 4.5 V and more, and none for 3.2 V.",
+      "locator": "Table 5, physical PDF index 5",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-pins",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-ds",
+      "class": "PROJECT_STATE",
+      "value": "Y0..Y7 = 13, 14, 15, 12, 1, 5, 2, 4; Z 3; E 6 (low = on); VEE 7; GND 8; S2 9; S1 10; S0 11; VCC 16",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Table 2 pin description, physical PDF index 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-lcsc-identity",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C5645",
+        "manufacturer": "Nexperia",
+        "mpn": "74HC4051PW,118",
+        "variant": "listed model 74HC4051PW,118, brand Nexperia, package TSSOP-16; JLCPCB library Extended; stock 97144 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C5645",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-application",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-project",
+      "class": "PROJECT_STATE",
+      "value": "Knob multiplexer: address = knob from top to bottom. Placed as tzdm-scopes-3u: U3.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-procurement",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C5645: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-74hc4051pw-118-mechanical-fit",
+      "record_id": "rec-74hc4051pw-118",
+      "source_id": "src-74hc4051pw-118-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

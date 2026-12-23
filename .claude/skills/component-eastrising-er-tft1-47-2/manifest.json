@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "component-eastrising-er-tft1-47-2",
+  "records": [
+    {
+      "record_id": "rec-er-tft1-47-2",
+      "line_id": "line-er-tft1-47-2",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "ER-TFT1.47-2",
+      "manufacturer": "EastRising",
+      "lcsc": "",
+      "package": "1.47 inch module with 8-contact 0.5 mm tail",
+      "source_ids": [
+        "src-er-tft1-47-2-ds",
+        "src-er-tft1-47-2-project"
+      ],
+      "fact_ids": [
+        "fact-er-tft1-47-2-manufacturer",
+        "fact-er-tft1-47-2-orderable-identity",
+        "fact-er-tft1-47-2-limits",
+        "fact-er-tft1-47-2-electrical",
+        "fact-er-tft1-47-2-light",
+        "fact-er-tft1-47-2-pins",
+        "fact-er-tft1-47-2-contact-side",
+        "fact-er-tft1-47-2-application",
+        "fact-er-tft1-47-2-procurement",
+        "fact-er-tft1-47-2-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

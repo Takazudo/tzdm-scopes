@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-74hc4051pw-118-exact-orderable-identity",
+      "record_id": "rec-74hc4051pw-118",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-74hc4051pw-118-manufacturer",
+        "fact-74hc4051pw-118-orderable-identity",
+        "fact-74hc4051pw-118-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-74hc4051pw-118-manufacturer",
+        "fact-74hc4051pw-118-orderable-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-74hc4051pw-118-electrical-limits",
+      "record_id": "rec-74hc4051pw-118",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-74hc4051pw-118-limits",
+        "fact-74hc4051pw-118-recommended-operation"
+      ],
+      "blocking_fact_ids": [
+        "fact-74hc4051pw-118-limits",
+        "fact-74hc4051pw-118-recommended-operation"
+      ]
+    },
+    {
+      "coverage_id": "cov-74hc4051pw-118-pinout",
+      "record_id": "rec-74hc4051pw-118",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-74hc4051pw-118-pins"
+      ],
+      "blocking_fact_ids": [
+        "fact-74hc4051pw-118-pins"
+      ]
+    },
+    {
+      "coverage_id": "cov-74hc4051pw-118-project-operating-point",
+      "record_id": "rec-74hc4051pw-118",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-74hc4051pw-118-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-74hc4051pw-118-procurement",
+      "record_id": "rec-74hc4051pw-118",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-74hc4051pw-118-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-74hc4051pw-118-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-74hc4051pw-118-mechanical-fit",
+      "record_id": "rec-74hc4051pw-118",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-74hc4051pw-118-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-74hc4051pw-118-mechanical-fit"
+      ]
+    }
+  ]
+}
