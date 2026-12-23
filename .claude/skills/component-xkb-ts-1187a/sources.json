@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ts-1187a-b-a-b-ds",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "document_title": "XKB Industrial Precision drawing TS-1187A-X-X-X",
+      "document_number": "TS-1187A-X-X-X",
+      "revision": "A0",
+      "document_date": "2020-01-09 (PDF creation date)",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "64b75233cadaceb75ab3f3e33b532af8d04de98821c910ea13eb76c5fd1eed34",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Title block",
+      "evidence_extract": "5.1 x 5.1 mm button; A-B joined, C-D joined, contact between the pairs; read from the page image."
+    },
+    {
+      "source_id": "src-ts-1187a-b-a-b-jlcpcb",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "document_title": "JLCPCB part detail C318884",
+      "document_number": "C318884",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C318884",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C318884.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "66ee23373d36c3313a7d224d2d75f3e2076401341ed5acc07864db67441237c1",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C318884, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"XKB Connection\", \"componentCode\": \"C318884\", \"componentLibraryType\": \"base\", \"componentModelEn\": \"TS-1187A-B-A-B\", \"componentSpecificationEn\": \"SMD-4P,5.1x5.1mm\", \"stockCount\": 618730}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "6795c2d35daf8c564ded20074fb01cb9385a8d59892fe8a685f43e98e5ef95be",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-ts-1187a-b-a-b-project",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rp2354b",
+      "record_id": "rec-rp2354b",
+      "aliases": {
+        "mpn": [
+          "RP2354B"
+        ],
+        "lcsc": [
+          "C39843328"
+        ],
+        "manufacturer": [
+          "Raspberry Pi"
+        ],
+        "function": [
+          "processor with 2 MB flash"
+        ]
+      },
+      "positive": [
+        "check RP2354B pinout",
+        "review the processor with 2 MB flash RP2354B",
+        "audit C39843328"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

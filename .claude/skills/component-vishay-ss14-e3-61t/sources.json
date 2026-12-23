@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ss14-e3-61t-ds",
+      "record_id": "rec-ss14-e3-61t",
+      "document_title": "SS12, SS13, SS14, SS15, SS16 Surface-Mount Schottky Barrier Rectifier",
+      "document_number": "88746",
+      "revision": "Revision 23-Apr-2020",
+      "document_date": "23 April 2020",
+      "authoritative_url": "https://www.vishay.com/docs/88746/ss12.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "b32a2d93d2d2cf9f48d6cf678ab03713956b7501029c0424c6a554425df562da",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1",
+      "locator": "Page 1 MAXIMUM RATINGS table SS14 column and package figure",
+      "evidence_extract": "SS14: VRRM 40 V, IF(AV) 1.0 A, IFSM 40 A, TJ -65..150 C; color band denotes cathode; base P/N-E3 RoHS commercial grade; 61T = 7 in reel of 1800."
+    },
+    {
+      "source_id": "src-ss14-e3-61t-jlcpcb",
+      "record_id": "rec-ss14-e3-61t",
+      "document_title": "JLCPCB part detail C47460",
+      "document_number": "C47460",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C47460",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C47460.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "d3b43bb48754ba685d8f5ac0b271569d9c3359e0472a501433a568747d70a764",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C47460, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Vishay Intertech\", \"componentCode\": \"C47460\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"SS14-E3/61T\", \"componentSpecificationEn\": \"SMA(DO-214AC)\", \"stockCount\": 98609}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "cb57f90409bb669677d75656a125ff4d1d747f66fdc05c5569bf7a74bac98955",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-ss14-e3-61t-project",
+      "record_id": "rec-ss14-e3-61t",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "c7c8a99ad7cc3394d5490d3f2879df4e4107297d",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "dc8cc96d0810e560752c03c443825a676f53742d5d6562d6fa7152007f52a69b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

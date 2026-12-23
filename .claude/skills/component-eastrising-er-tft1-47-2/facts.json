@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-er-tft1-47-2-manufacturer",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "PROJECT_STATE",
+      "value": "EastRising",
+      "unit": "NONE",
+      "conditions": "Sold by buydisplay.com.",
+      "locator": "Section: title page, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-orderable-identity",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "ER-TFT1.47-2"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section: title page, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-limits",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VDD_V": "-0.3..4.6",
+        "logic_V": "-0.3..VDD + 0.3"
+      },
+      "unit": "V",
+      "conditions": "As printed.",
+      "locator": "Section 4.2, physical PDF index 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-electrical",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VDD_V": "2.5..3.3",
+        "VIH": "0.7 VDD",
+        "VIL": "0.3 VDD",
+        "IDD_typ_mA": 8,
+        "IDD_max_mA": 10
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section 4.3, physical PDF index 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-light",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "Vf_typ_V": 3.0,
+        "Vf_max_V": 3.2,
+        "If_typ_mA": 45,
+        "If_max_mA": 60
+      },
+      "unit": "NONE",
+      "conditions": "Forward voltage at 60 mA; no minimum is given.",
+      "locator": "Section 4.4, physical PDF index 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-pins",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 LEDA, 2 GND, 3 RESET, 4 RS, 5 SDA, 6 SCL, 7 VDD, 8 CS",
+      "unit": "NONE",
+      "conditions": "The side of the tail that carries the contacts and the end of contact 1 are read from the drawing. A bought screen has not been looked at.",
+      "locator": "Section 4.1, physical PDF index 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-contact-side",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-ds",
+      "class": "PROJECT_STATE",
+      "value": "Contacts on the front side of the tail, contact 1 at the bottom with the tail to the right",
+      "unit": "NONE",
+      "conditions": "HOLD: compare with a bought screen before a board is ordered.",
+      "locator": "Outline drawing, section 3, physical PDF index 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-application",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-project",
+      "class": "PROJECT_STATE",
+      "value": "Four per module, plugged into J11 to J14 by hand. Not on the board, so it has no reference.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-procurement",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-project",
+      "class": "PROJECT_STATE",
+      "value": "No order code adopted: 4 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-er-tft1-47-2-mechanical-fit",
+      "record_id": "rec-er-tft1-47-2",
+      "source_id": "src-er-tft1-47-2-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

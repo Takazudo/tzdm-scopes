@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "component-aos-ao3401a",
+  "records": [
+    {
+      "record_id": "rec-ao3401a",
+      "line_id": "line-ao3401a",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "AO3401A",
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "lcsc": "C15127",
+      "package": "SOT-23",
+      "source_ids": [
+        "src-ao3401a-ds",
+        "src-ao3401a-jlcpcb",
+        "src-ao3401a-project"
+      ],
+      "fact_ids": [
+        "fact-ao3401a-manufacturer",
+        "fact-ao3401a-identity",
+        "fact-ao3401a-pinout",
+        "fact-ao3401a-absolute-maximum",
+        "fact-ao3401a-thermal",
+        "fact-ao3401a-vgs-th",
+        "fact-ao3401a-rds-on",
+        "fact-ao3401a-leakage",
+        "fact-ao3401a-dynamic",
+        "fact-ao3401a-body-diode",
+        "fact-ao3401a-package-land",
+        "fact-ao3401a-lcsc-identity",
+        "fact-ao3401a-application",
+        "fact-ao3401a-procurement",
+        "fact-ao3401a-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

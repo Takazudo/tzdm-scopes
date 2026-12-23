@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-rp2354b",
+      "record_id": "rec-rp2354b",
+      "symbol": "RP2354B",
+      "footprint": "QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "GPIO4",
+          "footprint_pad": "1",
+          "function": "GPIO4",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "GPIO5",
+          "footprint_pad": "2",
+          "function": "GPIO5",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "GPIO6",
+          "footprint_pad": "3",
+          "function": "GPIO6",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "GPIO7",
+          "footprint_pad": "4",
+          "function": "GPIO7",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "IOVDD",
+          "footprint_pad": "5",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "GPIO8",
+          "footprint_pad": "6",
+          "function": "GPIO8",
+          "net": "U1: SDA1_G"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "GPIO9",
+          "footprint_pad": "7",
+          "function": "GPIO9",
+          "net": "U1: SDA2_G"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "GPIO10",
+          "footprint_pad": "8",
+          "function": "GPIO10",
+          "net": "U1: SDA3_G"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "GPIO11",
+          "footprint_pad": "9",
+          "function": "GPIO11",
+          "net": "U1: SDA4_G"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "DVDD",
+          "footprint_pad": "10",
+          "function": "DVDD",
+          "net": "U1: +1V1"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "GPIO12",
+          "footprint_pad": "11",
+          "function": "GPIO12",
+          "net": "U1: SCL_G"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "GPIO13",
+          "footprint_pad": "12",
+          "function": "GPIO13",
+          "net": "U1: CS_G"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "GPIO14",
+          "footprint_pad": "13",
+          "function": "GPIO14",
+          "net": "U1: RS_G"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "GPIO15",
+          "footprint_pad": "14",
+          "function": "GPIO15",
+          "net": "U1: RST_G"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "IOVDD",
+          "footprint_pad": "15",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "GPIO16",
+          "footprint_pad": "16",
+          "function": "GPIO16",
+          "net": "U1: BL_G"
+        },
+        {
+          "symbol_pin": "17",
+          "name": "GPIO17",
+          "footprint_pad": "17",
+          "function": "GPIO17",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "18",
+          "name": "GPIO18",
+          "footprint_pad": "18",
+          "function": "GPIO18",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "19",
+          "name": "GPIO19",
+          "footprint_pad": "19",
+          "function": "GPIO19",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "20",
+          "name": "GPIO20",
+          "footprint_pad": "20",
+          "function": "GPIO20",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "21",
+          "name": "GPIO21",
+          "footprint_pad": "21",
+          "function": "GPIO21",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "22",
+          "name": "GPIO22",
+          "footprint_pad": "22",
+          "function": "GPIO22",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "23",
+          "name": "GPIO23",
+          "footprint_pad": "23",
+          "function": "GPIO23",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "24",
+          "name": "IOVDD",
+          "footprint_pad": "24",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "25",
+          "name": "GPIO24",
+          "footprint_pad": "25",
+          "function": "GPIO24",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "26",
+          "name": "GPIO25",
+          "footprint_pad": "26",
+          "function": "GPIO25",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "27",
+          "name": "GPIO26",
+          "footprint_pad": "27",
+          "function": "GPIO26",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "28",
+          "name": "GPIO27",
+          "footprint_pad": "28",
+          "function": "GPIO27",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "29",
+          "name": "IOVDD",
+          "footprint_pad": "29",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "30",
+          "name": "XIN",
+          "footprint_pad": "30",
+          "function": "XIN",
+          "net": "U1: XIN"
+        },
+        {
+          "symbol_pin": "31",
+          "name": "XOUT",
+          "footprint_pad": "31",
+          "function": "XOUT",
+          "net": "U1: XOUT"
+        },
+        {
+          "symbol_pin": "32",
+          "name": "DVDD",
+          "footprint_pad": "32",
+          "function": "DVDD",
+          "net": "U1: +1V1"
+        },
+        {
+          "symbol_pin": "33",
+          "name": "SWCLK",
+          "footprint_pad": "33",
+          "function": "SWCLK",
+          "net": "U1: SWCLK"
+        },
+        {
+          "symbol_pin": "34",
+          "name": "SWDIO",
+          "footprint_pad": "34",
+          "function": "SWDIO",
+          "net": "U1: SWDIO"
+        },
+        {
+          "symbol_pin": "35",
+          "name": "RUN",
+          "footprint_pad": "35",
+          "function": "RUN",
+          "net": "U1: RUN"
+        },
+        {
+          "symbol_pin": "36",
+          "name": "GPIO28",
+          "footprint_pad": "36",
+          "function": "GPIO28",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "37",
+          "name": "GPIO29",
+          "footprint_pad": "37",
+          "function": "GPIO29",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "38",
+          "name": "GPIO30",
+          "footprint_pad": "38",
+          "function": "GPIO30",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "39",
+          "name": "GPIO31",
+          "footprint_pad": "39",
+          "function": "GPIO31",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "40",
+          "name": "GPIO32",
+          "footprint_pad": "40",
+          "function": "GPIO32",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "41",
+          "name": "IOVDD",
+          "footprint_pad": "41",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "42",
+          "name": "GPIO33",
+          "footprint_pad": "42",
+          "function": "GPIO33",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "43",
+          "name": "GPIO34",
+          "footprint_pad": "43",
+          "function": "GPIO34",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "44",
+          "name": "GPIO35",
+          "footprint_pad": "44",
+          "function": "GPIO35",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "45",
+          "name": "GPIO36",
+          "footprint_pad": "45",
+          "function": "GPIO36",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "46",
+          "name": "GPIO37",
+          "footprint_pad": "46",
+          "function": "GPIO37",
+          "net": "U1: MUX0"
+        },
+        {
+          "symbol_pin": "47",
+          "name": "GPIO38",
+          "footprint_pad": "47",
+          "function": "GPIO38",
+          "net": "U1: MUX1"
+        },
+        {
+          "symbol_pin": "48",
+          "name": "GPIO39",
+          "footprint_pad": "48",
+          "function": "GPIO39",
+          "net": "U1: MUX2"
+        },
+        {
+          "symbol_pin": "49",
+          "name": "GPIO40",
+          "footprint_pad": "49",
+          "function": "GPIO40",
+          "net": "U1: SIG1"
+        },
+        {
+          "symbol_pin": "50",
+          "name": "IOVDD",
+          "footprint_pad": "50",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "51",
+          "name": "DVDD",
+          "footprint_pad": "51",
+          "function": "DVDD",
+          "net": "U1: +1V1"
+        },
+        {
+          "symbol_pin": "52",
+          "name": "GPIO41",
+          "footprint_pad": "52",
+          "function": "GPIO41",
+          "net": "U1: SIG2"
+        },
+        {
+          "symbol_pin": "53",
+          "name": "GPIO42",
+          "footprint_pad": "53",
+          "function": "GPIO42",
+          "net": "U1: SIG3"
+        },
+        {
+          "symbol_pin": "54",
+          "name": "GPIO43",
+          "footprint_pad": "54",
+          "function": "GPIO43",
+          "net": "U1: SIG4"
+        },
+        {
+          "symbol_pin": "55",
+          "name": "GPIO44",
+          "footprint_pad": "55",
+          "function": "GPIO44",
+          "net": "U1: KNOB"
+        },
+        {
+          "symbol_pin": "56",
+          "name": "GPIO45",
+          "footprint_pad": "56",
+          "function": "GPIO45",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "57",
+          "name": "GPIO46",
+          "footprint_pad": "57",
+          "function": "GPIO46",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "58",
+          "name": "GPIO47",
+          "footprint_pad": "58",
+          "function": "GPIO47",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "59",
+          "name": "ADC_AVDD",
+          "footprint_pad": "59",
+          "function": "ADC_AVDD",
+          "net": "U1: +3V2A"
+        },
+        {
+          "symbol_pin": "60",
+          "name": "IOVDD",
+          "footprint_pad": "60",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "61",
+          "name": "VREG_AVDD",
+          "footprint_pad": "61",
+          "function": "VREG_AVDD",
+          "net": "U1: VREG_A"
+        },
+        {
+          "symbol_pin": "62",
+          "name": "VREG_PGND",
+          "footprint_pad": "62",
+          "function": "VREG_PGND",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "63",
+          "name": "VREG_LX",
+          "footprint_pad": "63",
+          "function": "VREG_LX",
+          "net": "U1: VREG_LX"
+        },
+        {
+          "symbol_pin": "64",
+          "name": "VREG_VIN",
+          "footprint_pad": "64",
+          "function": "VREG_VIN",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "65",
+          "name": "VREG_FB",
+          "footprint_pad": "65",
+          "function": "VREG_FB",
+          "net": "U1: +1V1"
+        },
+        {
+          "symbol_pin": "66",
+          "name": "USB_DM",
+          "footprint_pad": "66",
+          "function": "USB_DM",
+          "net": "U1: DM"
+        },
+        {
+          "symbol_pin": "67",
+          "name": "USB_DP",
+          "footprint_pad": "67",
+          "function": "USB_DP",
+          "net": "U1: DP"
+        },
+        {
+          "symbol_pin": "68",
+          "name": "USB_OTP_VDD",
+          "footprint_pad": "68",
+          "function": "USB_OTP_VDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "69",
+          "name": "QSPI_IOVDD",
+          "footprint_pad": "69",
+          "function": "QSPI_IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "70",
+          "name": "QSPI_SD3",
+          "footprint_pad": "70",
+          "function": "QSPI_SD3",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "71",
+          "name": "QSPI_SCLK",
+          "footprint_pad": "71",
+          "function": "QSPI_SCLK",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "72",
+          "name": "QSPI_SD0",
+          "footprint_pad": "72",
+          "function": "QSPI_SD0",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "73",
+          "name": "QSPI_SD2",
+          "footprint_pad": "73",
+          "function": "QSPI_SD2",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "74",
+          "name": "QSPI_SD1",
+          "footprint_pad": "74",
+          "function": "QSPI_SD1",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "75",
+          "name": "QSPI_SS",
+          "footprint_pad": "75",
+          "function": "QSPI_SS",
+          "net": "U1: BOOT"
+        },
+        {
+          "symbol_pin": "76",
+          "name": "IOVDD",
+          "footprint_pad": "76",
+          "function": "IOVDD",
+          "net": "U1: +3V2"
+        },
+        {
+          "symbol_pin": "77",
+          "name": "GPIO0",
+          "footprint_pad": "77",
+          "function": "GPIO0",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "78",
+          "name": "GPIO1",
+          "footprint_pad": "78",
+          "function": "GPIO1",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "79",
+          "name": "GPIO2",
+          "footprint_pad": "79",
+          "function": "GPIO2",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "80",
+          "name": "GPIO3",
+          "footprint_pad": "80",
+          "function": "GPIO3",
+          "net": "U1: open"
+        },
+        {
+          "symbol_pin": "81",
+          "name": "GND",
+          "footprint_pad": "81",
+          "function": "GND",
+          "net": "U1: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

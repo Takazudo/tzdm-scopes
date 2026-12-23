@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-tps562208ddcr",
+  "records": [
+    {
+      "record_id": "rec-tps562208ddcr",
+      "line_id": "line-tps562208ddcr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "TPS562208DDCR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C91301",
+      "package": "SOT-6",
+      "source_ids": [
+        "src-tps562208ddcr-ds",
+        "src-tps562208ddcr-jlcpcb",
+        "src-tps562208ddcr-project"
+      ],
+      "fact_ids": [
+        "fact-tps562208ddcr-manufacturer",
+        "fact-tps562208ddcr-orderable-identity",
+        "fact-tps562208ddcr-absolute-maximum",
+        "fact-tps562208ddcr-recommended-operation",
+        "fact-tps562208ddcr-thermal",
+        "fact-tps562208ddcr-pins",
+        "fact-tps562208ddcr-lcsc-identity",
+        "fact-tps562208ddcr-application",
+        "fact-tps562208ddcr-procurement",
+        "fact-tps562208ddcr-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

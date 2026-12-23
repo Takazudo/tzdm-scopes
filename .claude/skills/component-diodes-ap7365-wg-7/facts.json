@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ap7365-wg-7-manufacturer",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-ds",
+      "class": "PROJECT_STATE",
+      "value": "Diodes Incorporated",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-orderable-identity",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "AP7365-WG-7",
+        "package": "SOT25",
+        "version": "adjustable"
+      },
+      "unit": "NONE",
+      "conditions": "Marking table row.",
+      "locator": "Marking information, row AP7365-WG-7, physical PDF index 10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-absolute-maximum",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VIN_V": 6.5,
+        "OUT_EN_V": "VIN + 0.3",
+        "TJ_C": 150
+      },
+      "unit": "V / C",
+      "conditions": "TA 25 C.",
+      "locator": "Absolute maximum ratings table, physical PDF index 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-recommended-operation",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VIN_V": "2..6",
+        "IOUT_mA": "0..600",
+        "TA_C": "-40..85"
+      },
+      "unit": "V / mA / C",
+      "conditions": "As printed.",
+      "locator": "Recommended operating conditions table, physical PDF index 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-reference",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VREF_V": 0.8,
+        "accuracy_pct": 2,
+        "load_regulation_pct": 1
+      },
+      "unit": "V / %",
+      "conditions": "-40 to 85 C; the reference itself is a typical value.",
+      "locator": "Electrical characteristics rows VREF, output voltage accuracy and load regulation, physical PDF index 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-pins",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-ds",
+      "class": "PROJECT_STATE",
+      "value": "SOT25 adjustable: 1 IN, 2 GND, 3 EN, 4 ADJ, 5 OUT",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Pin descriptions table, column SOT25 (ADJ), physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-lcsc-identity",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C264087",
+        "manufacturer": "Diodes Incorporated",
+        "mpn": "AP7365-WG-7",
+        "variant": "listed model AP7365-WG-7, brand Diodes Incorporated, package SOT-25; JLCPCB library Extended; stock 5427 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C264087",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-application",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-project",
+      "class": "PROJECT_STATE",
+      "value": "To 3.2 V: the screens allow 3.3 V at most. Placed as tzdm-scopes-3u: U5.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-procurement",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C264087: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ap7365-wg-7-mechanical-fit",
+      "record_id": "rec-ap7365-wg-7",
+      "source_id": "src-ap7365-wg-7-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-er-tft1-47-2",
+      "record_id": "rec-er-tft1-47-2",
+      "symbol": "FPC-05FB-8PH20",
+      "footprint": "FPC-05FB-8PH20",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "LEDA",
+          "footprint_pad": "1",
+          "function": "LEDA",
+          "net": "J11 to J14: LED1 to LED4"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "GND",
+          "footprint_pad": "2",
+          "function": "GND",
+          "net": "GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "RESET",
+          "footprint_pad": "3",
+          "function": "RESET",
+          "net": "RST"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "RS",
+          "footprint_pad": "4",
+          "function": "RS",
+          "net": "RS"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "SDA",
+          "footprint_pad": "5",
+          "function": "SDA",
+          "net": "J11 to J14: SDA1 to SDA4"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "SCL",
+          "footprint_pad": "6",
+          "function": "SCL",
+          "net": "J11 to J14: SCL1 to SCL4"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "VDD",
+          "footprint_pad": "7",
+          "function": "VDD",
+          "net": "+3V2"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "CS",
+          "footprint_pad": "8",
+          "function": "CS",
+          "net": "CS"
+        }
+      ],
+      "reviewed_by": "The screen has no land of its own. This is the contact order of its tail at the symbol and footprint of J11 to J14; pad M is the mount of the connector"
+    }
+  ]
+}

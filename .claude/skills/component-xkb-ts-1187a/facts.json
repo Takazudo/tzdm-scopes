@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-manufacturer",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-ds",
+      "class": "PROJECT_STATE",
+      "value": "XKB Connection",
+      "unit": "NONE",
+      "conditions": "Distributor name; the drawing says XKB Industrial Precision Co., Limited.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-orderable-identity",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "TS-1187A-B-A-B",
+        "decode": "160 gf, 1.5 mm high, brass key"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Part number box and height table, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-ratings",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_mA": 50,
+        "voltage_V": 12,
+        "contact_max_mohm": 100
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section: specification list, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-land",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-ds",
+      "class": "PROJECT_STATE",
+      "value": "Four pads between 5.0 and 7.0 mm across, 3.0 and 4.5 mm along",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section: p.C.B. layout, top view, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-pins",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-ds",
+      "class": "PROJECT_STATE",
+      "value": "A and B are joined, C and D are joined; pressing joins the pairs",
+      "unit": "NONE",
+      "conditions": "Pads 1 and 2 of the project land are the two pairs.",
+      "locator": "Circuit figure, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-lcsc-identity",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C318884",
+        "manufacturer": "XKB Connection",
+        "mpn": "TS-1187A-B-A-B",
+        "variant": "listed model TS-1187A-B-A-B, brand XKB Connection, package SMD-4P,5.1x5.1mm; JLCPCB library Basic; stock 618730 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C318884",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-application",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-project",
+      "class": "PROJECT_STATE",
+      "value": "BOOT: hold it while the module starts to load firmware over USB; RUN: restarts the processor. Placed as tzdm-scopes-3u: SW1, SW2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-procurement",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C318884: 2 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ts-1187a-b-a-b-mechanical-fit",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "source_id": "src-ts-1187a-b-a-b-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

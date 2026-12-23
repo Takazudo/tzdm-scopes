@@ -1,0 +1,42 @@
+---
+title: "Decisions"
+description: "Accepted choices for the four oscilloscopes, their reasons, and what the simulation changed."
+sidebar_position: 1
+---
+
+## Function
+
+| Decision | Reason |
+| --- | --- |
+| Several simple scopes, each with IN, OUT, voltage scale and time scale | Owner's request |
+| Four scopes in 12HP | Five rows do not fit the height with knobs of this size. Five would need about 17HP |
+| Knobs, not buttons | The setting is visible without a menu |
+| IN and OUT joined by copper | The signal does not change, and the module can be off |
+| Trigger up to 500 ms, a moving line from 1 s | A long wait for a complete picture would feel broken |
+
+The owner asked for the function. The other choices were made while planning and can be changed.
+
+## Circuit
+
+| Decision | Reason |
+| --- | --- |
+| One processor for all screens | Cheaper, and the four pictures stay in step |
+| RP2354B | Flash inside, 8 analog inputs, and hardware that can write four screens at the same time |
+| Inverting input amplifier | The far end of the 1 MΩ resistor stays at a constant voltage, so noise cannot reach the jack |
+| Only +12 V | Nothing in the module needs −12 V |
+
+## Values that the simulation and the data sheets changed
+
+| Part | First value | Now | Reason |
+| --- | --- | --- | --- |
+| Feedback of the input | 130 kΩ, 6.8 pF | 120 kΩ, 4.7 pF | ±12 V must stay inside the range with every tolerance |
+| Buffer of the middle voltage | An op amp | None | The inputs of the op amps draw almost no current |
+| Converter output | 5 V | 4.5 V | 5 V would need more current than the fuse holds at 50 °C |
+| Capacitors at the converter | Two 22 µF | Three | Two keep only 19 µF at 4.5 V and the lower tolerance. The maker asks for 20 µF |
+| Capacitors at the analog supply | One 22 µF | Two | One gave −76 dB of crosstalk between the screens |
+| Supply of processor and screens | 3.3 V | 3.2 V | 3.3 V is the maximum of the screens |
+| Wait after a change of the multiplexer | 300 µs | 500 µs | A knob in the middle needs 406 µs in the worst case |
+
+## Exceptions
+
+The pots stand turned, with their pins under the screens. V and T are printed at the left of the knobs, because there is no room below them. The [panel style guide](https://tzdm.zudolab.dev/docs/architecture/panels/) asks for names below.

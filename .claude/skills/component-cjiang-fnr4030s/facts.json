@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-fnr4030s100mt-manufacturer",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-ds",
+      "class": "PROJECT_STATE",
+      "value": "Changjiang Microelectronics Tech",
+      "unit": "NONE",
+      "conditions": "Distributor copy; the sheet shows the mark CJIANG.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-orderable-identity",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "FNR4030S100MT",
+        "series": "FNR4030S"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "FNR4030S table, row FNR4030S100MT, physical PDF index 9",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-electrical",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "L_uH": 10,
+        "tolerance_pct": 20,
+        "DCR_max_ohm": 0.13,
+        "Isat_A": 1.95,
+        "Irms_A": 1.5
+      },
+      "unit": "NONE",
+      "conditions": "25 C; the columns named Max.",
+      "locator": "FNR4030S table, row FNR4030S100MT, physical PDF index 9",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-body-land",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_mm": "4.0 x 4.0 +/-0.2, 3.0 high maximum",
+        "land_mm": "pads 1.1 (gap 1.9) x 3.7"
+      },
+      "unit": "mm",
+      "conditions": "As printed.",
+      "locator": "Shape and dimensions table, row FNR4030S, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-lcsc-identity",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C167879",
+        "manufacturer": "Changjiang Microelectronics Tech",
+        "mpn": "FNR4030S100MT",
+        "variant": "listed model FNR4030S100MT, brand cjiang (Changjiang Microelectronics Tech), package SMD,4x4mm; JLCPCB library Extended; stock 176383 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C167879",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-application",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-project",
+      "class": "PROJECT_STATE",
+      "value": "Input filter: keeps the ripple of the converter out of the bus. Placed as tzdm-scopes-3u: L1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-procurement",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C167879: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s100mt-mechanical-fit",
+      "record_id": "rec-fnr4030s100mt",
+      "source_id": "src-fnr4030s100mt-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-manufacturer",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-ds",
+      "class": "PROJECT_STATE",
+      "value": "Changjiang Microelectronics Tech",
+      "unit": "NONE",
+      "conditions": "Distributor copy; the sheet shows the mark CJIANG.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-orderable-identity",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "FNR4030S4R7MT",
+        "series": "FNR4030S"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "FNR4030S table, row FNR4030S4R7MT, physical PDF index 9",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-electrical",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "L_uH": 4.7,
+        "tolerance_pct": 20,
+        "DCR_max_ohm": 0.078,
+        "Isat_A": 2.9,
+        "Irms_A": 2.0
+      },
+      "unit": "NONE",
+      "conditions": "25 C; the columns named Max.",
+      "locator": "FNR4030S table, row FNR4030S4R7MT, physical PDF index 9",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-body-land",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_mm": "4.0 x 4.0 +/-0.2, 3.0 high maximum",
+        "land_mm": "pads 1.1 (gap 1.9) x 3.7"
+      },
+      "unit": "mm",
+      "conditions": "As printed.",
+      "locator": "Shape and dimensions table, row FNR4030S, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-lcsc-identity",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C167874",
+        "manufacturer": "Changjiang Microelectronics Tech",
+        "mpn": "FNR4030S4R7MT",
+        "variant": "listed model FNR4030S4R7MT, brand cjiang (Changjiang Microelectronics Tech), package SMD,4x4mm; JLCPCB library Extended; stock 167170 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C167874",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-application",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-project",
+      "class": "PROJECT_STATE",
+      "value": "Converter coil. Placed as tzdm-scopes-3u: L2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-procurement",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C167874: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-fnr4030s4r7mt-mechanical-fit",
+      "record_id": "rec-fnr4030s4r7mt",
+      "source_id": "src-fnr4030s4r7mt-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

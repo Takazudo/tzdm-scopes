@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cc0603krx7r9bb104",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C3: BUCK_IN; C4: BUCK_BST; C101: VBUS"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C3, C101: GND; C4: BUCK_SW"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cc0603crnpo9bn4r7",
+      "record_id": "rec-cc0603crnpo9bn4r7",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C201: SUM1; C203: SUM2; C205: SUM3; C207: SUM4"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C201: AMP1; C203: AMP2; C205: AMP3; C207: AMP4"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cc0603krx7r9bb103",
+      "record_id": "rec-cc0603krx7r9bb103",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C202: SIG1; C204: SIG2; C206: SIG3; C208: SIG4; C302: KNOB"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C202, C204, C206, C208, C302: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cc0402krx7r7bb104",
+      "record_id": "rec-cc0402krx7r7bb104",
+      "symbol": "C",
+      "footprint": "C_0402_1005Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C209, C301, C410: +3V2A; C401, C403, C404, C405, C407, C408, C411, C412, C413, C414, C501, C503, C505, C507: +3V2; C402, C406, C409: +1V1"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C209, C301, C401, C402, C403, C404, C405, C406, C407, C408, C409, C410, C411, C412, C413, C414, C501, C503, C505, C507: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cc0402jrnpo9bn150",
+      "record_id": "rec-cc0402jrnpo9bn150",
+      "symbol": "C",
+      "footprint": "C_0402_1005Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "C419: XIN; C420: XTAL"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "C419, C420: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

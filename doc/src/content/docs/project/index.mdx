@@ -1,0 +1,36 @@
+---
+title: "Four small oscilloscopes"
+description: "Four independent oscilloscopes with their own screens in one Eurorack 3U, 12HP module. Digital design; nothing built or measured."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) scopes. Four simple oscilloscopes stand below each other in one module, so that you can watch four signals at the same time while you patch.
+
+**The [tzdm hub](https://tzdm.zudolab.dev/docs/project/) comes first:** it has all modules, their [shared parts](https://tzdm.zudolab.dev/docs/project/catalog/), [shared circuits](https://tzdm.zudolab.dev/docs/architecture/shared-circuits/) and [common rules](https://tzdm.zudolab.dev/docs/architecture/rules/). This site covers only tzdm-scopes.
+
+**The circuit is designed and passes its simulated checks. The board, the panel and the firmware are in work.** Nothing is ordered, built or measured. See [next actions](/docs/project/next-actions/).
+
+## Each row is a complete scope
+
+| Part of a row | What it does |
+| --- | --- |
+| IN jack | The signal to look at |
+| OUT jack | The same signal again, joined to IN by copper. It also works while the module is off |
+| Screen | 1.47 inch, 320 × 172 pixels |
+| V knob | Height of the screen: ±1, ±2, ±5 or ±10 V |
+| T knob | Width of the screen: 1 ms to 10 s in 13 steps |
+
+There are no menus. Patch the module between two others: into IN, out of OUT.
+
+- **The scope takes almost nothing from the signal.** It loads it with 1 MΩ. The pitch voltage of a source with 1 kΩ moves by +1.4 mV at 0 V and −3.6 mV at 5 V, by calculation. That is 1.7 to 4.3 cents.
+- **Nothing in IN shows a flat line at 0 V.**
+- **±12 V at any jack does no harm** by simulation, with the module on or off.
+
+| | |
+| --- | --- |
+| Format | Eurorack 3U, 12HP, one board |
+| Bandwidth | 130 kHz (−3 dB), DC-coupled |
+| Power | 10-pin shrouded header, +12 V only: about 80 mA, at most 111 mA by calculation |
+| USB-C | Loads firmware. The module also runs from USB alone |
+
+The [architecture](/docs/architecture/) explains the circuit. The [verification](/docs/verification/) page lists what was checked and what was not.

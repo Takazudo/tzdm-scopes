@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-er-tft1-47-2",
+      "record_id": "rec-er-tft1-47-2",
+      "aliases": {
+        "mpn": [
+          "ER-TFT1.47-2"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "EastRising"
+        ],
+        "function": [
+          "1.47 inch screen"
+        ]
+      },
+      "positive": [
+        "check ER-TFT1.47-2 pinout",
+        "review the 1.47 inch screen ER-TFT1.47-2"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

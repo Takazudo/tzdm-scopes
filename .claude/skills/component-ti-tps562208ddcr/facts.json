@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-tps562208ddcr-manufacturer",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-orderable-identity",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "TPS562208DDCR",
+        "package": "SOT-23-THIN (DDC), 6 pins, reel"
+      },
+      "unit": "NONE",
+      "conditions": "Package option addendum.",
+      "locator": "Package option addendum, row TPS562208DDCR, physical PDF index 20",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-absolute-maximum",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VIN_EN_V": 19,
+        "VBST_V": 25,
+        "VBST_to_SW_V": 6,
+        "VFB_V": 6,
+        "TJ_C": 150
+      },
+      "unit": "V / C",
+      "conditions": "Stress ratings.",
+      "locator": "Section 5.1 table, physical PDF index 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-recommended-operation",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VIN_V": "4.5..17",
+        "EN_V": "-0.1..17",
+        "TJ_C": "-40..125"
+      },
+      "unit": "V / C",
+      "conditions": "Operating free-air range.",
+      "locator": "Section 5.3 table, physical PDF index 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-thermal",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "RthJA_K_per_W": 90.8,
+        "RthJB_K_per_W": 16.3
+      },
+      "unit": "K/W",
+      "conditions": "DDC package on the JEDEC board of the table.",
+      "locator": "Section 5.4 table, physical PDF index 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-pins",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 GND, 2 SW, 3 VIN, 4 VFB, 5 EN, 6 VBST",
+      "unit": "NONE",
+      "conditions": "SOT DDC top view.",
+      "locator": "Figure 4-1 and table 4-1, physical PDF index 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-lcsc-identity",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C91301",
+        "manufacturer": "Texas Instruments",
+        "mpn": "TPS562208DDCR",
+        "variant": "listed model TPS562208DDCR, brand Texas Instruments, package SOT-6; JLCPCB library Extended; stock 51138 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C91301",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-application",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-project",
+      "class": "PROJECT_STATE",
+      "value": "12 V to 4.5 V, forced PWM. Placed as tzdm-scopes-3u: U4.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-procurement",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C91301: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-tps562208ddcr-mechanical-fit",
+      "record_id": "rec-tps562208ddcr",
+      "source_id": "src-tps562208ddcr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

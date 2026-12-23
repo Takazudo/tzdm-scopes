@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cc0603krx7r9bb104",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "aliases": {
+        "mpn": [
+          "CC0603KRX7R9BB104"
+        ],
+        "lcsc": [
+          "C14663"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 nF decoupling capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0603KRX7R9BB104 pinout",
+        "review the 100 nF decoupling capacitor CC0603KRX7R9BB104",
+        "audit C14663"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cc0603crnpo9bn4r7",
+      "record_id": "rec-cc0603crnpo9bn4r7",
+      "aliases": {
+        "mpn": [
+          "CC0603CRNPO9BN4R7"
+        ],
+        "lcsc": [
+          "C282071"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "4.7 pF C0G capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0603CRNPO9BN4R7 pinout",
+        "review the 4.7 pF C0G capacitor CC0603CRNPO9BN4R7",
+        "audit C282071"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cc0603krx7r9bb103",
+      "record_id": "rec-cc0603krx7r9bb103",
+      "aliases": {
+        "mpn": [
+          "CC0603KRX7R9BB103"
+        ],
+        "lcsc": [
+          "C100042"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 nF 50 V X7R capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0603KRX7R9BB103 pinout",
+        "review the 10 nF 50 V X7R capacitor CC0603KRX7R9BB103",
+        "audit C100042"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cc0402krx7r7bb104",
+      "record_id": "rec-cc0402krx7r7bb104",
+      "aliases": {
+        "mpn": [
+          "CC0402KRX7R7BB104"
+        ],
+        "lcsc": [
+          "C60474"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 nF 16 V X7R capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0402KRX7R7BB104 pinout",
+        "review the 100 nF 16 V X7R capacitor CC0402KRX7R7BB104",
+        "audit C60474"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cc0402jrnpo9bn150",
+      "record_id": "rec-cc0402jrnpo9bn150",
+      "aliases": {
+        "mpn": [
+          "CC0402JRNPO9BN150"
+        ],
+        "lcsc": [
+          "C106997"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "15 pF 50 V C0G capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0402JRNPO9BN150 pinout",
+        "review the 15 pF 50 V C0G capacitor CC0402JRNPO9BN150",
+        "audit C106997"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

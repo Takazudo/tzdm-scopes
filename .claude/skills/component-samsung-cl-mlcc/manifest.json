@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "skill": "component-samsung-cl-mlcc",
+  "records": [
+    {
+      "record_id": "rec-cl31a106kbhnnne",
+      "line_id": "line-cl31a106kbhnnne",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL31A106KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C13585",
+      "package": "1206",
+      "source_ids": [
+        "src-cl31a106kbhnnne-spec",
+        "src-cl31a106kbhnnne-dcbias",
+        "src-cl31a106kbhnnne-jlcpcb",
+        "src-cl31a106kbhnnne-project"
+      ],
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-manufacturer",
+        "fact-cl31a106kbhnnne-capacitance",
+        "fact-cl31a106kbhnnne-tolerance",
+        "fact-cl31a106kbhnnne-voltage",
+        "fact-cl31a106kbhnnne-tcc",
+        "fact-cl31a106kbhnnne-dimensions",
+        "fact-cl31a106kbhnnne-dc-bias-rail",
+        "fact-cl31a106kbhnnne-typ-eff-rail",
+        "fact-cl31a106kbhnnne-min-eff-rail",
+        "fact-cl31a106kbhnnne-dc-bias-rail-max",
+        "fact-cl31a106kbhnnne-typ-eff-rail-max",
+        "fact-cl31a106kbhnnne-min-eff-rail-max",
+        "fact-cl31a106kbhnnne-dc-bias-ref-out",
+        "fact-cl31a106kbhnnne-typ-eff-ref-out",
+        "fact-cl31a106kbhnnne-min-eff-ref-out",
+        "fact-cl31a106kbhnnne-lcsc-identity",
+        "fact-cl31a106kbhnnne-application",
+        "fact-cl31a106kbhnnne-procurement",
+        "fact-cl31a106kbhnnne-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "electrical limits",
+        "effective-capacitance-under-installed-bias",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-cl21a226maqnnne",
+      "line_id": "line-cl21a226maqnnne",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL21A226MAQNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C45783",
+      "package": "0805",
+      "source_ids": [
+        "src-cl21a226maqnnne-ds",
+        "src-cl21a226maqnnne-dcbias",
+        "src-cl21a226maqnnne-jlcpcb",
+        "src-cl21a226maqnnne-project"
+      ],
+      "fact_ids": [
+        "fact-cl21a226maqnnne-manufacturer",
+        "fact-cl21a226maqnnne-identity",
+        "fact-cl21a226maqnnne-capacitance",
+        "fact-cl21a226maqnnne-tolerance",
+        "fact-cl21a226maqnnne-voltage",
+        "fact-cl21a226maqnnne-dielectric",
+        "fact-cl21a226maqnnne-dimensions",
+        "fact-cl21a226maqnnne-dc-bias",
+        "fact-cl21a226maqnnne-lcsc-identity",
+        "fact-cl21a226maqnnne-application",
+        "fact-cl21a226maqnnne-procurement",
+        "fact-cl21a226maqnnne-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-cl10a105kb8nnnc",
+      "line_id": "line-cl10a105kb8nnnc",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C15849",
+      "package": "0603",
+      "source_ids": [
+        "src-cl10a105kb8nnnc-spec",
+        "src-cl10a105kb8nnnc-dcbias",
+        "src-cl10a105kb8nnnc-jlcpcb",
+        "src-cl10a105kb8nnnc-project"
+      ],
+      "fact_ids": [
+        "fact-cl10a105kb8nnnc-manufacturer",
+        "fact-cl10a105kb8nnnc-capacitance",
+        "fact-cl10a105kb8nnnc-tolerance",
+        "fact-cl10a105kb8nnnc-voltage",
+        "fact-cl10a105kb8nnnc-tcc",
+        "fact-cl10a105kb8nnnc-dimensions",
+        "fact-cl10a105kb8nnnc-dc-bias-rail",
+        "fact-cl10a105kb8nnnc-typ-eff-rail",
+        "fact-cl10a105kb8nnnc-min-eff-rail",
+        "fact-cl10a105kb8nnnc-dc-bias-rail-max",
+        "fact-cl10a105kb8nnnc-typ-eff-rail-max",
+        "fact-cl10a105kb8nnnc-min-eff-rail-max",
+        "fact-cl10a105kb8nnnc-lcsc-identity",
+        "fact-cl10a105kb8nnnc-application",
+        "fact-cl10a105kb8nnnc-procurement",
+        "fact-cl10a105kb8nnnc-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-cl05a475mp5nrnc",
+      "line_id": "line-cl05a475mp5nrnc",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL05A475MP5NRNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C23733",
+      "package": "0402",
+      "source_ids": [
+        "src-cl05a475mp5nrnc-ds",
+        "src-cl05a475mp5nrnc-dcbias",
+        "src-cl05a475mp5nrnc-jlcpcb",
+        "src-cl05a475mp5nrnc-project"
+      ],
+      "fact_ids": [
+        "fact-cl05a475mp5nrnc-manufacturer",
+        "fact-cl05a475mp5nrnc-identity",
+        "fact-cl05a475mp5nrnc-capacitance",
+        "fact-cl05a475mp5nrnc-tolerance",
+        "fact-cl05a475mp5nrnc-voltage",
+        "fact-cl05a475mp5nrnc-dielectric",
+        "fact-cl05a475mp5nrnc-dimensions",
+        "fact-cl05a475mp5nrnc-dc-bias",
+        "fact-cl05a475mp5nrnc-lcsc-identity",
+        "fact-cl05a475mp5nrnc-application",
+        "fact-cl05a475mp5nrnc-procurement",
+        "fact-cl05a475mp5nrnc-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

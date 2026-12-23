@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-fpc-05fb-8ph20",
+      "record_id": "rec-fpc-05fb-8ph20",
+      "symbol": "FPC-05FB-8PH20",
+      "footprint": "FPC-05FB-8PH20",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "LEDA",
+          "footprint_pad": "1",
+          "function": "LEDA",
+          "net": "J11: LED1; J12: LED2; J13: LED3; J14: LED4"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "GND",
+          "footprint_pad": "2",
+          "function": "GND",
+          "net": "J11, J12, J13, J14: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "RESET",
+          "footprint_pad": "3",
+          "function": "RESET",
+          "net": "J11, J12, J13, J14: RST"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "RS",
+          "footprint_pad": "4",
+          "function": "RS",
+          "net": "J11, J12, J13, J14: RS"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "SDA",
+          "footprint_pad": "5",
+          "function": "SDA",
+          "net": "J11: SDA1; J12: SDA2; J13: SDA3; J14: SDA4"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "SCL",
+          "footprint_pad": "6",
+          "function": "SCL",
+          "net": "J11: SCL1; J12: SCL2; J13: SCL3; J14: SCL4"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "VDD",
+          "footprint_pad": "7",
+          "function": "VDD",
+          "net": "J11, J12, J13, J14: +3V2"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "CS",
+          "footprint_pad": "8",
+          "function": "CS",
+          "net": "J11, J12, J13, J14: CS"
+        },
+        {
+          "symbol_pin": "M",
+          "name": "MOUNT",
+          "footprint_pad": "M",
+          "function": "MOUNT",
+          "net": "J11, J12, J13, J14: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

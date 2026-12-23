@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "component-raspberry-pi-rp2354b",
+  "records": [
+    {
+      "record_id": "rec-rp2354b",
+      "line_id": "line-rp2354b",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RP2354B",
+      "manufacturer": "Raspberry Pi",
+      "lcsc": "C39843328",
+      "package": "QFN-80-EP(10x10)",
+      "source_ids": [
+        "src-rp2354b-ds",
+        "src-rp2354b-jlcpcb",
+        "src-rp2354b-project"
+      ],
+      "fact_ids": [
+        "fact-rp2354b-manufacturer",
+        "fact-rp2354b-orderable-identity",
+        "fact-rp2354b-absolute-maximum",
+        "fact-rp2354b-converter",
+        "fact-rp2354b-sampling",
+        "fact-rp2354b-pins",
+        "fact-rp2354b-lcsc-identity",
+        "fact-rp2354b-application",
+        "fact-rp2354b-procurement",
+        "fact-rp2354b-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

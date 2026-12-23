@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-scopes",
+  "jacks": {
+    "IN 1": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "OUT 1", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "OUT 1": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "IN 1", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "IN 2": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "OUT 2", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "OUT 2": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "IN 2", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "IN 3": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "OUT 3", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "OUT 3": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "IN 3", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "IN 4": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "OUT 4", "ohm": 1000000.0, "safe_v": [-12, 12]},
+    "OUT 4": {"direction": "link", "kinds": ["audio", "cv", "pitch", "gate"], "with": "IN 4", "ohm": 1000000.0, "safe_v": [-12, 12]}
+  }
+}

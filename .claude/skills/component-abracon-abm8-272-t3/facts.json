@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-abm8-272-t3-manufacturer",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-ds",
+      "class": "PROJECT_STATE",
+      "value": "Abracon",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-orderable-identity",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "ABM8-272-T3",
+        "use": "approved for RP2040 and RP235x"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Title block and section Applications, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-electrical",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "f_MHz": 12,
+        "tolerance_ppm": 30,
+        "stability_ppm": 30,
+        "ESR_max_ohm": 50,
+        "CL_pF": 10,
+        "drive_max_uW": 200
+      },
+      "unit": "NONE",
+      "conditions": "-40 to 85 C.",
+      "locator": "Key electrical specifications table, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-body",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-ds",
+      "class": "PROJECT_STATE",
+      "value": "3.2 x 2.5 x 0.8 mm",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-lcsc-identity",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C20625731",
+        "manufacturer": "Abracon",
+        "mpn": "ABM8-272-T3",
+        "variant": "listed model ABM8-272-T3, brand Abracon LLC, package SMD3225-4P; JLCPCB library Extended; stock 4189 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C20625731",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-application",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-project",
+      "class": "PROJECT_STATE",
+      "value": "12 MHz clock. Placed as tzdm-scopes-3u: Y1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-procurement",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C20625731: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-abm8-272-t3-mechanical-fit",
+      "record_id": "rec-abm8-272-t3",
+      "source_id": "src-abm8-272-t3-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

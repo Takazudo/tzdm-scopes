@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "generated_by": "hardware/shared/gen/generate.py from spec.py; do not edit",
+  "processor": "RP2354B",
+  "pins": {
+    "screen_sda_1": {
+      "gpio": 8,
+      "pin": 6,
+      "net": "SDA1_G",
+      "function": "serial data of screen 1"
+    },
+    "screen_sda_2": {
+      "gpio": 9,
+      "pin": 7,
+      "net": "SDA2_G",
+      "function": "serial data of screen 2"
+    },
+    "screen_sda_3": {
+      "gpio": 10,
+      "pin": 8,
+      "net": "SDA3_G",
+      "function": "serial data of screen 3"
+    },
+    "screen_sda_4": {
+      "gpio": 11,
+      "pin": 9,
+      "net": "SDA4_G",
+      "function": "serial data of screen 4"
+    },
+    "screen_scl": {
+      "gpio": 12,
+      "pin": 11,
+      "net": "SCL_G",
+      "function": "serial clock of all screens"
+    },
+    "screen_cs": {
+      "gpio": 13,
+      "pin": 12,
+      "net": "CS_G",
+      "function": "chip select of all screens, active low"
+    },
+    "screen_rs": {
+      "gpio": 14,
+      "pin": 13,
+      "net": "RS_G",
+      "function": "all screens: low = command, high = data"
+    },
+    "screen_reset": {
+      "gpio": 15,
+      "pin": 14,
+      "net": "RST_G",
+      "function": "reset of all screens, active low"
+    },
+    "backlight": {
+      "gpio": 16,
+      "pin": 16,
+      "net": "BL_G",
+      "function": "high = light on; PWM above 20 kHz"
+    },
+    "mux_select_0": {
+      "gpio": 37,
+      "pin": 46,
+      "net": "MUX0",
+      "function": "knob multiplexer, select bit 0"
+    },
+    "mux_select_1": {
+      "gpio": 38,
+      "pin": 47,
+      "net": "MUX1",
+      "function": "knob multiplexer, select bit 1"
+    },
+    "mux_select_2": {
+      "gpio": 39,
+      "pin": 48,
+      "net": "MUX2",
+      "function": "knob multiplexer, select bit 2"
+    },
+    "signal_1": {
+      "gpio": 40,
+      "pin": 49,
+      "net": "SIG1",
+      "function": "input of scope 1",
+      "adc": 0
+    },
+    "signal_2": {
+      "gpio": 41,
+      "pin": 52,
+      "net": "SIG2",
+      "function": "input of scope 2",
+      "adc": 1
+    },
+    "signal_3": {
+      "gpio": 42,
+      "pin": 53,
+      "net": "SIG3",
+      "function": "input of scope 3",
+      "adc": 2
+    },
+    "signal_4": {
+      "gpio": 43,
+      "pin": 54,
+      "net": "SIG4",
+      "function": "input of scope 4",
+      "adc": 3
+    },
+    "knob": {
+      "gpio": 44,
+      "pin": 55,
+      "net": "KNOB",
+      "function": "output of the knob multiplexer",
+      "adc": 4
+    }
+  },
+  "signal": {
+    "supply_v": 3.16,
+    "gain": -0.12,
+    "zero": 0.5,
+    "formula": "jack volts = (zero - code / 4096) * supply_v / -gain; the zero does not depend on the supply"
+  },
+  "knobs": {
+    "order": [
+      "V 1",
+      "T 1",
+      "V 2",
+      "T 2",
+      "V 3",
+      "T 3",
+      "V 4",
+      "T 4"
+    ],
+    "address": "mux_select_2..0 = place in this list, from 0",
+    "clockwise": "highest code",
+    "settle_us": 500
+  },
+  "screens": {
+    "count": 4,
+    "controller": "ST7789P3",
+    "pixels": [
+      172,
+      320
+    ],
+    "max_clock_mhz": 62.5,
+    "plan_clock_mhz": 37.5,
+    "shared": [
+      "SCL",
+      "CS",
+      "RS",
+      "RESET"
+    ],
+    "row": "screen n, signal n and knobs V n and T n are row n from the top"
+  }
+}

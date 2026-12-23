@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "skill": "component-cjiang-fnr4030s",
+  "records": [
+    {
+      "record_id": "rec-fnr4030s100mt",
+      "line_id": "line-fnr4030s100mt",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "FNR4030S100MT",
+      "manufacturer": "Changjiang Microelectronics Tech",
+      "lcsc": "C167879",
+      "package": "SMD,4x4mm",
+      "source_ids": [
+        "src-fnr4030s100mt-ds",
+        "src-fnr4030s100mt-jlcpcb",
+        "src-fnr4030s100mt-project"
+      ],
+      "fact_ids": [
+        "fact-fnr4030s100mt-manufacturer",
+        "fact-fnr4030s100mt-orderable-identity",
+        "fact-fnr4030s100mt-electrical",
+        "fact-fnr4030s100mt-body-land",
+        "fact-fnr4030s100mt-lcsc-identity",
+        "fact-fnr4030s100mt-application",
+        "fact-fnr4030s100mt-procurement",
+        "fact-fnr4030s100mt-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-fnr4030s4r7mt",
+      "line_id": "line-fnr4030s4r7mt",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "FNR4030S4R7MT",
+      "manufacturer": "Changjiang Microelectronics Tech",
+      "lcsc": "C167874",
+      "package": "SMD,4x4mm",
+      "source_ids": [
+        "src-fnr4030s4r7mt-ds",
+        "src-fnr4030s4r7mt-jlcpcb",
+        "src-fnr4030s4r7mt-project"
+      ],
+      "fact_ids": [
+        "fact-fnr4030s4r7mt-manufacturer",
+        "fact-fnr4030s4r7mt-orderable-identity",
+        "fact-fnr4030s4r7mt-electrical",
+        "fact-fnr4030s4r7mt-body-land",
+        "fact-fnr4030s4r7mt-lcsc-identity",
+        "fact-fnr4030s4r7mt-application",
+        "fact-fnr4030s4r7mt-procurement",
+        "fact-fnr4030s4r7mt-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

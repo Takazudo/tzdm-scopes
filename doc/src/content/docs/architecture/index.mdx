@@ -1,0 +1,66 @@
+---
+title: "Architecture"
+description: "Signal path, supplies, processor and screens of the four oscilloscopes."
+sidebar_position: 1
+---
+
+## The signal passes by, and the scope listens through 1 MΩ
+
+```mermaid
+flowchart LR
+  IN((IN)) --- OUT((OUT))
+  IN --> R["1 MΩ"] --> A["Op amp × −0.12"] --> F["100 Ω, 10 nF"] --> P["Processor"]
+  K["Eight knobs"] --> M["Multiplexer"] --> P
+  P --> S["Four screens"]
+```
+
+IN and OUT of a row are one piece of copper. Nothing sits between them, so the signal stays the same when the module is off.
+
+The op amp turns ±12 V into 0.10 to 3.06 V, over all tolerances. The converter in the processor accepts 0 V to its supply. It also measures against that supply, and the middle of the range comes from the same supply. **So the zero line does not depend on the supply voltage.**
+
+The 1 MΩ resistor belongs directly at the jack. Its other end is held at a constant voltage by the op amp, so digital noise on the board cannot reach the jack.
+
+![Simulated response of one input from 10 Hz to 1 MHz](/simulation/response.svg)
+
+| Block | Values |
+| --- | --- |
+| Input | 1 MΩ and 120 kΩ, 0.1 %, with 4.7 pF |
+| Middle of the range | 12.4 kΩ and 10 kΩ, 0.1 %, with 1 µF |
+| Converter pin | 100 Ω and 10 nF |
+| Analog supply | 10 Ω and two 22 µF behind the 3.2 V supply |
+
+**Fast tones fold down.** A tone above half the sample rate appears as a slower one. The input weakens it by only 7.5 dB at 250 kHz, and by 0.8 dB at 62.5 kHz. The firmware therefore samples fast and averages before it drops samples.
+
+## Only +12 V is used
+
+```mermaid
+flowchart LR
+  B["+12 V"] --> D["Diode, fuse"] --> L["Coil filter"] --> C["Converter, 4.5 V"] --> O1["Diode"] --> V["5 V rail"]
+  U["USB-C"] --> O2["Diode"] --> V
+  V --> R["Regulator, 3.2 V"] --> P["Processor, screens"]
+  R --> A["10 Ω filter"] --> I["Inputs, knobs"]
+  V --> S["Light switch"] --> T["Screen lights"]
+```
+
+- **The rail called +5V is 4.2 V from the rack** and up to 5 V from USB. The lower voltage saves current, so that the module stays below what its fuse holds at 50 °C.
+- **Two diodes keep USB and the rack apart.** Neither can feed the other.
+- **The converter switches at a constant 580 kHz**, also at a low load. The coil filter in front keeps the ripple in the rack supply at 0.15 mA.
+- **3.2 V instead of 3.3 V**, because 3.3 V is the maximum of the screens.
+- The −12 V pins of the header are open.
+
+## One processor draws all four screens
+
+An RP2354B with 2 MB of flash inside reads four inputs and eight knobs, and drives the screens.
+
+| Lines | GPIO | Note |
+| --- | --- | --- |
+| Data of screens 1 to 4 | 8 to 11 | One line each, so that all four are written at the same time |
+| Clock, select, command, reset | 12 to 15 | Shared by all screens |
+| Light | 16 | One switch for all screens. Off until the firmware starts |
+| Multiplexer | 37 to 39 | Chooses one of eight knobs |
+| Inputs 1 to 4 | 40 to 43 | |
+| Knob voltage | 44 | |
+
+`hardware/shared/firmware-pins.json` holds this table for the firmware. It is generated from the circuit and is the only source of pins.
+
+BOOT and RUN are two small buttons on the rear. Hold BOOT and press RUN to load firmware over USB.

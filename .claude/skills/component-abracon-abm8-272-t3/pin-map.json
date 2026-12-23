@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-abm8-272-t3",
+      "record_id": "rec-abm8-272-t3",
+      "symbol": "Crystal_GND24",
+      "footprint": "Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "1",
+          "net": "Y1: XIN"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "GND",
+          "footprint_pad": "2",
+          "function": "GND",
+          "net": "Y1: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "3",
+          "net": "Y1: XTAL"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "GND",
+          "footprint_pad": "4",
+          "function": "GND",
+          "net": "Y1: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

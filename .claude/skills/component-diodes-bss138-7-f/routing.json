@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bss138-7-f",
+      "record_id": "rec-bss138-7-f",
+      "aliases": {
+        "mpn": [
+          "BSS138-7-F"
+        ],
+        "lcsc": [
+          "C40912"
+        ],
+        "manufacturer": [
+          "Diodes Incorporated"
+        ],
+        "function": [
+          "N-channel MOSFET of the backlight switch"
+        ]
+      },
+      "positive": [
+        "check BSS138-7-F pinout",
+        "review the N-channel MOSFET of the backlight switch BSS138-7-F",
+        "audit C40912"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

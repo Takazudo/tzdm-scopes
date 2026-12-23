@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ao3401a",
+      "record_id": "rec-ao3401a",
+      "aliases": {
+        "mpn": [
+          "AO3401A"
+        ],
+        "lcsc": [
+          "C15127"
+        ],
+        "manufacturer": [
+          "Alpha & Omega Semiconductor"
+        ],
+        "function": [
+          "P-channel MOSFET of the backlight switch"
+        ]
+      },
+      "positive": [
+        "check AO3401A pinout",
+        "review the P-channel MOSFET of the backlight switch AO3401A",
+        "audit C15127"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

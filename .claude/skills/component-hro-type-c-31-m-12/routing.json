@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-type-c-31-m-12",
+      "record_id": "rec-type-c-31-m-12",
+      "aliases": {
+        "mpn": [
+          "TYPE-C-31-M-12"
+        ],
+        "lcsc": [
+          "C165948"
+        ],
+        "manufacturer": [
+          "Korean Hroparts Elec"
+        ],
+        "function": [
+          "USB-C receptacle"
+        ]
+      },
+      "positive": [
+        "check TYPE-C-31-M-12 pinout",
+        "review the USB-C receptacle TYPE-C-31-M-12",
+        "audit C165948"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

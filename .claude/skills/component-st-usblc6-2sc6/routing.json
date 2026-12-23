@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-usblc6-2sc6",
+      "record_id": "rec-usblc6-2sc6",
+      "aliases": {
+        "mpn": [
+          "USBLC6-2SC6"
+        ],
+        "lcsc": [
+          "C7519"
+        ],
+        "manufacturer": [
+          "STMicroelectronics"
+        ],
+        "function": [
+          "USB data line protection"
+        ]
+      },
+      "positive": [
+        "check USBLC6-2SC6 pinout",
+        "review the USB data line protection USBLC6-2SC6",
+        "audit C7519"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

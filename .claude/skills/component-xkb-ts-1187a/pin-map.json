@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ts-1187a-b-a-b",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "symbol": "TS-1187A",
+      "footprint": "SW_Push_1P1T_XKB_TS-1187A",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "A",
+          "footprint_pad": "1",
+          "function": "A",
+          "net": "SW1: BOOT_SW; SW2: RUN_SW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "B",
+          "footprint_pad": "2",
+          "function": "B",
+          "net": "SW1, SW2: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

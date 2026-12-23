@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "component-xunpu-fpc-05fb-8ph20",
+  "records": [
+    {
+      "record_id": "rec-fpc-05fb-8ph20",
+      "line_id": "line-fpc-05fb-8ph20",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "FPC-05FB-8PH20",
+      "manufacturer": "XUNPU",
+      "lcsc": "C2856828",
+      "package": "SMD,P=0.5mm,Surface Mount，Right Angle",
+      "source_ids": [
+        "src-fpc-05fb-8ph20-ds",
+        "src-fpc-05fb-8ph20-jlcpcb",
+        "src-fpc-05fb-8ph20-project"
+      ],
+      "fact_ids": [
+        "fact-fpc-05fb-8ph20-manufacturer",
+        "fact-fpc-05fb-8ph20-orderable-identity",
+        "fact-fpc-05fb-8ph20-body",
+        "fact-fpc-05fb-8ph20-land",
+        "fact-fpc-05fb-8ph20-pins",
+        "fact-fpc-05fb-8ph20-lcsc-identity",
+        "fact-fpc-05fb-8ph20-application",
+        "fact-fpc-05fb-8ph20-procurement",
+        "fact-fpc-05fb-8ph20-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "package and land",
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

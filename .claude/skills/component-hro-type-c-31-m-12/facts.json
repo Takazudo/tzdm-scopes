@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-type-c-31-m-12-manufacturer",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-ds",
+      "class": "PROJECT_STATE",
+      "value": "Korean Hroparts Elec",
+      "unit": "NONE",
+      "conditions": "Distributor name; the drawing says HRO Electronics Co., Ltd.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-orderable-identity",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "TYPE-C-31-M-12"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Title block, part no., physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-ratings",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_A": 5,
+        "voltage_V": 20,
+        "cycles": 10000,
+        "temp_C": "-30..80"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section: notes 3 to 5, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-land",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-ds",
+      "class": "PROJECT_STATE",
+      "value": "16 contacts as 12 pads at 0.5 mm pitch, shell slots 0.6 x 1.7 and 0.6 x 1.4 mm, two 0.6 mm posts",
+      "unit": "NONE",
+      "conditions": "The project uses the KiCad 10.0.9 footprint of this part.",
+      "locator": "Section: recommended PCB layout, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-pins",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-ds",
+      "class": "PROJECT_STATE",
+      "value": "A1 A12 B1 B12 GND; A4 A9 B4 B9 VBUS; A5 CC1; B5 CC2; A6 B6 D+; A7 B7 D-; A8 SBU1; B8 SBU2",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Contact table, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-lcsc-identity",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C165948",
+        "manufacturer": "Korean Hroparts Elec",
+        "mpn": "TYPE-C-31-M-12",
+        "variant": "listed model TYPE-C-31-M-12, brand Korean Hroparts Elec, package SMD; JLCPCB library Extended; stock 190283 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C165948",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-application",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-project",
+      "class": "PROJECT_STATE",
+      "value": "USB: power on the bench and firmware. Placed as tzdm-scopes-3u: J10.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-procurement",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C165948: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-type-c-31-m-12-mechanical-fit",
+      "record_id": "rec-type-c-31-m-12",
+      "source_id": "src-type-c-31-m-12-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

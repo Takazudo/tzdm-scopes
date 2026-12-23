@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ap7365-wg-7",
+      "record_id": "rec-ap7365-wg-7",
+      "aliases": {
+        "mpn": [
+          "AP7365-WG-7"
+        ],
+        "lcsc": [
+          "C264087"
+        ],
+        "manufacturer": [
+          "Diodes Incorporated"
+        ],
+        "function": [
+          "adjustable 3.2 V linear regulator"
+        ]
+      },
+      "positive": [
+        "check AP7365-WG-7 pinout",
+        "review the adjustable 3.2 V linear regulator AP7365-WG-7",
+        "audit C264087"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

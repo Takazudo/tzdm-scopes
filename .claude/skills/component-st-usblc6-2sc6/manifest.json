@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "component-st-usblc6-2sc6",
+  "records": [
+    {
+      "record_id": "rec-usblc6-2sc6",
+      "line_id": "line-usblc6-2sc6",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "USBLC6-2SC6",
+      "manufacturer": "STMicroelectronics",
+      "lcsc": "C7519",
+      "package": "SOT-23-6L",
+      "source_ids": [
+        "src-usblc6-2sc6-ds",
+        "src-usblc6-2sc6-jlcpcb",
+        "src-usblc6-2sc6-project"
+      ],
+      "fact_ids": [
+        "fact-usblc6-2sc6-manufacturer",
+        "fact-usblc6-2sc6-orderable-identity",
+        "fact-usblc6-2sc6-electrical",
+        "fact-usblc6-2sc6-pins",
+        "fact-usblc6-2sc6-lcsc-identity",
+        "fact-usblc6-2sc6-application",
+        "fact-usblc6-2sc6-procurement",
+        "fact-usblc6-2sc6-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

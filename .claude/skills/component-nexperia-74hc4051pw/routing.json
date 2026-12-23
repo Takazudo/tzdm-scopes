@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-nexperia-74hc4051pw-118",
+      "record_id": "rec-nexperia-74hc4051pw-118",
+      "aliases": {
+        "mpn": [
+          "74HC4051PW,118"
+        ],
+        "lcsc": [
+          "C5645"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "knob multiplexer"
+        ]
+      },
+      "positive": [
+        "check 74HC4051PW,118 pinout",
+        "review the knob multiplexer 74HC4051PW,118",
+        "audit C5645"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "component-diodes-ap7365-wg-7",
+  "records": [
+    {
+      "record_id": "rec-ap7365-wg-7",
+      "line_id": "line-ap7365-wg-7",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "AP7365-WG-7",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C264087",
+      "package": "SOT-25",
+      "source_ids": [
+        "src-ap7365-wg-7-ds",
+        "src-ap7365-wg-7-jlcpcb",
+        "src-ap7365-wg-7-project"
+      ],
+      "fact_ids": [
+        "fact-ap7365-wg-7-manufacturer",
+        "fact-ap7365-wg-7-orderable-identity",
+        "fact-ap7365-wg-7-absolute-maximum",
+        "fact-ap7365-wg-7-recommended-operation",
+        "fact-ap7365-wg-7-reference",
+        "fact-ap7365-wg-7-pins",
+        "fact-ap7365-wg-7-lcsc-identity",
+        "fact-ap7365-wg-7-application",
+        "fact-ap7365-wg-7-procurement",
+        "fact-ap7365-wg-7-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-tlv9064idr",
+      "record_id": "rec-tlv9064idr",
+      "symbol": "TLV9064IDR",
+      "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "OUT1",
+          "footprint_pad": "1",
+          "function": "OUT1",
+          "net": "U2: AMP1"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "IN1-",
+          "footprint_pad": "2",
+          "function": "IN1-",
+          "net": "U2: SUM1"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "IN1+",
+          "footprint_pad": "3",
+          "function": "IN1+",
+          "net": "U2: BIAS"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "OUT2",
+          "footprint_pad": "7",
+          "function": "OUT2",
+          "net": "U2: AMP2"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "IN2-",
+          "footprint_pad": "6",
+          "function": "IN2-",
+          "net": "U2: SUM2"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "IN2+",
+          "footprint_pad": "5",
+          "function": "IN2+",
+          "net": "U2: BIAS"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "OUT3",
+          "footprint_pad": "8",
+          "function": "OUT3",
+          "net": "U2: AMP3"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "IN3-",
+          "footprint_pad": "9",
+          "function": "IN3-",
+          "net": "U2: SUM3"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "IN3+",
+          "footprint_pad": "10",
+          "function": "IN3+",
+          "net": "U2: BIAS"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "OUT4",
+          "footprint_pad": "14",
+          "function": "OUT4",
+          "net": "U2: AMP4"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "IN4-",
+          "footprint_pad": "13",
+          "function": "IN4-",
+          "net": "U2: SUM4"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "IN4+",
+          "footprint_pad": "12",
+          "function": "IN4+",
+          "net": "U2: BIAS"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "V+",
+          "footprint_pad": "4",
+          "function": "V+",
+          "net": "U2: +3V2A"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "V-",
+          "footprint_pad": "11",
+          "function": "V-",
+          "net": "U2: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

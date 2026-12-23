@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-tlv9064idr",
+      "record_id": "rec-tlv9064idr",
+      "aliases": {
+        "mpn": [
+          "TLV9064IDR"
+        ],
+        "lcsc": [
+          "C388176"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "quad rail-to-rail op amp of the inputs"
+        ]
+      },
+      "positive": [
+        "check TLV9064IDR pinout",
+        "review the quad rail-to-rail op amp of the inputs TLV9064IDR",
+        "audit C388176"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

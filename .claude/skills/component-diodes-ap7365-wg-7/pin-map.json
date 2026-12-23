@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ap7365-wg-7",
+      "record_id": "rec-ap7365-wg-7",
+      "symbol": "AP7365-WG-7",
+      "footprint": "SOT-23-5",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "IN",
+          "footprint_pad": "1",
+          "function": "IN",
+          "net": "U5: +5V"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "EN",
+          "footprint_pad": "3",
+          "function": "EN",
+          "net": "U5: +5V"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "GND",
+          "footprint_pad": "2",
+          "function": "GND",
+          "net": "U5: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "ADJ",
+          "footprint_pad": "4",
+          "function": "ADJ",
+          "net": "U5: LDO_ADJ"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "OUT",
+          "footprint_pad": "5",
+          "function": "OUT",
+          "net": "U5: +3V2"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

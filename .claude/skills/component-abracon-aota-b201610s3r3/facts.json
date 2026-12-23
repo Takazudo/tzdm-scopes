@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-manufacturer",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-ds",
+      "class": "PROJECT_STATE",
+      "value": "Abracon",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-orderable-identity",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "AOTA-B201610S3R3-101-T",
+        "use": "approved for RP235x"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section: title and applications, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-electrical",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "L_uH": 3.3,
+        "tolerance_pct": 20,
+        "DCR_max_mohm": 140,
+        "Isat_A": 2.4,
+        "Irms_A": 2.1
+      },
+      "unit": "NONE",
+      "conditions": "Isat at 30 % drop, Irms at 40 K rise, the lower of the two printed columns.",
+      "locator": "Electrical specifications table, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-body",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-ds",
+      "class": "PROJECT_STATE",
+      "value": "2.0 x 1.6 x 1.0 mm; the coil has a marked end",
+      "unit": "NONE",
+      "conditions": "The project land is the one of the Raspberry Pi minimal board, 0.7 x 1.7 mm pads at +/-0.7 mm, not the land of the data sheet.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-lcsc-identity",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C42411119",
+        "manufacturer": "Abracon",
+        "mpn": "AOTA-B201610S3R3-101-T",
+        "variant": "listed model AOTA-B201610S3R3-101-T, brand Abracon LLC, package 0806; JLCPCB library Extended; stock 6206 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C42411119",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-application",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-project",
+      "class": "PROJECT_STATE",
+      "value": "Core converter coil; the dot follows the layout of Raspberry Pi. Placed as tzdm-scopes-3u: L401.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-procurement",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C42411119: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aota-b201610s3r3-101-t-mechanical-fit",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "source_id": "src-aota-b201610s3r3-101-t-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

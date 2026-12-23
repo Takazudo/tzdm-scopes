@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bss138-7-f-manufacturer",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-ds",
+      "class": "PROJECT_STATE",
+      "value": "Diodes Incorporated",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-orderable-identity",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "BSS138-7-F",
+        "package": "SOT23, 7 in reel"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Ordering information table, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-absolute-maximum",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VDSS_V": 50,
+        "VGSS_V": 20,
+        "ID_mA": 200,
+        "PD_mW": 300
+      },
+      "unit": "NONE",
+      "conditions": "TA 25 C, continuous.",
+      "locator": "Maximum ratings and thermal characteristics tables, physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-electrical",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VGS_th_V": "0.5..1.5",
+        "RDS_on_max_ohm_10V": 3.5
+      },
+      "unit": "V / ohm",
+      "conditions": "ID 250 uA for the threshold; 0.22 A for the resistance.",
+      "locator": "Electrical characteristics table, physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-pins",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 gate, 2 source, 3 drain",
+      "unit": "NONE",
+      "conditions": "The drawing names the leads; the numbers follow the usual SOT-23 order.",
+      "locator": "Section: top view and equivalent circuit, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-lcsc-identity",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C40912",
+        "manufacturer": "Diodes Incorporated",
+        "mpn": "BSS138-7-F",
+        "variant": "listed model BSS138-7-F, brand Diodes Incorporated, package SOT-23; JLCPCB library Extended; stock 366909 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C40912",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-application",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-project",
+      "class": "PROJECT_STATE",
+      "value": "Backlight switch driver. Placed as tzdm-scopes-3u: Q2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-procurement",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C40912: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bss138-7-f-mechanical-fit",
+      "record_id": "rec-bss138-7-f",
+      "source_id": "src-bss138-7-f-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

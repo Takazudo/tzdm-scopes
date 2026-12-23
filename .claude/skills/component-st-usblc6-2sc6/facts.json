@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-usblc6-2sc6-manufacturer",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-ds",
+      "class": "PROJECT_STATE",
+      "value": "STMicroelectronics",
+      "unit": "NONE",
+      "conditions": "Title block.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-orderable-identity",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "USBLC6-2SC6",
+        "package": "SOT23-6L"
+      },
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Ordering information table, physical PDF index 17",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-electrical",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "leakage_max_nA_5V25": 150,
+        "breakdown_min_V": 6,
+        "clamp_max_V_1A": 12,
+        "clamp_max_V_5A": 17,
+        "C_line_to_GND_max_pF": 3.5
+      },
+      "unit": "NONE",
+      "conditions": "TA 25 C.",
+      "locator": "Tables 1 and 2, physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-pins",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 and 6 I/O1, 3 and 4 I/O2, 2 GND, 5 VBUS",
+      "unit": "NONE",
+      "conditions": "As printed.",
+      "locator": "Section: functional diagram on the first page, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-lcsc-identity",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C7519",
+        "manufacturer": "STMicroelectronics",
+        "mpn": "USBLC6-2SC6",
+        "variant": "listed model USBLC6-2SC6, brand STMicroelectronics, package SOT-23-6L; JLCPCB library Extended; stock 38073 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C7519",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-application",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-project",
+      "class": "PROJECT_STATE",
+      "value": "USB ESD protection. Placed as tzdm-scopes-3u: U6.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-procurement",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C7519: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-usblc6-2sc6-mechanical-fit",
+      "record_id": "rec-usblc6-2sc6",
+      "source_id": "src-usblc6-2sc6-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ts-1187a-b-a-b",
+      "record_id": "rec-ts-1187a-b-a-b",
+      "aliases": {
+        "mpn": [
+          "TS-1187A-B-A-B"
+        ],
+        "lcsc": [
+          "C318884"
+        ],
+        "manufacturer": [
+          "XKB Connection"
+        ],
+        "function": [
+          "small button for firmware loading"
+        ]
+      },
+      "positive": [
+        "check TS-1187A-B-A-B pinout",
+        "review the small button for firmware loading TS-1187A-B-A-B",
+        "audit C318884"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

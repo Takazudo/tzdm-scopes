@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-type-c-31-m-12-exact-orderable-identity",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-manufacturer",
+        "fact-type-c-31-m-12-orderable-identity",
+        "fact-type-c-31-m-12-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-type-c-31-m-12-manufacturer",
+        "fact-type-c-31-m-12-orderable-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-type-c-31-m-12-electrical-limits",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-ratings"
+      ],
+      "blocking_fact_ids": [
+        "fact-type-c-31-m-12-ratings"
+      ]
+    },
+    {
+      "coverage_id": "cov-type-c-31-m-12-package-and-land",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-type-c-31-m-12-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-type-c-31-m-12-pinout",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "Only a copy hosted by the distributor, or a check on a real part, decides these facts.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-pins"
+      ],
+      "blocking_fact_ids": [
+        "fact-type-c-31-m-12-pins"
+      ]
+    },
+    {
+      "coverage_id": "cov-type-c-31-m-12-project-operating-point",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-type-c-31-m-12-procurement",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-type-c-31-m-12-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-type-c-31-m-12-mechanical-fit",
+      "record_id": "rec-type-c-31-m-12",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-type-c-31-m-12-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-type-c-31-m-12-mechanical-fit"
+      ]
+    }
+  ]
+}

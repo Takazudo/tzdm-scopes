@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-aota-b201610s3r3-101-t-exact-orderable-identity",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-manufacturer",
+        "fact-aota-b201610s3r3-101-t-orderable-identity",
+        "fact-aota-b201610s3r3-101-t-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aota-b201610s3r3-101-t-electrical-limits",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-electrical"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aota-b201610s3r3-101-t-package-and-land",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-body"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aota-b201610s3r3-101-t-project-operating-point",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aota-b201610s3r3-101-t-procurement",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-aota-b201610s3r3-101-t-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-aota-b201610s3r3-101-t-mechanical-fit",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-aota-b201610s3r3-101-t-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-aota-b201610s3r3-101-t-mechanical-fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-aota-b201610s3r3-101-t",
+      "record_id": "rec-aota-b201610s3r3-101-t",
+      "aliases": {
+        "mpn": [
+          "AOTA-B201610S3R3-101-T"
+        ],
+        "lcsc": [
+          "C42411119"
+        ],
+        "manufacturer": [
+          "Abracon"
+        ],
+        "function": [
+          "coil of the 1.1 V core supply"
+        ]
+      },
+      "positive": [
+        "check AOTA-B201610S3R3-101-T pinout",
+        "review the coil of the 1.1 V core supply AOTA-B201610S3R3-101-T",
+        "audit C42411119"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}
