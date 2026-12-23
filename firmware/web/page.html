@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tzdm-scopes front panel demo</title>
+<meta name="claude:search" content="Interactive mock-up of tzdm-scopes, a 12HP Eurorack module with four small oscilloscopes. Turn the volt and time knobs on a black panel and choose which signal is patched into each scope; the four screens draw live. It runs the drawing code of the firmware. Similar to an oscilloscope simulator.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9dadd,#26272b);--ink:light-dark(#141416,#f1f1ee);--mut:light-dark(#4b4c52,#b4b5bb);--card:light-dark(#fff,#34353b);--red:light-dark(#c4122f,#ff6b78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1160px;margin:auto;padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:28px 48px;align-items:start}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700}h2{font-size:21px;margin:28px 0 8px;font-weight:700}p{margin:0 0 12px;max-width:62ch}
+#rack{position:relative;filter:drop-shadow(0 10px 18px #0007)}#rack svg{display:block;width:100%;height:auto}
+canvas{position:absolute;background:#050607;border-radius:3.5%/6.5%}
+.k{position:absolute;border:0;padding:0;background:none;border-radius:50%;cursor:ns-resize;touch-action:none}.k:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}.k svg{width:100%;height:100%;overflow:visible}
+.row{display:grid;grid-template-columns:14px 74px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 8px}.row i{width:14px;height:14px;border-radius:50%}
+select,button.b{font:600 16px Jost,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--mut);border-radius:6px;min-height:44px;padding:0 12px;width:100%}button.b{width:auto;cursor:pointer;margin:4px 0}
+select:focus-visible,button.b:focus-visible{outline:3px solid var(--red)}
+.n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 8px}.n b{display:block;font-size:30px;line-height:1.1}.n span{color:var(--mut);font-size:15px}
+small{color:var(--mut);font-size:15px}ul{margin:0;padding-left:20px}li{margin:0 0 6px;max-width:60ch}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#rack{max-width:460px;margin:auto}#txt{order:0}}
+</style></head><body><main>
+<div id="rack" aria-label="Front panel of tzdm-scopes">@@PANEL@@</div>
+<div id="txt"><h1>Four small scopes in one 12HP module</h1>
+<p>Each row is a scope of its own: a signal goes in at IN, comes out unchanged at OUT, and shows on the screen beside it. V sets the height, T sets the width in time.</p>
+<p><strong>Try it:</strong> drag a knob up or down, or use the arrow keys.</p>
+<div class="n"><div><b>12HP</b><span>3HP per scope</span></div><div><b>33 × 18</b><span>mm picture, each</span></div><div><b>± 12 V</b><span>input range</span></div></div>
+<h2>What is patched in</h2><div id="src"></div>
+<button class="b" id="same">Same signal at all four, different zoom</button>
+<h2>How it behaves</h2><ul>
+<li>IN and OUT are joined by copper, so the sound stays the same, also with the power off.</li>
+<li>Up to 500 ms wide, the picture waits for a rising edge and stands still. From 1 s it rolls like a paper strip.</li>
+<li>Fast signals in a slow window become a solid band that shows their level.</li>
+<li>CLIP: the signal leaves the picture. OVER 12 V: it leaves the range that the input can measure.</li></ul>
+<p style="margin-top:14px"><small>The screens are drawn by the code of the firmware itself, compiled for the browser, from sample signals. Nothing is built yet.</small></p>
+</div></main>
+<script type="module">
+const JY=[0,1,2,3].map(i=>17.07+13.68*(2*i+.5)),PW=60.6,PH=128.5,rack=document.getElementById('rack');
+const V=[1,2,5,10],T=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000],COL=['#ffe14d','#4de3ff','#ff7ad0','#7dff7a'];
+const N=['Oscillator, saw','Oscillator, pulse','Oscillator, sine','Filter, resonant saw','Envelope','Note, saw through the envelope','Slow LFO, triangle','Sample and hold','Clock, 5 V gate','Noise','Nothing plugged in'],st=[[3,2,4],[1,2,4],[5,3,8],[7,2,10]];
+const fmt=ms=>ms<1000?ms+' ms':ms/1000+' s',cv=[],ks=[];
+const at=(e,x,y,w,q)=>{e.style.left=x/PW*100+'%';e.style.top=y/PH*100+'%';e.style.width=w/PW*100+'%';e.style.height=q/PH*100+'%'};
+st.forEach((s,i)=>{const c=document.createElement('canvas');c.width=320;c.height=172;at(c,10.95,JY[i]-8.825,32.83,17.65);rack.append(c);cv.push(c.getContext('2d'));
+ [1,2].forEach(k=>{const b=document.createElement('button'),L=k==1?V:T;b.className='k';b.setAttribute('role','slider');b.setAttribute('aria-label',`Scope ${i+1}, ${k==1?'volts':'time'}`);
+  b.innerHTML='<svg viewBox="-5 -5 10 10"><circle cx=".4" cy=".7" r="5" opacity=".35"/><circle r="4.88" fill="#303136" stroke="#5a5c64" stroke-width=".24"/><circle r="4" fill="#1b1c1f"/><path d="M0-1.4V-4.75" stroke="#f5f5f1" stroke-width=".6" stroke-linecap="round"/></svg>';
+  at(b,53.4-5,16.95+13.62*(2*i+k-1)-5,10,10);const p=b.querySelector('path');
+  b.draw=()=>{p.setAttribute('transform',`rotate(${-140+280*s[k]/(L.length-1)})`);b.setAttribute('aria-valuemin',0);b.setAttribute('aria-valuemax',L.length-1);b.setAttribute('aria-valuenow',s[k]);b.setAttribute('aria-valuetext',k==1?`±${L[s[k]]} V`:fmt(L[s[k]]))};
+  const set=n=>{s[k]=Math.max(0,Math.min(L.length-1,n));b.draw()};let y0,v0;
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);y0=e.clientY;v0=s[k]};b.onpointermove=e=>{if(y0!=null)set(v0+Math.round((y0-e.clientY)/(k==1?26:13)))};b.onpointerup=b.onpointercancel=()=>y0=null;
+  b.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();set(s[k]+d)}};
+  b.draw();rack.append(b);ks.push(b)})});
+const src=document.getElementById('src');src.innerHTML=st.map((s,i)=>`<label class="row"><i style="background:${COL[i]}"></i>Scope ${i+1}<select id="s${i}">${N.map((n,j)=>`<option value="${j}"${j==s[0]?' selected':''}>${n}</option>`).join('')}</select></label>`).join('');
+st.forEach((s,i)=>document.getElementById('s'+i).onchange=e=>s[0]=+e.target.value);
+document.getElementById('same').onclick=()=>{[[5,3,3],[5,2,6],[5,2,8],[5,3,11]].forEach((q,i)=>{q.forEach((v,j)=>st[i][j]=v);document.getElementById('s'+i).value=q[0]});ks.forEach(k=>k.draw())};
+const {instance:{exports:fw}}=await WebAssembly.instantiate(Uint8Array.from(atob('@@WASM@@'),c=>c.charCodeAt(0)));
+fw.start();const push=()=>st.forEach(([a,v,t],i)=>fw.setup(i,a,v,t));push();fw.run(3);
+const pix=st.map((_,i)=>new ImageData(new Uint8ClampedArray(fw.memory.buffer,fw.dots(i),320*172*4),320,172));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let before=performance.now();
+function loop(now=performance.now()){push();fw.run(Math.min(.1,Math.max(0,now-before)/1000));before=now;fw.draw();pix.forEach((p,i)=>cv[i].putImageData(p,0,0));still?setTimeout(loop,250):requestAnimationFrame(loop)}
+loop();
+</script></body></html>
