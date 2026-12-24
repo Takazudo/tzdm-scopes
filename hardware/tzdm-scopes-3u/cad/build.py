@@ -136,6 +136,7 @@ def export() -> None:
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(PCB, fab / f'{L.VARIANT}-bom.csv')
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
+    X.check_placement(PCB, fab / f'{L.VARIANT}-bom.csv', fab / f'{L.VARIANT}-placement.csv')
     X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', L.VARIANT,
                        ['Rear parts are seen from the back. The screens plug into J11 to J14 through the slots.'])
     for name, layer in (('front', 'F.Cu'), ('in1', 'In1.Cu'), ('in2', 'In2.Cu'), ('rear', 'B.Cu')):
