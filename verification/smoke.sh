@@ -7,7 +7,7 @@ page=$(mktemp)
 trap 'rm -f "$page"' EXIT
 compare() {
   local route file code
-  for route in / /docs/project/ /docs/project/next-actions/ /docs/components/ /favicon.svg /viewer/boot.js /viewer/scene.js \
+  for route in / /docs/project/ /docs/project/next-actions/ /docs/components/ /demo/ /favicon.svg /viewer/boot.js /viewer/scene.js \
     /docs/project/tzdm-scopes-3u/ /docs/project/tzdm-scopes-3u/bom/ /viewer/tzdm-scopes-3u/ "${models[@]}"; do
     file=doc/dist$route
     if [[ -d $file ]]; then file+=index.html; fi

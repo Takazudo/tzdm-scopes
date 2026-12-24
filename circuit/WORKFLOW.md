@@ -379,7 +379,7 @@ After a board or panel change, rebuild the variant with its `cad/build.py`, then
 
 The site goes to a static Cloudflare Worker named `tzdm-scopes`, at <https://tzdm-scopes.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
 
-**The site is not published yet.** The `production` job in `.github/workflows/docs.yml` is skipped until these settings exist. After that, every push to `main` runs it:
+Every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
 
 | Where | Setting |
 | --- | --- |
@@ -387,4 +387,4 @@ The site goes to a static Cloudflare Worker named `tzdm-scopes`, at <https://tzd
 | GitHub repository variable | `SCOPES_PRODUCTION_ENABLED` = `true` |
 | Cloudflare Worker `tzdm-scopes`, custom domain | `tzdm-scopes.zudolab.dev`, attached by hand |
 
-`bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
+First published on 2026-12-24 from `a107686` ([run](https://github.com/Takazudo/tzdm-scopes/actions/runs/51522674127)). `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.

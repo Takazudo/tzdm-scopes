@@ -6,7 +6,7 @@ Four small oscilloscopes in one module, each with its own screen, IN, OUT, volta
 
 The circuit is designed and passes its simulated checks. The board, the panel and the firmware are in work. **Physical hold:** nothing is ordered, built or measured.
 
-- [Documentation](doc/src/content/docs/project/index.mdx) ([deployment](circuit/WORKFLOW.md#deployment): the site is not published yet)
+- [Documentation site with a demo and a 3D viewer](https://tzdm-scopes.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Shared hardware and tools](hardware/shared/README.md)
 - [Pins for the firmware](hardware/shared/firmware-pins.json), generated from the circuit
 - [Workflow](circuit/WORKFLOW.md)
