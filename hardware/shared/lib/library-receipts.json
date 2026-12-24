@@ -68,13 +68,13 @@
       "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
-    "tzdm-scopes.3dshapes/PTV09A-4020F.wrl": {
-      "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
+    "tzdm-scopes.3dshapes/Potentiometer_Alpha_RV09AF-40.wrl": {
+      "sha256": "bcc9aeae8af44a732e0eaff7e5eaf954df1c2a91761b482334c458656d1088c5",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-scopes.kicad_sym": {
-      "sha256": "b33f47415197088a59ff912e824b3e8565f599eba5103b166e4efc0184a8c575",
-      "from": "tzdm-vcf: WQP518MA, D_Schottky, Conn_02x05_Odd_Even, Polyfuse, R, C, PTV09A, PWR_FLAG; all others: hardware/shared/gen/own_library.py",
+      "sha256": "0cf9823e970cd1b08525956f82442df23aab8a7f0967d28c477d671d63d670f2",
+      "from": "tzdm-vcf: WQP518MA, D_Schottky, Conn_02x05_Odd_Even, Polyfuse, R, C, PWR_FLAG; all others: hardware/shared/gen/own_library.py",
       "source_sha256": "a64e169349f04963eb18b329599a0200ac5478551518808559a953f1de22d79c"
     },
     "tzdm-scopes.pretty/C_0402_1005Metric.kicad_mod": {
@@ -148,13 +148,6 @@
       "source_sha256": "b31587dd76cc0e6aad35e5fb28063427fc2c735914a0ca5f05471a641fb0c0ce",
       "change": "model link removed"
     },
-    "tzdm-scopes.pretty/PTV09A-4020F.kicad_mod": {
-      "sha256": "1ce077e3dcedcf101b53d618dfd83c418d3ba28e8bc6de54f736a5d38852685b",
-      "repository": "tzdm-vcf",
-      "from": "hardware/shared/lib/tzdm-vcf.pretty/PTV09A-4020F.kicad_mod",
-      "source_sha256": "48a2864546c15414f5d32479c0cc870e3f707290a8c9e4ee4641f9093f905521",
-      "change": "library name only"
-    },
     "tzdm-scopes.pretty/Peg_Hole_2.2mm.kicad_mod": {
       "sha256": "079f15cbc779e680f1b47c6cc49e7ba6734a7039bb4a5a151703e6183e936b5f",
       "generated_by": "hardware/shared/gen/own_library.py"
@@ -165,6 +158,10 @@
       "from": "Connector_PinHeader_2.54mm.pretty/PinHeader_1x03_P2.54mm_Vertical.kicad_mod",
       "source_sha256": "e5f24b6fea852f86171042806da48490229c9c8025b6d266b8cad6485b26e79f",
       "change": "model link removed"
+    },
+    "tzdm-scopes.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod": {
+      "sha256": "17e89c0b754e4005d2646518f010be8e9b5716042525d7c0817bce1216d5d9ef",
+      "generated_by": "hardware/shared/gen/own_library.py"
     },
     "tzdm-scopes.pretty/QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm.kicad_mod": {
       "sha256": "e78a7cee78e1633fc3b1126f8a93aae0ce2568c68c2097f4ad50338b9b0af38c",

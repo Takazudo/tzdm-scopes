@@ -33,7 +33,7 @@ FOLDER = 'hardware/shared/lib'
 SOURCES = {'tzdm-vcf': 'ee4cff1'}
 KICAD = ('https://gitlab.com/kicad/libraries/kicad-footprints', '10.0.9')
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-SYMBOLS = ('WQP518MA', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'PWR_FLAG')      # from tzdm-vcf
+SYMBOLS = ('WQP518MA', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PWR_FLAG')      # from tzdm-vcf
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()} | {own_library.PEG_HOLE})
 OFFICIAL = {'R_0402_1005Metric': 'Resistor_SMD', 'C_0402_1005Metric': 'Capacitor_SMD', 'C_0805_2012Metric': 'Capacitor_SMD', spec.CHIP_FP: 'Package_DFN_QFN',
             'SOIC-14_3.9x8.7mm_P1.27mm': 'Package_SO', 'TSSOP-16_4.4x5mm_P0.65mm': 'Package_SO', 'SOT-23-6': 'Package_TO_SOT_SMD', 'SOT-23-5': 'Package_TO_SOT_SMD',

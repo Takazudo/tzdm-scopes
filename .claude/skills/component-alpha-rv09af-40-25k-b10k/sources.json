@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-rv09af-40-25k-b10k-ds",
+      "record_id": "rec-rv09af-40-25k-b10k",
+      "document_title": "Specification RV09AF-40-25K-B10K-0C99 for Thonk Ltd.",
+      "document_number": "SP26030017",
+      "revision": "drawing SLH-214-101, drawn 2026-01-16",
+      "document_date": "2026-03-03",
+      "authoritative_url": "https://www.thonk.co.uk/wp-content/uploads/2026/05/Alpha-Thonk-SP26030017-SPEC-RV09AF-40-25K-B10K-0C99.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-24",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "1b92abff3966e1eca59b74ca88a38f006287801496b7870d0437843666a529b3",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "physical page 1",
+      "locator": "Section: title page (index 0), drawing (index 1), characteristics (index 2 to 4), soldering (index 5)",
+      "evidence_extract": "Taiwan Alpha specification as served by the shop it was written for. 10 kOhm +/-20 %, taper B, 0.05 W, 20 V DC, 280 degrees, 10,000 cycles; shaft 6.0 x 25 mm with 40 teeth and a white mark."
+    },
+    {
+      "source_id": "src-rv09af-40-25k-b10k-project",
+      "record_id": "rec-rv09af-40-25k-b10k",
+      "document_title": "Oscilloscope circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "263ebb954e5334bc2e9f1d86a944dbe1987831de",
+      "document_date": "2026-12-24",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-scopes/blob/263ebb954e5334bc2e9f1d86a944dbe1987831de/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-24",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9bbbee74e15768388ca9cbcf0ed0c070a0e137ff6f6aa0a5428351e946a49a9c",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

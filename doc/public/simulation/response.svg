@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" font-family="system-ui, sans-serif" font-size="13">
 <title>Response of one input, simulated</title>
-<desc>Simulated, not measured. Circuit 071e2fdf9d517a2ef382567ea667787a0845ec8bbb038fb15c773c150892bdd2</desc>
+<desc>Simulated, not measured. Circuit 3d1a4bf5afdd9a6c31a0edafa96d26dc9315ed0ca39c965de335b4c3ca68ed15</desc>
 <rect width="640" height="380" rx="6" fill="#ffffff"/>
 <text x="60.0" y="26.0" fill="#1f2328" font-weight="600">Jack to converter, relative to DC</text>
 <line x1="60" x2="610" y1="320.0" y2="320.0" stroke="#d8dee4"/>

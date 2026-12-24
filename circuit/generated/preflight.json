@@ -29,7 +29,6 @@
       "idc2-54-01-05pzs",
       "littelfuse-1206l016wr",
       "nexperia-74hc4051pw-118",
-      "ptv09a-4025f-b103",
       "rc0402fr-071kl",
       "rc0402fr-0727rl",
       "rc0402fr-0733rl",
@@ -49,6 +48,7 @@
       "rt0603brd071kl",
       "rt0603brd071ml",
       "rt0603brd073k01l",
+      "rv09af-40-25k-b10k",
       "ss14-e3-61t",
       "tlv9064idr",
       "tps562208ddcr",
@@ -59,9 +59,9 @@
     ]
   },
   "sources": {
-    "available": 150,
-    "selected": 150,
-    "linkable": 147,
+    "available": 149,
+    "selected": 149,
+    "linkable": 146,
     "ids": [
       "src-abm8-272-t3-ds",
       "src-abm8-272-t3-jlcpcb",
@@ -132,9 +132,6 @@
       "src-nexperia-74hc4051pw-118-ds",
       "src-nexperia-74hc4051pw-118-jlcpcb",
       "src-nexperia-74hc4051pw-118-project",
-      "src-ptv09a-4025f-b103-ds",
-      "src-ptv09a-4025f-b103-jlcpcb",
-      "src-ptv09a-4025f-b103-project",
       "src-rc0402fr-071kl-ds",
       "src-rc0402fr-071kl-jlcpcb",
       "src-rc0402fr-071kl-project",
@@ -192,6 +189,8 @@
       "src-rt0603brd073k01l-ds",
       "src-rt0603brd073k01l-jlcpcb",
       "src-rt0603brd073k01l-project",
+      "src-rv09af-40-25k-b10k-ds",
+      "src-rv09af-40-25k-b10k-project",
       "src-ss14-e3-61t-ds",
       "src-ss14-e3-61t-jlcpcb",
       "src-ss14-e3-61t-project",
@@ -345,92 +344,92 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 150,
+      "emitted": 149,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 150
+      "withheld": 149
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 147,
+      "emitted": 146,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 150
+      "withheld": 149
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 150
+      "withheld": 149
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 150
+      "withheld": 149
     },
     {
       "key": "fact.factId",
@@ -1227,24 +1226,6 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-ptv09a-4025f-b103-ds",
-      "url": "https://www.bourns.com/docs/Product-Datasheets/PTV09.pdf",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-ptv09a-4025f-b103-jlcpcb",
-      "url": "https://jlcpcb.com/partdetail/C7262626",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-ptv09a-4025f-b103-project",
-      "url": "https://github.com/Takazudo/tzdm-scopes/blob/c7c8a99ad7cc3394d5490d3f2879df4e4107297d/hardware/shared/gen/spec.py",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
       "sourceId": "src-rc0402fr-071kl-ds",
       "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
       "decision": "ALLOW",
@@ -1587,6 +1568,18 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-rv09af-40-25k-b10k-ds",
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2026/05/Alpha-Thonk-SP26030017-SPEC-RV09AF-40-25K-B10K-0C99.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rv09af-40-25k-b10k-project",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/263ebb954e5334bc2e9f1d86a944dbe1987831de/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-ss14-e3-61t-ds",
       "url": "https://www.vishay.com/docs/88746/ss12.pdf",
       "decision": "ALLOW",
@@ -1721,6 +1714,6 @@
     "publishedInteractions": 0,
     "publishedPinMaps": 48,
     "publishedRecords": 48,
-    "publishedSources": 150
+    "publishedSources": 149
   }
 }

@@ -2,7 +2,7 @@
 """How wide must the module be, and how many scopes fit? Writes width-study.md (standard library only; --check compares).
 
 Every scope is a row with a jack, a screen that lies on its side and a knob. The width follows from the bodies side by side
-on the board and from plugs and knobs in front of the panel. The height decides how many rows of two jacks and two knobs fit.
+on the board and from plugs and knobs in front of the panel. The height decides how many rows of two jacks and two pots fit.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ TAIL = 1.14                         # nominal gap for the loop of the tail in ca
 PLUG_PLUG, KNOB_PLUG = 0.60, 0.70   # trials, as in test/fit.py
 PLUG_D = 8.0
 JACK_ROW = 12.4 + 0.5               # trial: body 10.5 with its solder tabs and the pad of the next jack
-KNOB_ROW = 12.0 + 0.8               # two trial knobs
+KNOB_ROW = 5.5 + 7.85 + 0.25        # an upright pot: body above the shaft, terminal pads below it, gap to the next
 SCREEN_ROW = L.GLASS_H + 2 * 1.2 + 0.5      # glass between the walls of two holders
 # HP: face width from Doepfer's table
 OPTIONS = {10: 50.50, 12: L.PANEL_W, 14: 70.80}
@@ -42,7 +42,7 @@ def face_width() -> float:
 
 
 def heights() -> dict[str, float]:
-    return {'jacks': 2 * JACK_ROW, 'knobs': 2 * KNOB_ROW, 'screen': SCREEN_ROW}
+    return {'jacks': 2 * JACK_ROW, 'pots': 2 * KNOB_ROW, 'screen': SCREEN_ROW}
 
 
 def report() -> str:

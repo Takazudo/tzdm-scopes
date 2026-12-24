@@ -12,9 +12,9 @@ Four oscilloscopes in Eurorack 3U on one board. **Physical hold:** nothing is or
 | --- | --- |
 | Panel | 60.60 × 128.50 mm (12HP), 2.0 mm black anodised aluminium, white print, four windows |
 | Board | 60.3 × 109.8 mm, 4 layers, 1.6 mm |
-| Front | Eight jacks, eight potentiometers, four screens in printed holders |
+| Front | Eight jacks, eight small pots without knobs, four screens in printed holders |
 | Rear | Everything else: processor, power, screen connectors, USB-C, two small buttons |
-| Rows | Four, 27.36 mm apart: IN over OUT, screen, V over T |
+| Rows | Four, 27.36 mm apart: IN over OUT, screen, VOLTS over TIME |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
 | Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
@@ -24,9 +24,9 @@ Four oscilloscopes in Eurorack 3U on one board. **Physical hold:** nothing is or
 
 ## Black panel with white print
 
-<img src="/img/tzdm-scopes-3u/panel.svg" alt="Front panel of tzdm-scopes-3u: four rounded windows between a column of jacks and a column of knobs, white lines on black metal" width="303" height="642" style={{ "max-width": "100%", height: "auto" }} />
+<img src="/img/tzdm-scopes-3u/panel.svg" alt="Front panel of tzdm-scopes-3u: four rounded windows between a column of jacks and a column of small pots, white lines on black metal" width="303" height="642" style={{ "max-width": "100%", height: "auto" }} />
 
-The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. V and T stand at the left of the knobs and stay visible with knobs of up to 12 mm. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-scopes/tree/main/hardware/tzdm-scopes-3u). **No panel has been made.**
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. The eight small pots have no knobs: their 6 mm shafts stand 14 mm out of the panel, with a white line on top. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-scopes/tree/main/hardware/tzdm-scopes-3u). **No panel has been made.**
 
 **The screen itself has round corners,** about 2.4 mm in the maker's drawing, which gives no figure for it. The window follows them and hides no more.
 
@@ -77,11 +77,11 @@ USB-C sits on the upper edge of the board at the rear, and is only reachable wit
 
 | Width | Left on the board | Left in front with 8 mm plugs |
 | --- | --- | --- |
-| 10HP | −8.50 mm | −4.70 mm |
-| **12HP, chosen** | +1.60 mm | +5.46 mm |
-| 14HP | +11.80 mm | +15.62 mm |
+| 10HP | −8.50 mm | +1.30 mm |
+| **12HP, chosen** | +1.60 mm | +11.46 mm |
+| 14HP | +11.80 mm | +21.62 mm |
 
-**Five scopes do not fit in this arrangement.** One needs 25.8 mm of height for two jacks or two knobs, and five would have only 21.8 mm each. A second column would need about 17HP. The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
+**Five scopes do not fit in this arrangement.** One needs 25.8 mm of height for two jacks, and five would have only 21.8 mm each. A second column would need about 17HP. The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
 ## Digital checks pass
 
@@ -90,8 +90,8 @@ USB-C sits on the upper edge of the board at the rear, and is only reachable wit
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper traced without net names, all four layers | Each of the 90 nets is one separate piece |
 | Rebuild | Board, panel, holder, drawings, review files, parts list, placement file and 3D model are identical |
-| Clockwise end of every knob | Seen from the front, clockwise is more |
-| Bodies, terminals, screens, knobs and cable | No collision, also with the same module next door |
+| Clockwise end of every pot | Seen from the front, clockwise is more |
+| Bodies, terminals, screens, pots and cable | No collision, also with the same module next door |
 | Glass to the jack bodies | 0.45 mm, 0.25 mm left after tolerances |
 | Window around the visible pixels | 0.28 mm, **0.03 mm left after tolerances** |
 | Pads to the board edge | 0.33 mm, 0.03 mm left after the edge rule |
@@ -99,10 +99,11 @@ USB-C sits on the upper edge of the board at the rear, and is only reachable wit
 | Holder to jacks and potentiometers | 0.40 mm or more, 0.05 mm left after tolerances |
 | Smallest bend radius of the tail | 0.45 mm |
 | Shaft in front of the panel | 14.0 mm |
-| Ø12 mm knob to the next knob | 1.6 mm |
-| Ø12 mm knob to a Ø8 mm plug next door | 2.6 mm |
+| Free space between two shafts | 7.6 mm |
+| Shaft to a Ø8 mm plug next door | 5.6 mm |
+| Pot body to the terminal pads of the next pot | 0.27 mm, 0.02 mm left after tolerances |
 
-The checks also reject deliberate faults, such as a connector turned around, hard foam, a missing ground plane, or a knob over a window.
+The checks also reject deliberate faults, such as a connector turned around, hard foam, a missing ground plane, or a pot over a window.
 
 ## The tracks add little to the circuit
 
@@ -114,16 +115,16 @@ These are estimates on the high side.
 | Crosstalk from track to track at 10 kHz | half a pixel, −51 dB | −60 dB or better |
 | Processor and power parts to the input amplifier | 3 mm | 5.6 mm |
 
-## Hold the board from behind when you press the knobs on
+## Do not push hard on the pots
 
-The jack nuts hold the board at the left side only. The knobs are at the right.
+The jack nuts hold the board at the left side only. The pots are at the right.
 
-| Push on the worst knob | Board gives way | Shaft moves sideways | Shaft hole |
+| Push on the worst pot | Board gives way | Shaft moves sideways | Shaft hole |
 | --- | --- | --- | --- |
 | 5 N | 0.5 mm | 0.2 mm | Free, also with all tolerances |
 | 10 N | 1.0 mm | 0.4 mm | Free only without tolerances: a shaft may touch the panel |
 
-Turning a knob needs far less. The [bench tests](/docs/project/next-actions/) measure it.
+Turning needs far less. The [bench tests](/docs/project/next-actions/) measure it.
 
 ## Solder the rear first, then the panel parts, then the screens
 
@@ -131,7 +132,7 @@ Turning a knob needs far less. The [bench tests](/docs/project/next-actions/) me
 2. Fit the header on the rear and solder it from the front. **Cut its pins to 2.3 mm or less:** a screen holder stands above them.
 3. Put the jacks and the potentiometers into the front of the board without solder.
 4. Fit the panel without screens and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-5. Press the potentiometers flat on the board. Solder all panel parts from the rear.
+5. Press the pots flat on the board until their lugs snap in. Solder all panel parts from the rear, the pots only once and for 3 seconds at 350 °C or less.
 6. Take the panel off. Put in the four holders and the foam, lay the screens in, and lead each tail through its slot to the rear.
 7. **Compare the contacts of the tail with the connector before you close it.** Then push the tail in and close the connector.
 8. Fit the panel again. Remove the protective films first.
@@ -144,7 +145,8 @@ Turning a knob needs far less. The [bench tests](/docs/project/next-actions/) me
 | Fold of the tail, foam, and the printed holder | Print one holder and fit one real screen |
 | Height of solder joints under the holders | Measure the first board |
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| Stiffness at the knobs | Push knobs on a real board |
+| Stiffness at the pots | Push the pots of a real board |
+| Lugs of the pot in their slots, and the direction of its white line | Try one real pot |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
-| Nut, washer, knob, screw head and plug sizes | Measure the real parts |
+| Nut, washer, screw head and plug sizes | Measure the real parts |
 | Metal beside the screw slots (0.66 mm), windows, print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

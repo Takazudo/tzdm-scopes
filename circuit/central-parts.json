@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "3dabdc14c9d249d8f64839027dedbda1ad88904a",
+  "commit": "b0359dd3f92a2aed84ca9ae13bb8030f94179f82",
   "parts": [
     {
       "manufacturer": "Alpha & Omega Semiconductor",
@@ -55,46 +55,6 @@
         "vgs-th": {
           "digest": "492c441e21f0ef0b",
           "conditions": "VDS = VGS, |ID| = 250 uA, TJ 25 C"
-        }
-      },
-      "not_copied": []
-    },
-    {
-      "manufacturer": "Bourns",
-      "mpn": "PTV09A-4025F-B103",
-      "record": "rec-ptv09a-4025f-b103",
-      "facts": {
-        "end-resistance": {
-          "digest": "653629c4fe802f18",
-          "conditions": "Residual resistance at either end stop, as printed."
-        },
-        "lcsc-identity": {
-          "digest": "638b7f79b1486b8a",
-          "conditions": ""
-        },
-        "manufacturer": {
-          "digest": "ae0fff0f0b8a24c5",
-          "conditions": "Manufacturer."
-        },
-        "orderable-identity": {
-          "digest": "f0f5d158d01d48e8",
-          "conditions": "Decoded from the How To Order key."
-        },
-        "pcb-layout": {
-          "digest": "1971623ad746a2a9",
-          "conditions": "Rear-mount layout shared by all PTV09A-4 shaft lengths."
-        },
-        "pinout-rotation": {
-          "digest": "aa03143089287978",
-          "conditions": "Same schematic and taper chart as PTV09A-4020F."
-        },
-        "ratings": {
-          "digest": "f1542e495d23ba2a",
-          "conditions": "Linear taper."
-        },
-        "shaft": {
-          "digest": "9895735dea349d3f",
-          "conditions": "F-type shaft; L from the rear seating datum."
         }
       },
       "not_copied": []
