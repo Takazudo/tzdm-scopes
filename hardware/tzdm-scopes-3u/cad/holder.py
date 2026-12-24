@@ -19,12 +19,12 @@ from shapely.ops import unary_union
 
 import layout as L
 
-GAP = 9.0                       # board to panel: depth of the jack body
+GAP = 10.0                      # board to panel: the jack body with its step
 PEG_D, PEG_L = 1.9, 1.4
 NOTCH_H = 2.5                   # room for solder joints of P1, P2 and J10 under the upper and lower wall
-PLATE = (4.7, 6.1)              # the foam lies on the plate
-RIM_TOP = 8.4                   # below the glass front at 9.0
-FOAM_T = 2.0                    # uncompressed; the nominal room is 9.0 - 1.56 - 6.1 = 1.34
+PLATE = (5.7, 7.1)              # the foam lies on the plate
+RIM_TOP = 9.4                   # below the glass front at 10.0
+FOAM_T = 2.0                    # uncompressed; the nominal room is 10.0 - 1.56 - 7.1 = 1.34
 FOAM_W, FOAM_H = 20.0, 8.0      # small and soft, because its force bends the board away from the panel
 
 _GY = L.GLASS_Y[0] - L.TAIL_Y[0]        # middle of the glass from the middle of the tail
