@@ -37,8 +37,8 @@ D, S, T = 'dimensioned', 'scaled', 'trial'      # printed on a drawing; measured
 SOURCES = {
     'src-wqp518ma-drawing': ('Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
                              '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef'),
-    'src-ptv09a-4025f-b103-ds': ('Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
-                                 '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'),
+    'src-rv09af-40-25k-b10k-ds': ('Alpha specification SP26030017 of 2026-03-03, drawing SLH-214-101: side view, terminal view, P.C.B. mounting hole detail',
+                                  '1b92abff3966e1eca59b74ca88a38f006287801496b7870d0437843666a529b3'),
     'src-idc2-54-01-05pzs-drawing': ('XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1',
                                '6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60'),
     'src-61201023021-ds': ('Wurth Elektronik 61201023021 rev 001.001, page 1/6: a fit reference, not a fitted part',
@@ -57,12 +57,15 @@ PARAMS = {
         'washer_h': (0.3, T, 'UNSOURCED, project trial'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
     },
     'pot': {
-        'body_w': (10.0, D, 'rear view, 10.0 body width'), 'axis_to_top': (5.5, D, 'rear view, 5.5 shaft axis to body top'),
-        'axis_to_bottom': (5.5, S, 'rear view line work, about 5.5 below the axis'), 'housing_depth': (6.8, D, 'side view, 6.8 from the seating face to the housing front'),
-        'front_feature': (1.2, D, 'side view, 1.2 lugs ahead of the housing front'), 'front_feature_half': (4.25, S, 'side view line work, half height of the front plate'),
-        'shaft_d': (6.0, D, 'F-Type shaft 6.0 +0.0/-0.1'), 'shaft_l': (25.0, D, 'F-Type table, L = 25 +/-0.5 from the seating face'),
-        'terminal_len': (3.8, D, 'side view, 3.8 behind the seating face (tab tip; the terminals scale shorter)'),
-        'knob_d': (12.0, T, 'UNSOURCED, project trial'),
+        'body_w': (9.8, D, 'terminal view, 9.8 body width'), 'axis_to_top': (5.5, D, 'terminal view, 5.5 shaft axis to body top'),
+        'axis_to_bottom': (5.5, S, 'terminal view line work, 5.5 below the axis'), 'housing_depth': (6.8, D, 'side view, 6.8 from the seating face to the housing front'),
+        'rivet_h': (0.8, D, 'side view, 0.8 rivets ahead of the housing front'),
+        'block_w': (9.0, S, 'terminal view line work, width of the terminal block'), 'block_out': (6.4, S, 'terminal view line work, shaft axis to the outer face of the terminal block'),
+        'block_from': (2.5, S, 'side view line work, height of the terminal block above the seating face'), 'block_to': (6.3, S, 'side view line work, upper end of the terminal block'),
+        'collar_d': (7.0, D, 'top view, dia 7.0'), 'collar_h': (8.2, D, 'side view, 8.2 from the seating face to the front of the collar'),
+        'shaft_d': (6.0, D, 'side view, dia 6.0 +0/-0.1'), 'shaft_l': (25.0, D, 'side view, L = 25 +/-0.5 from the seating face'),
+        'terminal_len': (3.5, D, 'side view, 3.5 behind the seating face; the mounting tabs reach 3.8'),
+        'knob_d': (6.0, D, 'the knurled shaft itself, no knob'),
     },
     'power': {
         'length': (20.3, D, 'B + 7.6 = 20.30 +/-0.3'), 'width': (8.9, D, 'top view, 8.90 +/-0.15'), 'body_depth': (8.9, D, 'front view, 8.90 +/-0.15'),
@@ -79,8 +82,8 @@ KIND = {spec.JACK_FP: 'jack', spec.POT_FP: 'pot', spec.POWER_FP: 'power'}
 MODELS = {
     'jack': ('geom-wqp518ma', 'rec-wqp518ma', 'Qingpu', 'WQP518MA', ['src-wqp518ma-drawing'],
              ['terminal fit in the drilled holes', 'panel stack, nut and washer', 'sleeve tab bend']),
-    'pot': ('geom-ptv09a-4025f', 'rec-ptv09a-4025f-b103', 'Bourns', 'PTV09A-4025F-B103', ['src-ptv09a-4025f-b103-ds'],
-            ['front plate extent', 'knob fit on the 25 mm shaft']),
+    'pot': ('geom-rv09af-40-25k', 'rec-rv09af-40-25k-b10k', 'Alpha', 'RV09AF-40-25K-B10K', ['src-rv09af-40-25k-b10k-ds'],
+            ['terminal block beside the screen holder', 'shaft wobble in the panel hole']),
     'power': ('geom-idc2-54-01-05pzs', 'rec-idc2-54-01-05pzs', 'XUNPU', 'IDC2.54-01-05PZS', ['src-idc2-54-01-05pzs-drawing', 'src-61201023021-ds'],
               ['side of the key slot against pin 1', 'height of a mated cable']),
 }
@@ -155,10 +158,10 @@ def _jack(p, fp):
 
 
 def _pot(p, fp):
-    w, front = p['body_w'] / 2, p['housing_depth'] + p['front_feature']
-    return [_f('body', ('rect', -w, -p['axis_to_top'], w, p['axis_to_bottom']), 0, p['housing_depth']),
-            _f('plate', ('rect', -w, -p['front_feature_half'], w, p['front_feature_half']), p['housing_depth'], front),
-            _f('shaft', _round(p['shaft_d']), front, p['shaft_l'])]
+    w, d, block = p['body_w'] / 2, p['housing_depth'], p['block_w'] / 2
+    return [_f('body', ('rect', -w, -p['axis_to_top'], w, p['axis_to_bottom']), 0, d), _f('rivets', ('rect', -w, -p['axis_to_top'], w, p['axis_to_bottom']), d, d + p['rivet_h']),
+            _f('block', ('rect', -block, p['axis_to_bottom'], block, p['block_out']), p['block_from'], p['block_to']),
+            _f('collar', _round(p['collar_d']), d, p['collar_h']), _f('shaft', _round(p['shaft_d']), p['collar_h'], p['shaft_l'])]
 
 
 def _power(p, fp):
@@ -186,7 +189,7 @@ def features(footprint: str) -> list[dict]:
 
 
 def panel_hardware(footprint: str, front_z: float, panel_t: float) -> list[dict]:
-    """Washer and nut in front of the panel, and a trial knob, over a board whose front face is front_z behind the panel."""
+    """Washer and nut, or the shaft with its white line in the middle position, in front of the panel over a board whose front face is front_z behind the panel."""
     kind, h = KIND[footprint], front_z + panel_t
     p, out = P[kind], []
     if 'nut_d' in p:
@@ -194,7 +197,7 @@ def panel_hardware(footprint: str, front_z: float, panel_t: float) -> list[dict]
                _f('nut', _round(p['nut_d']), h + p['washer_h'], h + p['washer_h'] + p['nut_h'], 'envelope')]
         h += p['washer_h'] + p['nut_h']
     if 'knob_d' in p:
-        out.append(_f('knob', _round(p['knob_d']), h + 1.0, p['shaft_l'] + 1.0, 'envelope'))
+        out += [_f('knob', _round(p['knob_d']), h, p['shaft_l'], 'envelope'), _f('mark', ('rect', -0.4, -2.9, 0.4, -0.9), p['shaft_l'], p['shaft_l'] + 0.05, 'envelope')]
     return [dict(f, group='hardware') for f in out]
 
 
@@ -288,7 +291,7 @@ def clearance(a, b) -> float:
 METAL, DARK = (188, 190, 194), (30, 30, 32)
 COLOURS = {'body': (52, 52, 56), 'plate': (120, 122, 126), 'collar': METAL, 'thread': METAL, 'shaft': (74, 78, 84),
            'sleeve': METAL, 'washer': (150, 152, 156), 'nut': (150, 152, 156),
-           'knob': (64, 68, 76), 'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
+           'knob': (38, 40, 44), 'mark': (240, 240, 236), 'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
 TERMINAL = (214, 168, 96)
 
 

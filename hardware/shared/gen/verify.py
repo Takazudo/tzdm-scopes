@@ -43,7 +43,7 @@ PINS = {
     'esd': {'1': 'io1', '6': 'io1', '3': 'io2', '4': 'io2', '2': 'gnd', '5': 'vbus'},                                      # USBLC6-2SC6
     'pfet': {'1': 'g', '2': 's', '3': 'd'}, 'nfet': {'1': 'g', '2': 's', '3': 'd'},                                        # AO3401A, BSS138: SOT-23
     'schottky': {'1': 'k', '2': 'a'},                                                                                      # D_SMA footprint: pad 1 is the cathode band
-    'pot10k': {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'},                                               # PTV09A drawing
+    'pot10k': {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'},                                               # RV09AF drawing
     'jack': {'T': 'tip', 'TN': 'switch', 'S': 'sleeve'},
     'crystal': {'1': 'x', '3': 'x', '2': 'case', '4': 'case'},                                                             # ABM8-272-T3, drawing 456603
     'screen': {'1': 'leda', '2': 'gnd', '3': 'reset', '4': 'rs', '5': 'sda', '6': 'scl', '7': 'vdd', '8': 'cs', 'M': 'mount'},     # ER-TFT1.47-2, pin table

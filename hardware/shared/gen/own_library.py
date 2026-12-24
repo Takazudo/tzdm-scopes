@@ -57,6 +57,8 @@ def symbols() -> dict[str, str]:
         'AP7365-WG-7': ([_pins({'1': 'IN', '3': 'EN', '2': 'GND', '4': 'ADJ', '5': 'OUT'}, power=('1', '2'), out=('5',))], 'Adjustable 600 mA regulator'),
         # ST USBLC6-2 data sheet, SOT23-6L
         'USBLC6-2SC6': ([_pins({'1': 'IO1', '2': 'GND', '3': 'IO2', '4': 'IO2', '5': 'VBUS', '6': 'IO1'})], 'USB ESD protection'),
+        # Alpha SP26030017: seen from the front with the terminals down, 1 is at the left and clockwise moves the wiper to 3
+        'RV09AF': ([_pins({'1': 'CCW', '2': 'WIPER', '3': 'CW', '4': 'MOUNT', '5': 'MOUNT'})], '9 mm potentiometer, 25 mm shaft with a white line'),
         # AOS AO3401A, SOT23
         'PMOS': ([_pins({'1': 'G', '2': 'S', '3': 'D'})], 'P-channel MOSFET'),
         # Diodes DS30144, SOT23
@@ -101,6 +103,18 @@ def footprints() -> dict[str, str]:
                                 contacts + [('M', -3.3, 3.25, 2, 1.8), ('M', 3.3, 3.25, 2, 1.8)], ((-3.75, 0.2), (3.75, 5.1)), ((-4.55, -0.85), (4.55, 5.35)), (2.4, -0.4)),
         'L_Abracon_AOTA-B201610': _footprint('L_Abracon_AOTA-B201610', 'Abracon AOTA-B201610S3R3-101-T, land of the Raspberry Pi RP2350 minimal board R4. The dot of the part goes to pad 1.',
                                              [('1', -0.7, 0, 0.7, 1.7), ('2', 0.7, 0, 0.7, 1.7)], ((-1, -0.8), (1, 0.8)), ((-1.15, -0.95), (1.15, 0.95)), (-1.4, 0.7)),
+        spec.POT_FP: '\n'.join([
+            f'(footprint "{spec.POT_FP}"', '  (version 20260206) (generator "tzdm_scopes_library") (layer "F.Cu")',
+            '  (descr "Alpha RV09AF-40, P.C.B. mounting hole detail of SP26030017. 10.6 is over the outer edges of the slots, which have their upper limit, 2.0 x 2.4 with the round ends of a cutter. Origin at the shaft, terminals down.")', '  (attr through_hole)',
+            '  (property "Reference" "REF**" (at 0 -12 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+            f'  (property "Value" "{spec.POT_FP}" (at 0 12 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+            *(f'  (fp_rect (start {a} {b}) (end {c} {d}) (stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))' for a, b, c, d, w, layer in
+              ((-4.9, -5.5, 4.9, 5.5, 0.1, 'F.Fab'), (-4.5, 5.5, 4.5, 6.4, 0.1, 'F.Fab'), (-5.95, -5.6, 5.95, 7.95, 0.05, 'F.CrtYd'))),
+            '  (fp_circle (center 0 0) (end 3 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))',
+            *(f'  (pad "{n}" thru_hole circle (at {x} 7) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))' for n, x in (('1', -2.5), ('2', 0), ('3', 2.5))),
+            *(f'  (pad "{n}" thru_hole oval (at {x} 0) (size 2.6 3.0) (drill oval 2.0 2.4) (layers "*.Cu" "*.Mask"))' for n, x in (('4', -4.4), ('5', 4.4))),
+            f'  (model "${{KIPRJMOD}}/../../shared/lib/{spec.LIB}.3dshapes/{spec.POT_FP}.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))',
+            '  (embedded_fonts no)', ')', '']),
         PEG_HOLE: '\n'.join([
             f'(footprint "{PEG_HOLE}"', '  (version 20260206) (generator "tzdm_scopes_library") (layer "F.Cu")', '  (descr "Hole for a peg of the printed screen holder, not plated")',
             '  (property "Reference" "REF**" (at 0 -2.2 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',

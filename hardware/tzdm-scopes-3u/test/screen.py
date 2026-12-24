@@ -56,7 +56,7 @@ def around(d: dict) -> list[tuple[str, object, float, float]]:
         out += [(f'{ref} joint', shape(F.pad(p, n)), 0.0, JOINT_TOP) for n, q in G.pads(p['footprint']).items() if q['drill'][0] and n.split('#')[0] != 'hole']
     for ref in L.POTS:
         p = d['parts'][ref]
-        out += [(f'{ref} legs', box(F.pad(p, n)[1] - 0.6, F.pad(p, n)[2] - 0.6, p['x'], F.pad(p, n)[2] + 0.6), 0.0, LEGS_TOP) for n in '123']
+        out += [(f'{ref} legs', box(F.middle(F.pad(p, n))[0] - 0.6, p['y'], F.middle(F.pad(p, n))[0] + 0.6, F.middle(F.pad(p, n))[1] + 0.6), 0.0, LEGS_TOP) for n in '123']
     return out
 
 
@@ -233,7 +233,7 @@ shifted = lambda shape, dx=0.0, dy=0.0: affinity.translate(shape, dx, dy)
 FAULTS = {      # changes of cad/holder.py
     'a holder against the jacks': ('holder to a jack body', dict(BODY=box(9.8, *H.BODY.bounds[1:]))),
     'a wide tab between the jacks': ('holder to a jack body', dict(TAB=box(8.6, -0.5, 10.5, 2.4))),
-    'a holder against the potentiometers': ('holder to a potentiometer', dict(BODY=box(*H.BODY.bounds[:2], 47.8, H.BODY.bounds[3]))),
+    'a holder against the potentiometers': ('holder to a potentiometer', dict(BODY=box(*H.BODY.bounds[:2], 48.4, H.BODY.bounds[3]))),
     'a foot on the joints of the header': ('holder beside the solder joints', dict(FEET=[*H.FEET, box(15, 6.9, 30, 11)])),
     'a low wall over the header': ('holder above those joints', dict(NOTCH_H=2.4)),
     'holders that touch': ('holder to the next holder', dict(BODY=box(H.BODY.bounds[0], -13.6, H.BODY.bounds[2], 13.6))),
@@ -249,8 +249,8 @@ FAULTS = {      # changes of cad/holder.py
     'thick foam': ('foam is not crushed', dict(FOAM_T=3.0)),
     'a large foam pad': ('foam force', dict(FOAM_W=29.0, FOAM_H=15.0)),
     'foam past the plate': ('foam on the plate', dict(FOAM_W=36.0, FOAM_H=4.0)),
-    'a wide loop of the tail': ('tail to a potentiometer body', _path(lambda p: [(x + 0.5 * (z > 5 and x > 46.7), z) for x, z in p])),
-    'a wide tail at the terminals': ('tail to a potentiometer leg', _path(lambda p: [(x + 3.0, z) for x, z in p]) | dict(TAIL_NARROW=8.4)),
+    'a wide loop of the tail': ('tail to a potentiometer body', _path(lambda p: [(x + 1.2 * (z > 5 and x > 46.7), z) for x, z in p])),
+    'a wide tail at the terminals': ('tail to a potentiometer leg', _path(lambda p: [(x + 7.0, z) for x, z in p]) | dict(TAIL_NARROW=8.4)),
     'a tail through the plate': ('tail to the holder', dict(TAIL_ROOM=box(43.9, -7.2, 48.0, 7.4))),
     'a tail beside its slot': ('tail inside its slot', _path(lambda p: [(x - 0.8 * (z < 4), z) for x, z in p])),
     'a short tail': ('tail long enough', dict(TAIL_L=19.4)),
@@ -276,14 +276,14 @@ def model_faults(shift: float = 0.0) -> list[str]:
     return out
 
 
-def covered_names(right: float = 0.0) -> list[str]:
-    """Knob names that a knob would cover, seen straight from the front."""
+def covered_names(up: float = 0.0) -> list[str]:
+    """Names that the shaft of their pot would cover, seen straight from the front."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'shared/panel'))
     import panel_art as A
     from panel import PANEL
     radius = F.POT['knob_d'] / 2
-    names = [(p, A.text(x + right, y, t, size)) for p, x, y, t, size in A.labels(PANEL) if p.kind == 'knob']
-    return [f'the name of {p.ref} is under its knob' for p, shape in names if shape.distance(Point(p.x, p.y)) < radius]
+    names = [(p, A.text(x, y - up, t, size)) for p, x, y, t, size in A.labels(PANEL) if p.kind == 'trimmer']
+    return [f'the name of {p.ref} is under its shaft' for p, shape in names if shape.distance(Point(p.x, p.y)) < radius]
 
 
 def main() -> int:
@@ -317,9 +317,9 @@ def main() -> int:
     if len(model_faults(0.1)) != len(L.GLASS_Y):
         raise SystemExit('FAIL accepts displaced screens in the 3D model')
     print('PASS rejects displaced screens in the 3D model')
-    if len(covered_names(0.2)) < 4:
-        raise SystemExit('FAIL accepts names under the knobs')
-    print('PASS rejects names under the knobs')
+    if len(covered_names(3.0)) < 8:
+        raise SystemExit('FAIL accepts names under the shafts')
+    print('PASS rejects names under the shafts')
     for label, (want, values) in FAULTS.items():
         with changed(H, **values):
             expect(label, want, d)

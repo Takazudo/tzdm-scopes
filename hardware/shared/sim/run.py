@@ -118,7 +118,7 @@ def inputs_deck(supply: str = '3.208', source_ohm: float = 1e3, vos: float = 0, 
         if analog and p.symbol in 'RC':
             aged = C_BIAS['22u at 3.2 V'] * c22 if p.symbol == 'C' and value(p.value) > 5e-6 else 1
             lines.append(f'{p.ref} {pin("1")} {pin("2")} {value(p.value) * aged:g}')
-        elif p.symbol == 'PTV09A':
+        elif p.symbol == 'RV09AF':
             lines += [f'{p.ref} {pin("3")} 0 10k']
         elif p.symbol == 'TLV9064IDR' and p.unit < 5:
             lines.append(f'XU{p.unit} {" ".join(pin(n) for n in spec.QUAD[p.unit])} _3v2a 0 TLV9064')

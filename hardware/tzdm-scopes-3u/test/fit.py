@@ -36,14 +36,14 @@ HOLE_TO_HOLE = 0.45
 SCREW_HEAD_D = 6.0      # trial M3 oval head
 PLUG_D, PLUG_D_WIDE = 8.0, 10.0  # trial plug barrels; only the first is a limit
 PLUG_ALLOW = 0.6        # combined barrel diameter and position allowance, as used for tzdm-ao
-KNOB_ALLOW = 0.4        # trial: knob diameter and shaft position
+KNOB_ALLOW = 0.4        # trial: shaft diameter and position; the knurled shaft is the knob
 WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
 SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
-SHAFT_TOL = 0.5         # Bourns shaft length
-KNOB_GRIP = 10.0        # trial shaft length in front of the panel
+SHAFT_TOL = 0.5         # Alpha shaft length
+KNOB_GRIP = 10.0        # trial shaft length in front of the panel, turned with two fingers
 SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 RAIL_Y = 9.0            # trial: rails and their screws stay above this line and below its mirror image
@@ -316,9 +316,9 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     bias = [r for r, _ in on('BIAS') if r[0] == 'R']
     row('input amplifier and bias divider away from the warm parts', min(G.clearance(package_of[a], package_of[b]) for a in ['U2', *bias] for b in WARM), COOL, 'trial 3.0 between courtyards')
     last = lambda p, pin: p['nets'][pin].split('/')[-1]
-    row('clockwise end of every potentiometer at the bottom, terminals to the left',
-        min(middle(pad(p, '3'))[1] - middle(pad(p, '1'))[1] if middle(pad(p, '2'))[0] < p['x'] and (last(p, '1'), last(p, '2'), last(p, '3')) == (spec.GND, spec.POTS[r][1], spec.P3A) else -1.0 for r, p in pots.items()),
-        0.0, 'seen from the front, clockwise moves the wiper to terminal 3, which is on the supply; terminal 1 is on GND')
+    row('clockwise end of every potentiometer at the right, terminals down',
+        min(middle(pad(p, '3'))[0] - middle(pad(p, '1'))[0] if middle(pad(p, '2'))[1] > p['y'] and (last(p, '1'), last(p, '2'), last(p, '3')) == (spec.GND, spec.POTS[r][1], spec.P3A) else -1.0 for r, p in pots.items()),
+        0.0, 'seen from the front, clockwise moves the wiper to terminal 3, which is on the supply; terminal 1 is on GND; the white line of the shaft points up in the middle')
     row('row of the parts from top to bottom', min([parts[f'J{n + 1}']['y'] - parts[f'J{n}']['y'] for n in range(1, 8)] + [parts[f'RV{n + 1}']['y'] - parts[f'RV{n}']['y'] for n in range(1, 8)]
         + [L.GLASS_H / 2 - abs(parts[f'J{10 + n}']['y'] - L.GLASS_Y[n - 1]) for n in spec.ROWS]), 0.0, 'IN and OUT, V and T, connector n behind glass n')
     channels = [f'CH{n}' for n in spec.ROWS]
@@ -333,12 +333,12 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('drawn card thickness', 0.001 - abs(d['card_t'] - L.BOARD_T), 0.0, 'none')
     row('shortest terminal beyond the card face', min(p['terminal_len'] for p in (JACK, POT, POWER)) - d['card_t'], 0.25 + d['card_t'] * 0.1 + 0.5,
         'terminal 0.25, card 10 %, trial 0.5 solder length')
-    row('jack bodies seat on the panel before the potentiometers', JACK['body_depth'] - POT['housing_depth'] - POT['front_feature'], BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
+    row('jack bodies seat on the panel before the potentiometers', JACK['body_depth'] - POT['housing_depth'] - POT['rivet_h'], BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
     row('solder joints on the front stay behind the panel', G.FRONT_Z - max(s['z'][1] for s in every if s['name'].startswith('joint') and s['z'][0] >= 0), 2.0 + BODY_TOL, 'trial 2.0, body 0.15')
     t = L.PANEL_T
     row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - t - JACK['washer_h'] - JACK['nut_h'],
         BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
-    row(f'shaft in front of the panel for the knob, {t} panel', POT['shaft_l'] - G.FRONT_Z - t, KNOB_GRIP + SHAFT_TOL + t * PANEL_T_TOL, 'trial grip 10.0, shaft 0.5, panel 10 %')
+    row(f'shaft in front of the panel for the fingers, {t} panel', POT['shaft_l'] - G.FRONT_Z - t, KNOB_GRIP + SHAFT_TOL + t * PANEL_T_TOL, 'trial grip 10.0, shaft 0.5, panel 10 %')
     return rows
 
 
@@ -424,9 +424,9 @@ MUTATIONS = {
     'potentiometers that stand together': ('next potentiometer body', lambda d: _part(d, 'RV2', dy=-3.5)),
     'potentiometer terminals under the next body': ('next terminal pad', lambda d: _part(d, 'RV2', dx=6.0, dy=-6.0)),
     'a header under a jack': ('another part\'s pad copper', lambda d: _part(d, 'P1', dx=-10.0)),
-    'holes that meet': ('hole of one part', lambda d: _peg(d, 'H1', dy=-3.0, dx=d['parts']['RV1']['x'] - 7.5 - d['pegs']['H1'][0])),
+    'holes that meet': ('hole of one part', lambda d: _peg(d, 'H1', d['parts']['RV1']['x'] - 6.6 - d['pegs']['H1'][0], d['parts']['RV1']['y'] - d['pegs']['H1'][1])),
     'a jack column moved left': ('pad copper to the card edge', lambda d: _many(d, JACKS, dx=-3.8)),
-    'a pad at a tail slot': ('pad copper to a tail slot', lambda d: _part(d, 'RV2', dx=-0.9, dy=-1.0)),
+    'a pad at a tail slot': ('pad copper to a tail slot', lambda d: _part(d, 'RV1', dx=-2.8, dy=5.0)),
     'a jack past the card side': ('front bodies inside the card', lambda d: _many(d, JACKS, dx=-0.6)),
     'a card that is too tall': ('card height', lambda d: _set(d, 'card', y1=d['card'][4] + 0.2)),
     'a card that is too wide': ('card inside the 60.96 slot', lambda d: _set(d, 'card', x1=d['card'][3] + 0.3)),
@@ -439,7 +439,7 @@ MUTATIONS = {
     'a window beside a jack hole': ('panel material between', lambda d: _move(d, 'windows', 0, dx=-1.5)),
     'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
     'a glass against the jacks': ('jack body to the glass', lambda d: _move(d, 'glass', 1, dx=-0.3)),
-    'a glass against the potentiometers': ('potentiometer body to the glass', lambda d: _move(d, 'glass', 1, dx=0.8)),
+    'a glass against the potentiometers': ('potentiometer body to the glass', lambda d: _move(d, 'glass', 1, dx=1.6)),
     'two glasses on each other': ('glass to the next glass', lambda d: _move(d, 'glass', 1, dy=-7.5)),
     'a window that hides pixels': ('window around the visible pixels', lambda d: _move(d, 'windows', 2, dx=0.1)),
     'a window past the glass': ('glass covers the window', lambda d: _move(d, 'windows', 2, dx=-0.4)),

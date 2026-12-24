@@ -13,7 +13,7 @@ Four small oscilloscopes for Eurorack 3U, 12HP. From top to bottom each row has 
 
 - The second inner layer is one unbroken ground plane. The first carries +3V2.
 - The tail of each screen goes through its slot and folds into the connector on the rear. The connector stands on the side of the slot away from the potentiometers.
-- The potentiometers stand turned, with their terminals to the left and the clockwise end at the bottom.
+- The potentiometers are the small ones without a knob: the knurled 6 mm shaft is turned with the fingers. They stand upright, because their white line is part of the shaft: it points up in the middle position.
 - The inverting inputs of U2 are the sensitive nodes. `test/fit.py` limits their length and keeps loud tracks away from them, `test/stray.py` checks what the tracks add.
 - Leave 2.5 mm around BOOT and RUN for a finger or a pen.
 - The parts were placed and the tracks routed by programs that are not kept. The committed coordinates are the reference; move single parts and tracks by hand and let the checks judge the result.
