@@ -8,6 +8,7 @@ main{max-width:1160px;margin:auto;padding:28px 16px 48px;display:grid;grid-templ
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700}h2{font-size:21px;margin:28px 0 8px;font-weight:700}p{margin:0 0 12px;max-width:62ch}
 #rack{position:relative;filter:drop-shadow(0 10px 18px #0007)}#rack svg{display:block;width:100%;height:auto}
 canvas{position:absolute;background:#050607;border-radius:7.5%/14%}
+.j{position:absolute}.j svg{overflow:visible}
 .k{position:absolute;border:0;padding:0;background:none;border-radius:50%;cursor:ns-resize;touch-action:none}.k:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}.k svg{width:100%;height:100%;overflow:visible}
 .row{display:grid;grid-template-columns:14px 74px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 8px}.row i{width:14px;height:14px;border-radius:50%}
 select,button.b{font:600 16px Jost,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--mut);border-radius:6px;min-height:44px;padding:0 12px;width:100%}button.b{width:auto;cursor:pointer;margin:4px 0}
@@ -18,7 +19,7 @@ small{color:var(--mut);font-size:15px}ul{margin:0;padding-left:20px}li{margin:0 
 </style></head><body><main>
 <div id="rack" aria-label="Front panel of tzdm-scopes">@@PANEL@@</div>
 <div id="txt"><h1>Four small scopes in one 12HP module</h1>
-<p>Each row is a scope of its own: a signal goes in at IN, comes out unchanged at OUT, and shows on the screen beside it. VOLTS sets the height, TIME sets the width in time.</p>
+<p>Each row is a scope of its own: a signal goes in at IN, comes out unchanged at OUT, and shows on the screen beside it. IN has a black nut, OUT a red one. VOLTS sets the height, TIME sets the width in time.</p>
 <p><strong>Try it:</strong> drag a knob up or down, or use the arrow keys.</p>
 <div class="n"><div><b>12HP</b><span>3HP per scope</span></div><div><b>33 × 18</b><span>mm picture, each</span></div><div><b>± 12 V</b><span>input range</span></div></div>
 <h2>What is patched in</h2><div id="src"></div>
@@ -36,6 +37,7 @@ const V=[1,2,5,10],T=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000],COL=['#ff
 const N=['Oscillator, saw','Oscillator, pulse','Oscillator, sine','Filter, resonant saw','Envelope','Note, saw through the envelope','Slow LFO, triangle','Sample and hold','Clock, 5 V gate','Noise','Nothing plugged in'],st=[[3,2,4],[1,2,4],[5,3,8],[7,2,10]];
 const fmt=ms=>ms<1000?ms+' ms':ms/1000+' s',cv=[],ks=[];
 const at=(e,x,y,w,q)=>{e.style.left=x/PW*100+'%';e.style.top=y/PH*100+'%';e.style.width=w/PW*100+'%';e.style.height=q/PH*100+'%'};
+for(let n=0;n<8;n++){const j=document.createElement('div');j.className='j';j.innerHTML=`<svg viewBox="-5 -5 10 10" aria-hidden="true"><circle cx=".3" cy=".5" r="4.1" opacity=".35"/><circle r="4" fill="${n%2?'#be222c':'#222327'}" stroke="${n%2?'#e0525b':'#6b6d76'}" stroke-width=".25"/><circle r="3" fill="#9a9ca2"/><circle r="1.8" fill="#050607"/></svg>`;at(j,5.0-5,17.07+13.68*n-5,10,10);rack.append(j)}
 st.forEach((s,i)=>{const c=document.createElement('canvas');c.width=320;c.height=172;at(c,10.95,JY[i]-8.825,32.83,17.65);rack.append(c);cv.push(c.getContext('2d'));
  [1,2].forEach(k=>{const b=document.createElement('button'),L=k==1?V:T;b.className='k';b.setAttribute('role','slider');b.setAttribute('aria-label',`Scope ${i+1}, ${k==1?'volts':'time'}`);
   b.innerHTML='<svg viewBox="-5 -5 10 10"><circle cx=".3" cy=".5" r="3.2" opacity=".35"/><circle r="2.8" fill="#26272b" stroke="#6b6d76" stroke-width=".4" stroke-dasharray=".24 .2"/><circle r="2.4" fill="#1b1c1f"/><path d="M0-1V-2.9" stroke="#f5f5f1" stroke-width=".8"/></svg>';
