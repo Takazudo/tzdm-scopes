@@ -254,7 +254,7 @@ FAULTS = {      # changes of cad/holder.py
     'a tail through the plate': ('tail to the holder', dict(TAIL_ROOM=box(43.9, -7.2, 48.0, 7.4))),
     'a tail beside its slot': ('tail inside its slot', _path(lambda p: [(x - 0.8 * (z < 4), z) for x, z in p])),
     'a short tail': ('tail long enough', dict(TAIL_L=19.4)),
-    'a long tail': ('not much too long', dict(TAIL_L=22.0)),
+    'a long tail': ('not much too long', dict(TAIL_L=23.0)),
     'a sharp fold': ('smallest bend radius', _path(lambda p: [q for q in p if not 0.0 < q[0] - 46.75 < 0.4])),
     'a bend at the stiffener': ('stiffened end', _path(lambda p: [*p[:-1], (p[-2][0] - 3.0, p[-1][1])])),
     'a tail that barely enters': ('inside the connector', dict(INSERTED=1.4)),

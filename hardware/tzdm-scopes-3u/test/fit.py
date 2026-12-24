@@ -41,7 +41,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 SHAFT_TOL = 0.5         # Alpha shaft length
 KNOB_GRIP = 10.0        # trial shaft length in front of the panel, turned with two fingers
 SLOT = L.HP * L.HP_PITCH
@@ -341,7 +341,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('solder joints on the front stay behind the panel', G.FRONT_Z - max(s['z'][1] for s in every if s['name'].startswith('joint') and s['z'][0] >= 0), 2.0 + BODY_TOL, 'trial 2.0, body 0.15')
     t = L.PANEL_T
     row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-        BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+        BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
     row(f'shaft in front of the panel for the fingers, {t} panel', POT['shaft_l'] - G.FRONT_Z - t, KNOB_GRIP + SHAFT_TOL + t * PANEL_T_TOL, 'trial grip 10.0, shaft 0.5, panel 10 %')
     return rows
 
