@@ -38,7 +38,7 @@ FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal rou
 
 STEP = 0.08                                 # sampling grid of the distance field
 BARE = {'knob': 5.5, 'octave': 8.3, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
-HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 8.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}            # radius of what covers the panel; nuts 4.0
+HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 8.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0
 JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
 NAME_Y = {'knob': 7.9, 'trimmer': 6.55, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
