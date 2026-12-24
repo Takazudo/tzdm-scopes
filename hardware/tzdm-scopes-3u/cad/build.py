@@ -110,8 +110,7 @@ def draw_panel():
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
     for ref, (x, y, _) in L.FRONT.items():
         T.npth(panel, f'B{ref}', x, y, L.BORES[T.spec.placed()[ref]['footprint']], ref)
-    for ref, (x, y) in L.FIX.items():
-        A.slot_on(panel, ref, x, y, L.FIX_L, L.FIX_D)
+    A.screws_on(panel, FACE)
     for part in FACE.parts:
         if part.window:
             A.window_on(panel, part)

@@ -244,6 +244,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     bores = [circle(*h) for h in d['bores'].values()]
     screws = [('rect', x - length / 2, y - width / 2, x + length / 2, y + width / 2) for x, y, length, width in d['fix'].values()]
     row('panel material beside a hole', min(inside(h, face) for h in bores), WEB_MIN - BORE_TOL / 2, 'trial minimum 1.0')
+    row('screw slots where the layout has them (0.01 limit)', 0.01 - max(math.dist(d['fix'][r][:2], at) for r, at in L.FIX.items()), 0.0, 'none')
     row('panel material beside a screw slot', min(inside(s, face) for s in screws), SLOT_WEB_MIN + BORE_TOL / 2, 'trial minimum 0.5 at the round end of the slot')
     row('panel material between holes and windows', pairs(bores + screws + windows), WEB_MIN + BORE_TOL, 'trial minimum 1.0, holes 0.10')
 
@@ -260,11 +261,12 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
     # In front of the panel
     heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
+    slid = [circle(x + k, y, SCREW_HEAD_D) for x, y, length, _ in d['fix'].values() for k in ((3.0 - length) / 2, 0, (length - 3.0) / 2)]  # both ends of the slot too
     nuts = [s for _, s in named(jacks, 'nut')]
     knobs = [s for _, s in named(pots, 'knob')]
     plugs = {w: [circle(p['x'], p['y'], w) for p in jacks.values()] for w in (PLUG_D, PLUG_D_WIDE)}
     row('screw head inside the panel sides', min(sides(('rect', s[1] - 3, 0, s[1] + 3, 0)) for s in heads), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut, knob or 8 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
+    row('screw head to a nut, knob or 8 mm plug', min(G.clearance(a, b) for a in slid for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
     row('nut inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in nuts), AXIS_ERR, 'position 0.10')
     row('knob inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in knobs), KNOB_ALLOW, 'trial 0.4')
     row('knob to the next knob', pairs(knobs), 2 * KNOB_ALLOW, 'trial 0.4 both')
@@ -437,7 +439,8 @@ MUTATIONS = {
     'a small shaft hole': ('potentiometer shaft', lambda d: _hole(d, 'RV3', 6.4)),
     'a large shaft hole': ('panel material beside a hole', lambda d: _hole(d, 'RV4', 13.0)),
     'a window beside a jack hole': ('panel material between', lambda d: _move(d, 'windows', 0, dx=-1.5)),
-    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
+    'a shifted screw slot': ('screw slots where', lambda d: _slot(d, 'H1', dx=-0.1)),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.4)),
     'a glass against the jacks': ('jack body to the glass', lambda d: _move(d, 'glass', 1, dx=-0.3)),
     'a glass against the potentiometers': ('potentiometer body to the glass', lambda d: _move(d, 'glass', 1, dx=1.6)),
     'two glasses on each other': ('glass to the next glass', lambda d: _move(d, 'glass', 1, dy=-7.5)),
@@ -446,7 +449,7 @@ MUTATIONS = {
     'a washer over the window': ('window beside a washer', lambda d: _part(d, 'J4', dx=1.5)),
     'a knob over the window': ('window beside a knob', lambda d: _part(d, 'RV4', dx=-7.0)),
     'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=10.0)),
-    'a screw at the panel side': ('screw head inside', lambda d: _slot(d, 'H1', dx=0.45)),
+    'a screw at the panel side': ('screw head inside', lambda d: _slot(d, 'H1', dx=3.0)),
     'a nut past the panel side': ('nut inside', lambda d: _many(d, JACKS, dx=-1.0)),
     'a knob past the panel side': ('knob inside', lambda d: _many(d, KNOBS, dx=5.0)),
     'knobs that touch': ('knob to the next knob', lambda d: _part(d, 'RV2', dy=-7.5)),
