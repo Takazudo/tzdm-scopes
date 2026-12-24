@@ -33,7 +33,7 @@
     "rec-rt0603brd0712k4l",
     "rec-rt0603brd0710kl",
     "rec-cl10a105kb8nnnc",
-    "rec-ptv09a-4025f-b103",
+    "rec-rv09af-40-25k-b10k",
     "rec-nexperia-74hc4051pw-118",
     "rec-rp2354b",
     "rec-cl05a475mp5nrnc",
@@ -120,9 +120,8 @@
     "src-nexperia-74hc4051pw-118-ds",
     "src-nexperia-74hc4051pw-118-jlcpcb",
     "src-nexperia-74hc4051pw-118-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-project",
+    "src-rv09af-40-25k-b10k-ds",
+    "src-rv09af-40-25k-b10k-project",
     "src-rc0402fr-071kl-ds",
     "src-rc0402fr-071kl-jlcpcb",
     "src-rc0402fr-071kl-project",
@@ -270,9 +269,8 @@
     "src-nexperia-74hc4051pw-118-ds",
     "src-nexperia-74hc4051pw-118-jlcpcb",
     "src-nexperia-74hc4051pw-118-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-project",
+    "src-rv09af-40-25k-b10k-ds",
+    "src-rv09af-40-25k-b10k-project",
     "src-rc0402fr-071kl-ds",
     "src-rc0402fr-071kl-jlcpcb",
     "src-rc0402fr-071kl-project",
@@ -513,8 +511,8 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-ptv09a-4025f-b103",
-      "sourceId": "src-ptv09a-4025f-b103-ds",
+      "recordId": "rec-rv09af-40-25k-b10k",
+      "sourceId": "src-rv09af-40-25k-b10k-ds",
       "documentKind": "datasheet"
     },
     {
@@ -596,7 +594,7 @@
   "documentExceptions": [],
   "expect": {
     "records": 48,
-    "sources": 150,
+    "sources": 149,
     "integrationRules": 0,
     "packages": 0
   }

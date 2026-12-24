@@ -934,16 +934,16 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4025f-b103",
-      "mpn": "PTV09A-4025F-B103",
-      "manufacturer": "Bourns",
-      "lcsc": "C7262626",
-      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
+      "line_id": "line-rv09af-40-25k-b10k",
+      "mpn": "RV09AF-40-25K-B10K",
+      "manufacturer": "Alpha",
+      "lcsc": "",
+      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line (THT)",
       "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-4025f-b103",
-      "identity_state": "VERIFIED",
+      "owner_skill": "component-alpha-rv09af-40-25k-b10k",
+      "identity_state": "UNRESOLVED",
       "source_state": "AVAILABLE",
-      "function": "10 k linear panel potentiometer",
+      "function": "small 10 k linear panel potentiometer without a knob",
       "placements": [
         {
           "board": "tzdm-scopes-3u",

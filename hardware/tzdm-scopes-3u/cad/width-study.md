@@ -22,13 +22,13 @@ At 12HP the board has 1.60 mm to spare. It routes on four layers with 0 violatio
 | One scope needs a height of | mm |
 | --- | --- |
 | Two jacks one above the other | 25.80 |
-| Two knobs one above the other | 25.60 |
+| Two pots one above the other | 27.20 |
 | One screen with its holder | 22.55 |
 
 | Scopes | Height for each | Needed | Result |
 | --- | --- | --- | --- |
-| 4 | 27.30 | 25.80 | fits |
-| 5 | 21.84 | 25.80 | fail |
+| 4 | 27.30 | 27.20 | fits |
+| 5 | 21.84 | 27.20 | fail |
 
 Five scopes need a second column: about 17HP with the plan's arrangement. Screens that stand upright do not help: one column of them takes 39.5 mm with a jack and a knob beside it, but 36.8 mm of height, so only two fit above each other.
 
