@@ -18,10 +18,10 @@ REVISION = 'r1'
 HP = 12
 HP_PITCH = 5.08
 PANEL_W, PANEL_H = 60.60, 128.50
-PANEL_T = 2.0                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+PANEL_T = 1.5                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX_L, FIX_D = 10.28, 3.2            # M3 slots, long side across the panel
 FIX = {'H1': (54.555, 3.0), 'H2': (6.045, 125.5)}   # top right and bottom left; logo and name use the other two corners
-JACK_BORE_D = 6.6                   # as tzdm-ao: thread 6.0 +/-0.15
+JACK_BORE_D = 7.0                   # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 POT_BORE_D = 7.0                    # shaft 6.0 +0/-0.1 without a knob, no bushing
 
 BOARD_T = 1.6

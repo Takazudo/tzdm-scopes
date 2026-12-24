@@ -70,7 +70,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly. The header, the pots and the jacks are soldered by hand, and the screens are plugged in at the end. Each jack needs its own washer and nut: four black nuts for IN (J1, J3, J5, J7) and four red nuts for OUT (J2, J4, J6, J8). Their sizes have no source yet. The list also needs one board, one panel, four ER-TFT1.47-2 screens, four printed screen holders with a 20 × 8 × 2 mm piece of soft foam each, and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). The screens are plugged in at the end. Each jack needs its own washer and nut: four black nuts for IN (J1, J3, J5, J7) and four red nuts for OUT (J2, J4, J6, J8). Washers: [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The nut size has no source yet. The list also needs one board, one panel, four ER-TFT1.47-2 screens, four printed screen holders with a 20 × 8 × 2 mm piece of soft foam each, and the rack screws for your case.
 '''
 
 

@@ -41,7 +41,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 SHAFT_TOL = 0.5         # Alpha shaft length
 KNOB_GRIP = 10.0        # trial shaft length in front of the panel, turned with two fingers
 SLOT = L.HP * L.HP_PITCH
@@ -239,6 +239,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('panel hole centre to part axis (0.01 limit)', 0.01 - max(map(off, front)), 0.0, 'none')
     radial = lambda refs, dia: min((d['bores'][r][2] - dia) / 2 - off(r) for r in refs)
     row('jack thread in its panel hole, radial', radial(jacks, JACK['thread_d']), (BORE_TOL + BODY_TOL) / 2 + AXIS_ERR, 'hole 0.10 and thread 0.15 on diameter, position 0.10')
+    row('jack step beyond the edge of its panel hole, at the corners', math.hypot(JACK['step_w'], JACK['step_l']) / 2 - max(d['bores'][r][2] for r in d['bores'] if r.startswith('J')) / 2,
+        (L.JACK_BORE_D - JACK['thread_d'] + BORE_TOL) / 2 + BODY_TOL + 0.5, 'thread at the side of its hole 0.55, step 0.15, trial 0.5')
     row('potentiometer shaft in its panel hole, radial', radial(pots, POT['shaft_d']), BORE_TOL / 2 + 2 * AXIS_ERR, 'hole 0.10 on diameter, position 0.20')
     circle = lambda x, y, dia: ('circle', x, y, dia)
     bores = [circle(*h) for h in d['bores'].values()]
@@ -262,12 +264,12 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     # In front of the panel
     heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
     slid = [circle(x + k, y, SCREW_HEAD_D) for x, y, length, _ in d['fix'].values() for k in ((3.0 - length) / 2, 0, (length - 3.0) / 2)]  # both ends of the slot too
-    nuts = [s for _, s in named(jacks, 'nut')]
+    nuts = [s for _, s in named(jacks, 'washer')]
     knobs = [s for _, s in named(pots, 'knob')]
     plugs = {w: [circle(p['x'], p['y'], w) for p in jacks.values()] for w in (PLUG_D, PLUG_D_WIDE)}
     row('screw head inside the panel sides', min(sides(('rect', s[1] - 3, 0, s[1] + 3, 0)) for s in heads), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut, knob or 8 mm plug', min(G.clearance(a, b) for a in slid for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
-    row('nut inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in nuts), AXIS_ERR, 'position 0.10')
+    row('screw head to a washer, knob or 8 mm plug', min(G.clearance(a, b) for a in slid for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
+    row('washer inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in nuts), AXIS_ERR, 'position 0.10')
     row('knob inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in knobs), KNOB_ALLOW, 'trial 0.4')
     row('knob to the next knob', pairs(knobs), 2 * KNOB_ALLOW, 'trial 0.4 both')
     row('8 mm plug to the next plug', pairs(plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
@@ -335,11 +337,11 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('drawn card thickness', 0.001 - abs(d['card_t'] - L.BOARD_T), 0.0, 'none')
     row('shortest terminal beyond the card face', min(p['terminal_len'] for p in (JACK, POT, POWER)) - d['card_t'], 0.25 + d['card_t'] * 0.1 + 0.5,
         'terminal 0.25, card 10 %, trial 0.5 solder length')
-    row('jack bodies seat on the panel before the potentiometers', JACK['body_depth'] - POT['housing_depth'] - POT['rivet_h'], BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
+    row('jack bodies seat on the panel before the potentiometers', G.FRONT_Z - POT['housing_depth'] - POT['rivet_h'], BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
     row('solder joints on the front stay behind the panel', G.FRONT_Z - max(s['z'][1] for s in every if s['name'].startswith('joint') and s['z'][0] >= 0), 2.0 + BODY_TOL, 'trial 2.0, body 0.15')
     t = L.PANEL_T
-    row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-        BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+    row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
+        BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
     row(f'shaft in front of the panel for the fingers, {t} panel', POT['shaft_l'] - G.FRONT_Z - t, KNOB_GRIP + SHAFT_TOL + t * PANEL_T_TOL, 'trial grip 10.0, shaft 0.5, panel 10 %')
     return rows
 
@@ -436,6 +438,7 @@ MUTATIONS = {
     'a panel wider than 12HP': ('panel width', lambda d: _set(d, 'face', x1=61.0)),
     'a shifted panel hole': ('panel hole centre', lambda d: _part(d, 'J3', dx=0.1, bore=False)),
     'a small jack hole': ('jack thread', lambda d: _hole(d, 'J3', 6.2)),
+    'a wide jack hole': ('jack step', lambda d: _hole(d, 'J3', 9.0)),
     'a small shaft hole': ('potentiometer shaft', lambda d: _hole(d, 'RV3', 6.4)),
     'a large shaft hole': ('panel material beside a hole', lambda d: _hole(d, 'RV4', 13.0)),
     'a window beside a jack hole': ('panel material between', lambda d: _move(d, 'windows', 0, dx=-1.5)),
@@ -448,9 +451,9 @@ MUTATIONS = {
     'a window past the glass': ('glass covers the window', lambda d: _move(d, 'windows', 2, dx=-0.4)),
     'a washer over the window': ('window beside a washer', lambda d: _part(d, 'J4', dx=1.5)),
     'a knob over the window': ('window beside a knob', lambda d: _part(d, 'RV4', dx=-7.0)),
-    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=10.0)),
+    'a screw slot near a front part': ('screw head to a washer', lambda d: _slot(d, 'H1', dy=10.0)),
     'a screw at the panel side': ('screw head inside', lambda d: _slot(d, 'H1', dx=3.0)),
-    'a nut past the panel side': ('nut inside', lambda d: _many(d, JACKS, dx=-1.0)),
+    'a washer past the panel side': ('washer inside', lambda d: _many(d, JACKS, dx=-1.0)),
     'a knob past the panel side': ('knob inside', lambda d: _many(d, KNOBS, dx=5.0)),
     'knobs that touch': ('knob to the next knob', lambda d: _part(d, 'RV2', dy=-7.5)),
     'plugs that touch in a column': ('8 mm plug to the next plug', lambda d: _part(d, 'J5', dy=-5.2)),
