@@ -424,7 +424,7 @@ def _peg(d, ref, dx=0.0, dy=0.0):
 JACKS, KNOBS = ' '.join(L.JACKS), ' '.join(L.POTS)
 MUTATIONS = {
     'overlapping jacks': ('jack body to the next jack body', lambda d: _part(d, 'J2', dy=-3.0)),
-    'jacks too close to each other\'s pads': ('next jack pad copper', lambda d: _part(d, 'J2', dy=-0.4)),
+    'jacks too close to each other\'s pads': ('next jack pad copper', lambda d: _part(d, 'J2', dy=-0.8)),
     'potentiometers that stand together': ('next potentiometer body', lambda d: _part(d, 'RV2', dy=-3.5)),
     'potentiometer terminals under the next body': ('next terminal pad', lambda d: _part(d, 'RV2', dx=6.0, dy=-6.0)),
     'a header under a jack': ('another part\'s pad copper', lambda d: _part(d, 'P1', dx=-10.0)),

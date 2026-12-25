@@ -16,7 +16,7 @@ ROWS = (1, 2, 3, 4)
 
 R0402, C0402, R0603, C0603 = 'R_0402_1005Metric', 'C_0402_1005Metric', 'R_0603_1608Metric', 'C_0603_1608Metric'
 C0805, R1206, C1206 = 'C_0805_2012Metric', 'R_1206_3216Metric', 'C_1206_3216Metric'
-JACK_FP, POT_FP, POWER_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Potentiometer_Alpha_RV09AF-40', 'IDC-Header_2x05_XUNPU_Vertical'
+JACK_FP, POT_FP, POWER_FP = 'Jack_3.5mm_HOAUC_PJ301CM', 'Potentiometer_Alpha_RV09AF-40', 'IDC-Header_2x05_XUNPU_Vertical'
 FPC_FP, USB_FP, SWD_FP = 'FPC-05FB-8PH20', 'USB_C_Receptacle_HRO_TYPE-C-31-M-12', 'PinHeader_1x03_P2.54mm_Vertical'
 CHIP_FP, BUTTON_FP = 'QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm', 'SW_Push_1P1T_XKB_TS-1187A'
 
@@ -31,7 +31,7 @@ def _r(value, mpn, lcsc, fp=R0603):
 
 # kind: (symbol, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted). A kind without an MPN is only pads.
 LINES = {
-    'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'pot10k': ('RV09AF', '10k linear', POT_FP, 'RV09AF-40-25K-B10K', 'Alpha', ''),
     'power': ('Conn_02x05_Odd_Even', 'IDC2.54-01-05PZS', POWER_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
     'screen': ('FPC-05FB-8PH20', 'FPC-05FB-8PH20', FPC_FP, 'FPC-05FB-8PH20', 'XUNPU', 'C2856828'),

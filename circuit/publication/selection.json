@@ -22,7 +22,7 @@
     "rec-rc0603fr-075k1l",
     "rec-usblc6-2sc6",
     "rec-rc0402fr-0727rl",
-    "rec-wqp518ma",
+    "rec-hycw-pj301cm-146b",
     "rec-rt0603brd071ml",
     "rec-rt0603brd07120kl",
     "rec-cc0603crnpo9bn4r7",
@@ -197,9 +197,10 @@
     "src-usblc6-2sc6-ds",
     "src-usblc6-2sc6-jlcpcb",
     "src-usblc6-2sc6-project",
-    "src-wqp518ma-drawing",
-    "src-wqp518ma-primary-unavailable",
-    "src-wqp518ma-project"
+    "src-hycw-pj301cm-146b-drawing",
+    "src-hycw-pj301cm-146b-primary-unavailable",
+    "src-hycw-pj301cm-146b-jlcpcb",
+    "src-hycw-pj301cm-146b-project"
   ],
   "linkableSourceIds": [
     "src-abm8-272-t3-ds",
@@ -346,8 +347,9 @@
     "src-usblc6-2sc6-ds",
     "src-usblc6-2sc6-jlcpcb",
     "src-usblc6-2sc6-project",
-    "src-wqp518ma-drawing",
-    "src-wqp518ma-project"
+    "src-hycw-pj301cm-146b-drawing",
+    "src-hycw-pj301cm-146b-jlcpcb",
+    "src-hycw-pj301cm-146b-project"
   ],
   "documentSelections": [
     {
@@ -456,8 +458,8 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-wqp518ma",
-      "sourceId": "src-wqp518ma-drawing",
+      "recordId": "rec-hycw-pj301cm-146b",
+      "sourceId": "src-hycw-pj301cm-146b-drawing",
       "documentKind": "drawing"
     },
     {
@@ -594,7 +596,7 @@
   "documentExceptions": [],
   "expect": {
     "records": 48,
-    "sources": 149,
+    "sources": 150,
     "integrationRules": 0,
     "packages": 0
   }
