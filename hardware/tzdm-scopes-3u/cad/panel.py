@@ -10,4 +10,4 @@ PANEL = A.Panel(
     [A.Part(ref, ('in', 'out')[n % 2], x, y, ('IN', 'OUT')[n % 2], L.JACK_BORE_D) for n, (ref, (x, y, _)) in enumerate(L.JACKS.items())]
     + [A.Part(ref, 'trimmer', x, y, ('VOLTS', 'TIME')[n % 2], L.POT_BORE_D) for n, (ref, (x, y, _)) in enumerate(L.POTS.items())]
     + [A.Part(f'W{n}', 'window', L.WINDOW_X, y, window=(L.WINDOW_W, L.WINDOW_H, L.WINDOW_R)) for n, y in enumerate(L.GLASS_Y, 1)],
-    [[f'J{2 * n - 1}', f'J{2 * n}'] for n in ROWS])
+    [[f'J{2 * n - 1}', f'J{2 * n}'] for n in ROWS], foot_line=True)
