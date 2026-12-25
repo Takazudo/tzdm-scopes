@@ -1,5 +1,5 @@
 {
-  "circuit": "3d1a4bf5afdd9a6c31a0edafa96d26dc9315ed0ca39c965de335b4c3ca68ed15",
+  "circuit": "378c04a0d01651f390258e814e4112d18ad3094d63a173259a1f1fcfb3d5db53",
   "tool": "ngspice 42 and calculation, models from data sheets",
   "gates": {
     "op amp model": {

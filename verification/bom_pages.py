@@ -70,7 +70,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). The screens are plugged in at the end. Each jack needs its own washer and nut: four black nuts for IN (J1, J3, J5, J7) and four red nuts for OUT (J2, J4, J6, J8). Washers: [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The nut size has no source yet. The list also needs one board, one panel, four ER-TFT1.47-2 screens, four printed screen holders with a 20 × 8 × 2 mm piece of soft foam each, and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). The screens are plugged in at the end. Each jack needs its own washer and nut: four black nuts for IN (J1, J3, J5, J7) and four red nuts for OUT (J2, J4, J6, J8). Washers: [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The drawing of the jack shows a nut, 8 mm wide and 1.9 mm thick; whether it comes with the jacks is not known. The list also needs one board, one panel, four ER-TFT1.47-2 screens, four printed screen holders with a 20 × 8 × 2 mm piece of soft foam each, and the rack screws for your case.
 '''
 
 
@@ -80,12 +80,12 @@ def self_test():
         return
     variant = VARIANTS[0]
     csv_path, board = f'hardware/{variant}/cad/fab/{variant}-bom.csv', f'hardware/{variant}/cad/{variant}.kicad_pcb'
-    jacks = next(r for r in csv.DictReader(io.StringIO(read(csv_path))) if r['MPN'] == 'WQP518MA')
+    jacks = next(r for r in csv.DictReader(io.StringIO(read(csv_path))) if r['MPN'] == 'HYCW-PJ301CM-146B')
     refs, count = jacks['Designator'], int(jacks['Quantity'])
     for label, path, old, new, want in (
             ('a jack missing from the BOM', csv_path, f'"{refs}",{count},', f'"{refs.rpartition(",")[0]}",{count - 1},', 'differs from the board'),
             ('a wrong quantity', csv_path, f'"{refs}",{count},', f'"{refs}",{count + 1},', f'quantity {count + 1}'),
-            ('a different part on the board', board, '"WQP518MA"', '"OTHER"', 'differs from the board'),
+            ('a different part on the board', board, '"HYCW-PJ301CM-146B"', '"OTHER"', 'differs from the board'),
             ('a part without a footprint', csv_path, ',TLV9064IDR,SOIC-14_3.9x8.7mm_P1.27mm,', ',TLV9064IDR,,', 'has no footprint'),
             ('a missing inventory placement', INVENTORY, '"refdes": "J4"', '"refdes": "J99"', 'differs from the inventory')):
         def mutated(p):
