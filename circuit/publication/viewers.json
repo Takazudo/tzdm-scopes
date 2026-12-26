@@ -5,11 +5,11 @@
   "variants": [
     {
       "id": "tzdm-scopes-3u",
-      "sha256": "7dce05b89ca9692151a6ae9a1c555f5d430e4c27ae2fde43e1f7b440b0a977ef",
-      "bytes": 4385604,
+      "sha256": "16bed8653a8467e118354c2a54674a3c0514af16a55a58aad29033a6fe692ddd",
+      "bytes": 4364592,
       "sources": {
         "hardware/tzdm-scopes-3u/cad/tzdm-scopes-3u.kicad_pcb": "d0289d0a487a52722f54068f2596449d24bd536d2e6cf8e7d2f85826d6b4986c",
-        "hardware/tzdm-scopes-3u/cad/tzdm-scopes-3u-panel.kicad_pcb": "011bd6f3c608a08e2574db812ebc4cc4675bdaa3cdd8e16ff5163e88a7e9011c",
+        "hardware/tzdm-scopes-3u/cad/tzdm-scopes-3u-panel.kicad_pcb": "891bec4c2eb6374eccbeb8cb7db62b84c913babe11630a8bec897f1165bab760",
         "hardware/tzdm-scopes-3u/cad/holder.py": "6b1ccc06ff952a5dcbf46d9eddaf72ed3707b92105847bc8062e7f6948f7ca90",
         "hardware/shared/gen/model_geometry.py": "49781122ebcc3fc4188154e4e0d5e4bb7e8e1204419d1004110a0205afc4a954"
       }
